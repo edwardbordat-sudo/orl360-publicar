@@ -14,3 +14,27 @@ h1:focus { outline: none; }
 .valid.modified:not([type=checkbox]) { outline: 1px solid #26b050; } .invalid { outline: 1px solid #e50000; } .validation-message { color: #e50000; }
 #blazor-error-ui { color-scheme: light only; background: lightyellow; bottom: 0; box-shadow: 0 -1px 2px rgba(0,0,0,.2); box-sizing: border-box; display: none; left: 0; padding: .6rem 1.25rem .7rem 1.25rem; position: fixed; width: 100%; z-index: 1000; }
 #blazor-error-ui .dismiss { cursor: pointer; position: absolute; right: .75rem; top: .5rem; }
+
+/* Exploración ORL y audiometría */
+.orl-diagrama { width:100%; max-width:560px; height:auto; display:block; margin:0 auto; background:#fbfcfd; border:1px solid #dde3e8; border-radius:.5rem; }
+.orl-diagrama .orl-region { cursor:pointer; outline:none; }
+.orl-diagrama .orl-region > :not(title):not(text) { fill:#eef3f7; stroke:#5b6b78; stroke-width:2; transition:fill .15s; }
+.orl-diagrama .orl-region.orl-hallazgo > :not(title):not(text) { fill:#cfe1fb; }
+.orl-diagrama .orl-region.orl-normal > :not(title):not(text) { fill:#d4efdc; }
+.orl-diagrama .orl-region:hover > :not(title):not(text) { stroke:#0b6e8a; stroke-width:3; }
+.orl-diagrama .orl-region:focus-visible > :not(title):not(text), .orl-diagrama .orl-region.orl-sel > :not(title):not(text) { stroke:#d9480f; stroke-width:5; }
+.orl-diagrama .orl-marca { font-size:18px; font-weight:700; fill:#1b2a3a; pointer-events:none; }
+.orl-diagrama .orl-lado { font-size:14px; font-weight:700; fill:#5b6b78; }
+.orl-regiones li { margin-bottom:.25rem; }
+.audiograma { width:100%; max-width:640px; height:auto; background:#fff; border:1px solid #dde3e8; border-radius:.5rem; }
+.audiograma .aud-eje { font-size:11px; fill:#4a5966; }
+.aud-leyenda { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; font-size:.9rem; }
+.aud-grid input[type=number] { width:4.5rem; }
+.aud-grid td, .aud-grid th { vertical-align:middle; text-align:center; }
+.aud-grid .form-check-input { margin:0 .15rem 0 .5rem; }
+@media print {
+  .orl-top, .orl-nav, .no-imprimir, footer { display:none !important; }
+  body { background:#fff; font-size:11pt; }
+  .orl-card { border:none; padding:0; }
+  .orl-main { max-width:none; margin:0; }
+}
