@@ -203,3 +203,16 @@ html.orl-contraste .orl-auth-hero { background:#000; }
 .orl-fila-larga .orl-fila-esp { color:#A92F36; font-weight:700; }
 .orl-actionbar-inline { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
 @media (max-width: 575.98px) { .orl-fila-item { grid-template-columns:4rem minmax(0,1fr); } .orl-fila-esp { text-align:left; } }
+
+/* Barra de acciones compacta de la atención: una sola fila, nunca tapa los campos */
+.orl-actionbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; padding:.6rem 1rem; background:#fff; margin-bottom:1rem; }
+.orl-ab-estado { color:#4a5966; font-size:.9rem; flex:1 1 14rem; }
+.orl-ab-btns { display:flex; flex-wrap:wrap; gap:.5rem; }
+.orl-actionbar .btn { min-height:2.75rem; }
+.orl-actionbar { border:1px solid var(--orl-line); border-radius:.5rem; }
+.orl-kpi-link { text-decoration:none; transition:box-shadow .15s, border-color .15s; }
+.orl-kpi-link:hover { border-color:var(--orl-turq); box-shadow:0 2px 10px rgba(22,71,109,.12); }
+.orl-quick { display:flex; flex-wrap:wrap; gap:.6rem; }
+.orl-quick .btn { display:inline-flex; align-items:center; gap:.5rem; min-height:3rem; font-weight:600; }
+.orl-dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(22rem,1fr)); gap:1rem; align-items:start; }
+.orl-dash-grid .orl-cita { grid-template-columns:4.5rem minmax(0,1fr) auto; }
