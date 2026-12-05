@@ -216,3 +216,7 @@ html.orl-contraste .orl-auth-hero { background:#000; }
 .orl-quick .btn { display:inline-flex; align-items:center; gap:.5rem; min-height:3rem; font-weight:600; }
 .orl-dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(22rem,1fr)); gap:1rem; align-items:start; }
 .orl-dash-grid .orl-cita { grid-template-columns:4.5rem minmax(0,1fr) auto; }
+.orl-cie-lista { position:absolute; z-index:300; list-style:none; margin:0; padding:.25rem; background:#fff; border:1px solid var(--orl-accent); border-radius:.5rem; box-shadow:0 6px 18px rgba(0,0,0,.18); max-height:18rem; overflow:auto; }
+.orl-cie-lista li { padding:.5rem .7rem; border-radius:.4rem; cursor:pointer; }
+.orl-cie-lista li strong { color:var(--orl-accent); margin-right:.4rem; }
+.orl-cie-lista li:hover, .orl-cie-lista li.orl-cie-activo { background:#e3eef7; }
