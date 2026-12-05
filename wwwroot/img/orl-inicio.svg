@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="t d">
+  <title id="t">Otorrinolaringología</title>
+  <desc id="d">Ilustración lineal de un oído con su caracol, un perfil de nariz y la garganta con la laringe y la tráquea.</desc>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f3f7"/><stop offset="1" stop-color="#cfe8ef"/></linearGradient>
+  </defs>
+  <rect width="720" height="200" rx="14" fill="url(#fondo)"/>
+  <g fill="none" stroke="#0b6e8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Oído: hélix, antihélix, trago y lóbulo -->
+    <path d="M130 30 C84 30 66 78 80 112 C90 138 104 150 108 166 C111 180 134 182 142 168 C150 152 162 142 176 112 C190 76 176 30 130 30 Z"/>
+    <path d="M132 52 C106 52 98 84 112 100 C122 112 120 122 112 134" />
+    <path d="M150 74 C160 90 156 106 142 116" opacity=".7"/>
+    <path d="M136 118 C128 122 126 132 134 138" stroke-width="4" opacity=".8"/>
+    <!-- Nariz: vista frontal con dorso, alas y fosas -->
+    <path d="M346 24 C344 70 338 100 322 126" />
+    <path d="M374 24 C376 70 382 100 398 126" />
+    <path d="M322 126 C308 142 322 160 346 155 C354 153 358 149 360 147 C362 149 366 153 374 155 C398 160 412 142 398 126"/>
+    <ellipse cx="341" cy="146" rx="8" ry="5" transform="rotate(25 341 146)" stroke-width="4"/>
+    <ellipse cx="379" cy="146" rx="8" ry="5" transform="rotate(-25 379 146)" stroke-width="4"/>
+    <path d="M360 116 V147" opacity=".6" stroke-width="4"/>
+    <!-- Garganta: faringe, epiglotis, laringe y tráquea -->
+    <path d="M574 26 C564 58 566 86 580 104 L580 168"/>
+    <path d="M652 26 C662 58 660 86 646 104 L646 168"/>
+    <path d="M588 86 C598 70 628 70 638 86 C628 98 598 98 588 86 Z" stroke-width="4"/>
+    <path d="M600 104 H626 M600 118 H626 M600 132 H626 M600 146 H626 M600 160 H626" stroke-width="4" opacity=".75"/>
+    <path d="M598 104 V164 M628 104 V164" stroke-width="3" opacity=".5"/>
+  </g>
+</svg>
