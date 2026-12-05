@@ -1,7 +1,7 @@
 // Sugerencias de catálogos oficiales (CIE-10 en diagnósticos, CUPS en órdenes) al escribir el código o palabras. Solo propone: la persona elige; nada se completa solo.
 (function () {
   var base = document.baseURI.replace(/[^/]*$/, '');
-  var tipos = [{ attr: 'cie10', ruta: 'cie10/buscar' }, { attr: 'cups', ruta: 'cups/buscar' }];
+  var tipos = [{ attr: 'cie10', ruta: 'cie10/buscar' }, { attr: 'cups', ruta: 'cups/buscar' }, { attr: 'cum', ruta: 'cum/buscar' }];
   var lista = document.createElement('ul');
   lista.className = 'orl-cie-lista'; lista.setAttribute('role', 'listbox'); lista.hidden = true;
   document.body.appendChild(lista);
@@ -17,7 +17,9 @@
     var sel = function (campo) { return document.querySelector('[data-' + tipoActual.attr + '="' + campo + '"][data-' + tipoActual.attr + '-grupo="' + g + '"]'); };
     var cod = sel('cod'), desc = sel('desc');
     cod.value = h.codigo; desc.value = h.descripcion;
-    [cod, desc].forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    var cambiados = [cod, desc];
+    ['principio', 'concentracion', 'via'].forEach(function (k) { var e = h[k] ? sel(k) : null; if (e) { e.value = h[k]; cambiados.push(e); } });
+    cambiados.forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
     cerrar(); actual.focus();
   }
   function mostrar(el, datos) {
@@ -28,7 +30,7 @@
       var li = document.createElement('li');
       li.setAttribute('role', 'option');
       var c = document.createElement('strong'); c.textContent = h.codigo;
-      li.appendChild(c); li.appendChild(document.createTextNode('  ' + h.descripcion));
+      li.appendChild(c); li.appendChild(document.createTextNode('  ' + h.descripcion + (h.presentacion ? ' · ' + h.presentacion : '')));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); elegir(h); });
       lista.appendChild(li);
     });
