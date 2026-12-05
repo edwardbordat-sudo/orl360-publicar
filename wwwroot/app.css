@@ -220,3 +220,7 @@ html.orl-contraste .orl-auth-hero { background:#000; }
 .orl-cie-lista li { padding:.5rem .7rem; border-radius:.4rem; cursor:pointer; }
 .orl-cie-lista li strong { color:var(--orl-accent); margin-right:.4rem; }
 .orl-cie-lista li:hover, .orl-cie-lista li.orl-cie-activo { background:#e3eef7; }
+
+/* Botón de envío por defecto (Enter en un campo guarda; antes disparaba «sin alergias»). Fuera de pantalla pero presente. */
+.orl-submit-defecto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.orl-dx-aviso { background: #FFF4E5; border: 1px solid #F2B866; border-left-width: 4px; color: #7A4A00; border-radius: 6px; padding: .4rem .7rem; font-size: .9rem; margin-bottom: .4rem; }
