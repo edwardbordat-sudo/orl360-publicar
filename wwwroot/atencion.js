@@ -67,3 +67,18 @@
     });
   }).catch(function () { });
 })();
+
+// El índice sigue el destino de la URL, incluido el historial del navegador.
+(function () {
+  var indice = document.getElementById('consulta-secciones');
+  if (!indice) return;
+  var enlaces = Array.from(indice.querySelectorAll('a'));
+  function actualizarSeccion() {
+    enlaces.forEach(function (enlace) {
+      if (enlace.hash === window.location.hash) enlace.setAttribute('aria-current', 'location');
+      else enlace.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', actualizarSeccion);
+  actualizarSeccion();
+}());
