@@ -183,3 +183,23 @@ html.orl-contraste .orl-auth-hero { background:#000; }
   .orl-cita { grid-template-columns:4.2rem minmax(0,1fr); }
   .orl-cita-acc { grid-column:1 / -1; justify-content:flex-start; }
 }
+.orl-perm-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:.75rem; }
+.orl-perm-grupo { border:1px solid var(--orl-line); border-radius:.5rem; padding:.6rem .8rem; }
+.orl-perm-grupo legend { float:none; width:auto; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--orl-turq-txt); font-weight:700; padding:0 .3rem; margin:0; }
+.orl-perm-grupo .form-check { display:block; margin-bottom:.35rem; }
+
+/* Sala de espera */
+.orl-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.75rem; margin-bottom:1rem; }
+.orl-kpi { background:#fff; border:1px solid var(--orl-line); border-radius:.6rem; padding:.8rem 1rem; display:flex; flex-direction:column; color:#4a5966; }
+.orl-kpi-n { font-size:2rem; font-weight:700; color:var(--orl-accent); line-height:1.1; }
+.orl-kpi-n small { font-size:.9rem; font-weight:400; }
+.orl-kpi-alerta { border-color:#C83E45; } .orl-kpi-alerta .orl-kpi-n { color:#A92F36; }
+.orl-fila { list-style:none; margin:0 0 1rem; padding:0; display:grid; gap:.5rem; }
+.orl-fila-item { display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto 6rem; gap:.75rem; align-items:center; background:#fff; border:1px solid var(--orl-line); border-radius:.6rem; padding:.7rem 1rem; }
+.orl-fila-item:first-child { border-color:var(--orl-turq); box-shadow:0 0 0 2px rgba(22,139,145,.2); }
+.orl-turno { display:inline-flex; align-items:center; justify-content:center; min-height:2.6rem; border-radius:.5rem; background:var(--orl-accent); color:#fff; font-weight:700; font-size:1.1rem; }
+.orl-fila-pac { font-weight:600; font-size:1.1rem; overflow-wrap:anywhere; }
+.orl-fila-esp { text-align:right; color:#4a5966; }
+.orl-fila-larga .orl-fila-esp { color:#A92F36; font-weight:700; }
+.orl-actionbar-inline { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+@media (max-width: 575.98px) { .orl-fila-item { grid-template-columns:4rem minmax(0,1fr); } .orl-fila-esp { text-align:left; } }
