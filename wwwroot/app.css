@@ -35,6 +35,7 @@ h1:focus { outline: none; }
 .aud-grid td, .aud-grid th { vertical-align:middle; text-align:center; }
 .aud-grid .form-check-input { margin:0 .15rem 0 .5rem; }
 @media print {
+  .orl-toolbar, .orl-cita-acc,
   .orl-at-index, .orl-actionbar,
   .orl-auth-hero,
   .orl-top, .orl-nav, .orl-shell-top, .orl-side, .orl-bottom, .orl-skip, .no-imprimir, footer { display:none !important; }
@@ -155,4 +156,30 @@ html.orl-contraste .orl-auth-hero { background:#000; }
   .orl-at-index { position:static; }
   .orl-at-head { position:static; }
   .orl-actionbar { bottom:3.5rem; }
+}
+
+/* Encabezados de página, agenda y pacientes */
+.orl-page-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1rem; }
+.orl-page-head h1 { color:var(--orl-accent); font-weight:700; }
+.orl-page-head .btn { display:inline-flex; align-items:center; gap:.4rem; }
+.orl-toolbar-form { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end; }
+.orl-tb-prof { flex:1 1 16rem; } .orl-tb-dia { flex:0 1 17rem; } .orl-tb-btn { display:flex; gap:.5rem; }
+.orl-ag-grid { grid-template-columns:minmax(0,1fr) 22rem; }
+.orl-vacio { display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:2rem 1rem; text-align:center; color:#4a5966; background:#f7fafc; border:1px dashed var(--orl-line); border-radius:.6rem; }
+.orl-vacio .orl-ico { width:2.4rem; height:2.4rem; color:var(--orl-turq-txt); }
+.orl-citas { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+.orl-cita { display:grid; grid-template-columns:5rem minmax(0,1fr) auto auto; gap:.75rem; align-items:center; padding:.7rem .9rem; border:1px solid var(--orl-line); border-left:5px solid #9fb3c4; border-radius:.5rem; background:#fff; }
+.orl-cita-hora { font-weight:700; font-size:1.15rem; color:var(--orl-accent); display:flex; flex-direction:column; line-height:1.1; }
+.orl-cita-hora small { font-weight:400; color:#4a5966; font-size:.8rem; }
+.orl-cita-pac { font-weight:600; overflow-wrap:anywhere; }
+.orl-cita-acc { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:flex-end; }
+.orl-cita-Programada { border-left-color:#16476D; } .orl-cita-Confirmada { border-left-color:#168B91; } .orl-cita-Admitida, .orl-cita-EnSala { border-left-color:#c98a00; } .orl-cita-EnAtencion, .orl-cita-EnCurso { border-left-color:#248052; } .orl-cita-Atendida, .orl-cita-Finalizada { border-left-color:#248052; opacity:.85; } .orl-cita-Cancelada, .orl-cita-NoAsistio { border-left-color:#C83E45; opacity:.7; }
+.orl-st-Programada { background:#dbe9f7; } .orl-st-Confirmada { background:#d3eef0; } .orl-st-Admitida, .orl-st-EnSala { background:#fff1c9; } .orl-st-EnAtencion, .orl-st-EnCurso, .orl-st-Atendida, .orl-st-Finalizada { background:#d6f0dc; } .orl-st-Cancelada, .orl-st-NoAsistio { background:#f8d7da; }
+.orl-tabla th { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:#4a5966; }
+.orl-avatar { display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; background:var(--orl-accent); color:#fff; font-weight:700; margin-right:.5rem; }
+.orl-row-acc { white-space:normal; }
+@media (max-width: 991.98px) {
+  .orl-ag-grid { grid-template-columns:1fr; }
+  .orl-cita { grid-template-columns:4.2rem minmax(0,1fr); }
+  .orl-cita-acc { grid-column:1 / -1; justify-content:flex-start; }
 }
