@@ -648,3 +648,11 @@ details.orl-config > summary .h4 { margin:0; }
 .orl-cal-pill.di { background: #d1fae5; color: #065f46; }
 .orl-cal-slots { display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 700px) { .orl-cal-dia { min-height: 56px; padding: 3px; } .orl-cal-pill { font-size: .6rem; padding: 0 3px; } }
+.orl-cal-pill.pe { background: #fef3c7; color: #92400e; }
+
+/* Citas en paneles angostos (calendario): hora + nombre arriba; estado y acciones debajo */
+#panel-dia .orl-cita { grid-template-columns: 4.2rem minmax(0, 1fr); row-gap: .4rem; }
+#panel-dia .orl-cita > div:nth-child(3) { grid-column: 2; }
+#panel-dia .orl-cita-acc { grid-column: 1 / -1; justify-content: flex-start; }
+.orl-slot-off { background: #e9edf1; color: #8a97a3; border: 1px dashed #c3ccd5; cursor: not-allowed; text-decoration: line-through; }
+.orl-slot-off:hover, .orl-slot-off:focus { background: #e3e8ee; color: #5b6770; }
