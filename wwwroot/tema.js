@@ -67,4 +67,12 @@
   });
   new MutationObserver(alCambiar).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("load", function () { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancedload", alCambiar); alCambiar(); });
+  // Impresión: delegada en el documento para que funcione aunque la página llegue por navegación mejorada (los <script> del cuerpo no se ejecutan).
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-imprimir]"); if (b) { e.preventDefault(); window.print(); } });
+  function autoImprimir() {
+    var b = document.querySelector('[data-imprimir][data-auto="1"]');
+    if (b && !b.dataset.orlImpreso) { b.dataset.orlImpreso = "1"; setTimeout(function () { window.print(); }, 700); }
+  }
+  new MutationObserver(autoImprimir).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", autoImprimir);
 })();
