@@ -86,4 +86,47 @@
     var t = setInterval(function () { if (!b.isConnected) clearInterval(t); else paso(); }, 120);
     setTimeout(function () { b.disabled = true; }, 0);   // se desactiva después del envío para no repetir el clic
   });
+  // Selector de hora propio: la lista se desplaza con la rueda y también ARRASTRANDO con el mouse (el selector nativo del navegador solo admite la rueda).
+  // Los campos son de texto «HH:MM» con data-hora (y data-paso en minutos): también se puede escribir la hora directamente.
+  var horaPanel = null, horaInput = null;
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function normalizarHora(v) {
+    var m = /^\s*(\d{1,2})(?::?(\d{2}))?\s*$/.exec(v || ""); if (!m) return null;
+    var h = parseInt(m[1], 10), mi = m[2] ? parseInt(m[2], 10) : 0; if (h > 23 || mi > 59) return null; return p2(h) + ":" + p2(mi);
+  }
+  var finArrastre = 0;
+  function cerrarHora() { if (horaPanel) { horaPanel.remove(); horaPanel = null; horaInput = null; } }
+  function abrirHora(inp) {
+    if (horaInput === inp && horaPanel) return;
+    cerrarHora(); horaInput = inp;
+    var paso = parseInt(inp.dataset.paso, 10) || 15, actual = normalizarHora(inp.value);
+    var panel = document.createElement("div"); panel.className = "orl-hora-lista"; panel.setAttribute("role", "listbox"); panel.setAttribute("aria-label", "Elegir hora");
+    for (var m = 0; m < 1440; m += paso) {
+      var t = p2((m / 60) | 0) + ":" + p2(m % 60), b = document.createElement("button");
+      b.type = "button"; b.className = "orl-hora-op" + (t === actual ? " activa" : ""); b.textContent = t; b.dataset.hora = t; b.setAttribute("role", "option"); panel.appendChild(b);
+    }
+    document.body.appendChild(panel); horaPanel = panel;
+    var r = inp.getBoundingClientRect(), alto = Math.min(256, panel.scrollHeight);
+    panel.style.minWidth = Math.max(r.width, 110) + "px"; panel.style.left = Math.max(4, r.left) + "px";
+    panel.style.top = (r.bottom + alto + 8 > window.innerHeight && r.top > alto + 8 ? r.top - alto - 4 : r.bottom + 4) + "px";
+    var objetivo = panel.querySelector(".activa") || panel.querySelector('[data-hora="08:00"]') || panel.firstChild;
+    if (objetivo) panel.scrollTop = Math.max(0, objetivo.offsetTop - panel.clientHeight / 2 + objetivo.offsetHeight / 2);
+    var y0 = 0, st0 = 0, arrastra = false, movio = false;
+    panel.addEventListener("mousedown", function (e) { e.preventDefault(); arrastra = true; movio = false; y0 = e.clientY; st0 = panel.scrollTop; panel.classList.add("arrastrando"); });
+    document.addEventListener("mousemove", function mv(e) {
+      if (!horaPanel || horaPanel !== panel) { document.removeEventListener("mousemove", mv); return; }
+      if (!arrastra) return; var dy = e.clientY - y0; if (Math.abs(dy) > 4) movio = true; if (movio) panel.scrollTop = st0 - dy;
+    });
+    document.addEventListener("mouseup", function up() { if (arrastra && movio) finArrastre = Date.now(); arrastra = false; panel.classList.remove("arrastrando"); if (!horaPanel || horaPanel !== panel) document.removeEventListener("mouseup", up); });
+    panel.addEventListener("click", function (e) {
+      var o = e.target.closest && e.target.closest(".orl-hora-op"); if (!o) return;
+      if (movio) { movio = false; return; }     // fue un arrastre, no una elección
+      inp.value = o.dataset.hora; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); cerrarHora(); inp.focus();
+    });
+  }
+  document.addEventListener("focusin", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-hora]")) abrirHora(t); else if (horaPanel && !(t.closest && t.closest(".orl-hora-lista"))) cerrarHora(); });
+  document.addEventListener("click", function (e) { if (Date.now() - finArrastre < 400) return; var t = e.target; if (t && t.matches && t.matches("input[data-hora]")) abrirHora(t); else if (horaPanel && !(t.closest && t.closest(".orl-hora-lista"))) cerrarHora(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Tab") cerrarHora(); });
+  document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-hora]")) { var n = normalizarHora(t.value); if (n) t.value = n; } });
+  window.addEventListener("resize", cerrarHora);
 })();
