@@ -440,3 +440,25 @@ html.orl-contraste #consulta-secciones a[aria-current="location"] { background:#
   .orl-at-head .orl-consulta-guardado { flex:1 1 18rem; order:3; margin:0; }
   .orl-at-head .orl-alerta-alergia { order:4; }
 }
+
+/* Signos vitales: error de digitación (no se guarda) y valores alterados (se avisa) */
+.orl-sv-msg { margin-top:.25rem; font-size:.9rem; font-weight:600; color:#9b1c1c; }
+.orl-sv-msg[hidden] { display:none; }
+input.is-invalid { border-color:#b42318; border-width:2px; background:#fff5f5; }
+input.orl-sv-alterado { border-color:#b25e00; border-width:2px; background:#fff8ec; }
+input.orl-sv-critico { border-color:#b42318; border-width:2px; background:#fff0ee; }
+.orl-sv-alertas { margin:0 0 .75rem; padding:.7rem .9rem; border-radius:.5rem; border-left:6px solid; }
+.orl-sv-alertas ul { margin:.35rem 0; padding-left:1.2rem; }
+.orl-sv-alertas[hidden] { display:none; }
+.orl-sv-alertas-alterado { background:#fff4e0; border-color:#b25e00; color:#5c3300; }
+.orl-sv-alertas-critico { background:#fde8e6; border-color:#b42318; color:#6b1010; }
+html.orl-contraste .orl-sv-alertas { background:#fff; color:#000; border-color:#000; }
+
+/* Diagnósticos: descripción de solo lectura (campo inactivo con la información), código en mayúsculas, plantillas */
+input.orl-ro, input.orl-ro:read-only { background:#eef2f6; color:#1f2d3a; border-style:dashed; cursor:default; }
+input.text-uppercase { text-transform:uppercase; }
+.orl-plantilla-btn { display:block; margin:.25rem 0; }
+
+/* «Medicamentos y órdenes» al final del índice de secciones: abre otra pantalla */
+#consulta-secciones .orl-sec-aparte { margin-top:.5rem; padding-top:.5rem; border-top:1px solid #cfd8e1; }
+#consulta-secciones .orl-sec-aparte small { display:block; font-weight:400; color:#4a5966; }

@@ -1,5 +1,8 @@
 // Sugerencias de catálogos oficiales (CIE-10 en diagnósticos, CUPS en órdenes) al escribir el código o palabras. Solo propone: la persona elige; nada se completa solo.
 (function () {
+  var primero = document.querySelector('[data-cie10],[data-cups],[data-cum]');
+  if (!primero || primero.dataset.orlCat) return;   // con la navegación mejorada este archivo puede ejecutarse dos veces
+  primero.dataset.orlCat = '1';
   var base = document.baseURI.replace(/[^/]*$/, '');
   var tipos = [{ attr: 'cie10', ruta: 'cie10/buscar' }, { attr: 'cups', ruta: 'cups/buscar' }, { attr: 'cum', ruta: 'cum/buscar' }];
   var lista = document.createElement('ul');
@@ -14,6 +17,17 @@
   }
   function elegir(h) {
     var g = actual.getAttribute('data-' + tipoActual.attr + '-grupo');
+    if (g === '0') {   // buscador general de diagnósticos: va a la primera fila libre (se muestra otra fila si hace falta)
+      var libre = null;
+      for (var k = 1; k <= 20 && !libre; k++) { var c = document.getElementById('Dx' + k + 'Cod'); if (!c) break; if (!c.value.trim()) libre = c; }
+      if (!libre) { actual.value = ''; cerrar(); var av = document.getElementById('dx-agregar'); if (av) av.focus(); return; }
+      var fila = libre.closest('[data-dx-fila]'); if (fila) fila.hidden = false;
+      g = libre.getAttribute('data-cie10-grupo'); actual.value = '';
+      var cod0 = libre, desc0 = document.getElementById('Dx' + g + 'Desc');
+      cod0.value = h.codigo; desc0.value = h.descripcion;
+      [cod0, desc0].forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+      cerrar(); cod0.focus(); return;
+    }
     var sel = function (campo) { return document.querySelector('[data-' + tipoActual.attr + '="' + campo + '"][data-' + tipoActual.attr + '-grupo="' + g + '"]'); };
     var cod = sel('cod'), desc = sel('desc');
     cod.value = h.codigo; desc.value = h.descripcion;
@@ -50,6 +64,27 @@
       mostrar(el, await r.json());
     } catch (e) { cerrar(); }
   }
+  // Código CIE-10 digitado: solo mayúsculas, números y punto; al salir del campo se completa la descripción oficial o se avisa que no existe.
+  function norm(c) { return c.replace(/\./g, ''); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cie10="cod"]'), function (cod) {
+    var g = cod.getAttribute('data-cie10-grupo');
+    cod.addEventListener('input', function () { var t = cod.value.toUpperCase().replace(/[^A-Z0-9.]/g, ''); if (t !== cod.value) cod.value = t; });
+    cod.addEventListener('change', async function () {
+      if (cod.getAttribute('data-catalogo') !== '1') return;
+      var desc = document.getElementById('Dx' + g + 'Desc'), aviso = document.getElementById('dx-aviso-' + g), q = cod.value.trim();
+      function ponerAviso(t) { if (aviso) { aviso.textContent = t; aviso.hidden = !t; } }
+      if (!q) { desc.value = ''; ponerAviso(''); desc.dispatchEvent(new Event('change', { bubbles: true })); return; }
+      try {
+        var r = await fetch(base + 'cie10/buscar?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        if (!r.ok) return;
+        var lista = await r.json(), ex = lista.filter(function (x) { return norm(x.codigo) === norm(q); })[0];
+        if (ex) { cod.value = ex.codigo; desc.value = ex.descripcion; ponerAviso(''); }
+        else { desc.value = ''; ponerAviso('El c\u00F3digo \u00AB' + q + '\u00BB no est\u00E1 en el cat\u00E1logo CIE-10. Elija uno de la lista o use el buscador.'); }
+        desc.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) { }
+    });
+  });
+
   tipos.forEach(function (tipo) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-' + tipo.attr + ']'), function (el) {
       el.addEventListener('input', function () { actual = el; tipoActual = tipo; clearTimeout(timer); timer = setTimeout(function () { buscar(el, tipo); }, 250); });

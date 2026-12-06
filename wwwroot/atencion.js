@@ -4,6 +4,7 @@
 (function () {
   var form = document.getElementById('atencion-form');
   if (!form || form.dataset.editable !== '1') return;
+  if (form.dataset.orlInit) return; form.dataset.orlInit = '1';   // con la navegación mejorada de Blazor este archivo puede ejecutarse más de una vez
   var url = form.dataset.autoguardar, urlBorrador = form.dataset.borrador, intervalo = (parseInt(form.dataset.segundos, 10) || 20) * 1000;
   var token = form.querySelector('input[name="__RequestVerificationToken"]').value;
   var estado = document.getElementById('borrador-estado');
@@ -25,6 +26,7 @@
     });
   }
   async function guardar() {
+    if (!form.isConnected) return;   // la pantalla ya cambió (navegación mejorada)
     var json = JSON.stringify(campos());
     if (json === ultimo) return;
     if (enCurso) { pendiente = true; return; }
@@ -32,7 +34,7 @@
     try {
       var r = await fetch(url + '?v=' + (version + 1), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: json });
       if (r.ok) {
-        var d = await r.json(); version++; ultimo = json; avisos(d.avisos);
+        var d = await r.json(); version++; ultimo = json; avisos(d.avisos); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores);
         var n = (d.avisos || []).length;
         if (estado) estado.textContent = (n || d.signosRechazados ? 'Guardado ' : 'Guardado automáticamente ') + new Date().toLocaleTimeString() + (n ? ' · ' + n + ' diagnóstico(s) sin guardar: revise el aviso' : '') + (d.signosRechazados ? ' · signos vitales fuera de rango sin guardar' : '');
       } else if (estado) estado.textContent = 'No se pudo guardar (' + r.status + '). Lo escrito sigue aquí; use «Guardar».';
@@ -72,12 +74,13 @@
 (function () {
   var indice = document.getElementById('consulta-secciones');
   if (!indice) return;
+  if (indice.dataset.orlInit) return; indice.dataset.orlInit = '1';
   var enlaces = Array.from(indice.querySelectorAll('a'));
   var secciones = enlaces.map(function (a) { return a.hash ? document.getElementById(a.hash.slice(1)) : null; });
   // El encabezado del paciente queda fijo arriba: el índice y las herramientas se colocan justo debajo de él (nunca tapados).
   var raiz = document.documentElement, encabezado = document.querySelector('.orl-at-head'), bajo = 0;
   function medir() {
-    if (!encabezado) return;
+    if (!encabezado || !indice.isConnected) return;
     var cs = getComputedStyle(encabezado);
     bajo = cs.position === 'sticky' ? Math.round(parseFloat(cs.top) + encabezado.offsetHeight + 12) : 0;
     if (bajo) raiz.style.setProperty('--orl-at-bajo', bajo + 'px'); else raiz.style.removeProperty('--orl-at-bajo');
@@ -90,6 +93,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.js-seccion-actual strong'), function (e) { if (e.textContent !== nombre) e.textContent = nombre; });
   }
   function porDesplazamiento() {
+    if (!indice.isConnected) return;
     var se = document.scrollingElement || document.documentElement;
     var alFinal = window.innerHeight + se.scrollTop >= se.scrollHeight - 8;      // al final de la página las últimas secciones nunca llegan arriba
     var corte = Math.max(window.innerHeight * (alFinal ? 0.75 : 0.3), bajo + 40), mejor = 0;
@@ -118,4 +122,121 @@
       ir(); window.addEventListener('load', ir, { once: true });
     } else porDesplazamiento();
   } else if (inicial >= 0) marcar(inicial); else porDesplazamiento();
+}());
+
+
+// Signos vitales: un valor imposible (error de digitación) NO se acepta y se explica junto al campo; un valor posible pero alterado se resalta y se avisa arriba.
+// Los límites vienen de la página (los mismos que valida el servidor). Los avisos son de referencia: la valoración clínica es del profesional.
+(function () {
+  var form = document.getElementById('atencion-form'), caja = document.getElementById('sv-alertas');
+  if (!form || !caja || form.dataset.orlSv) return; form.dataset.orlSv = '1';
+  var campos = Array.prototype.slice.call(form.querySelectorAll('input[data-sv]'));
+  var porNombre = {}; campos.forEach(function (c) { porNombre[c.name] = c; });
+  var edadTxt = document.getElementById('sec-signos').dataset.edad, edad = edadTxt === '' ? null : parseInt(edadTxt, 10);
+  function num(c) { var t = (c.value || '').trim().replace(',', '.'); return t === '' ? null : (/^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN); }
+  function msg(c) { return document.getElementById('sv-msg-' + c.name); }
+  function poner(c, texto) {
+    var m = msg(c); c.classList.toggle('is-invalid', !!texto); c.setAttribute('aria-invalid', texto ? 'true' : 'false');
+    if (m) { m.textContent = texto ? '\u26A0 ' + texto : ''; m.hidden = !texto; }
+  }
+  function error(c) {
+    var v = num(c); if (v === null) return '';
+    var et = c.dataset.etq, min = parseFloat(c.dataset.min), max = parseFloat(c.dataset.max), dec = parseInt(c.dataset.dec, 10);
+    if (isNaN(v)) return et + ': escriba solo n\u00FAmeros.';
+    if (v < min || v > max) return et + ': ' + v + ' no es posible. Debe estar entre ' + min + ' y ' + max + ' ' + c.dataset.unidad + '. Revise el dato.';
+    var t = (c.value || '').trim().replace(',', '.'), d = t.indexOf('.') >= 0 ? t.length - t.indexOf('.') - 1 : 0;
+    if (d > dec) return et + ': use m\u00E1ximo ' + dec + ' decimal(es).';
+    return '';
+  }
+  function validar() {
+    var primero = null;
+    campos.forEach(function (c) { var e = error(c); poner(c, e); if (e && !primero) primero = c; });
+    var pas = porNombre.PAS, pad = porNombre.PAD;
+    if (pas && pad && !error(pas) && !error(pad) && num(pas) !== null && num(pad) !== null && num(pad) >= num(pas)) {
+      poner(pad, 'PA diast\u00F3lica: debe ser menor que la sist\u00F3lica. Revise los dos valores.'); primero = primero || pad;
+    }
+    return primero;
+  }
+  // Valores posibles pero fuera de lo habitual (referencia general de adultos; en menores solo los que no dependen de la edad).
+  function alertas() {
+    var a = [], adulto = edad !== null && edad >= 18;
+    function v(n) { var c = porNombre[n]; if (!c || error(c)) return null; return num(c); }
+    function add(n, nivel, t) { a.push({ n: n, nivel: nivel, t: t }); }
+    var pas = v('PAS'), pad = v('PAD'), fc = v('FC'), fr = v('FR'), t = v('Temp'), sat = v('Sat');
+    if (adulto) {
+      if (pas !== null && pad !== null && pas > pad) { /* ambos válidos */ }
+      if ((pas !== null && pas >= 180) || (pad !== null && pad >= 120)) add('PAS', 'critico', 'Presi\u00F3n arterial muy elevada (' + (pas || '?') + '/' + (pad || '?') + ' mmHg)');
+      else if ((pas !== null && pas >= 140) || (pad !== null && pad >= 90)) add('PAS', 'alterado', 'Presi\u00F3n arterial elevada (' + (pas || '?') + '/' + (pad || '?') + ' mmHg)');
+      else if ((pas !== null && pas < 70) || (pad !== null && pad < 40)) add('PAS', 'critico', 'Presi\u00F3n arterial muy baja (' + (pas || '?') + '/' + (pad || '?') + ' mmHg)');
+      else if ((pas !== null && pas < 90) || (pad !== null && pad < 60)) add('PAS', 'alterado', 'Presi\u00F3n arterial baja (' + (pas || '?') + '/' + (pad || '?') + ' mmHg)');
+      if (fc !== null) { if (fc > 130 || fc < 40) add('FC', 'critico', 'Frecuencia card\u00EDaca muy alterada (' + fc + ' lpm)'); else if (fc > 100) add('FC', 'alterado', 'Frecuencia card\u00EDaca alta (' + fc + ' lpm)'); else if (fc < 60) add('FC', 'alterado', 'Frecuencia card\u00EDaca baja (' + fc + ' lpm)'); }
+      if (fr !== null) { if (fr > 30 || fr < 8) add('FR', 'critico', 'Frecuencia respiratoria muy alterada (' + fr + ' rpm)'); else if (fr > 20) add('FR', 'alterado', 'Frecuencia respiratoria alta (' + fr + ' rpm)'); else if (fr < 12) add('FR', 'alterado', 'Frecuencia respiratoria baja (' + fr + ' rpm)'); }
+    }
+    if (t !== null) { if (t >= 39.5 || t < 35) add('Temp', 'critico', 'Temperatura muy alterada (' + t + ' \u00B0C)'); else if (t >= 38) add('Temp', 'alterado', 'Fiebre (' + t + ' \u00B0C)'); else if (t < 35.5) add('Temp', 'alterado', 'Temperatura baja (' + t + ' \u00B0C)'); }
+    if (sat !== null) { if (sat < 90) add('Sat', 'critico', 'Saturaci\u00F3n de ox\u00EDgeno muy baja (' + sat + ' %)'); else if (sat < 95) add('Sat', 'alterado', 'Saturaci\u00F3n de ox\u00EDgeno baja (' + sat + ' %)'); }
+    return a;
+  }
+  function pintar() {
+    campos.forEach(function (c) { c.classList.remove('orl-sv-alterado', 'orl-sv-critico'); });
+    var a = alertas();
+    a.forEach(function (x) {
+      var c = porNombre[x.n]; if (c) c.classList.add(x.nivel === 'critico' ? 'orl-sv-critico' : 'orl-sv-alterado');
+      if (x.n === 'PAS' && porNombre.PAD) porNombre.PAD.classList.add(x.nivel === 'critico' ? 'orl-sv-critico' : 'orl-sv-alterado');
+    });
+    caja.textContent = '';
+    if (!a.length) { caja.hidden = true; caja.className = 'orl-sv-alertas'; return; }
+    var critico = a.some(function (x) { return x.nivel === 'critico'; });
+    caja.className = 'orl-sv-alertas ' + (critico ? 'orl-sv-alertas-critico' : 'orl-sv-alertas-alterado');
+    var h = document.createElement('strong'); h.textContent = (critico ? '\u26A0 Signos vitales muy alterados' : '\u26A0 Signos vitales alterados') + ' \u2014 revise al paciente:'; caja.appendChild(h);
+    var ul = document.createElement('ul'); a.forEach(function (x) { var li = document.createElement('li'); li.textContent = x.t; ul.appendChild(li); }); caja.appendChild(ul);
+    var n = document.createElement('small'); n.textContent = 'Referencia general' + (edad !== null && edad < 18 ? ' (paciente menor de edad: la presi\u00F3n, frecuencia card\u00EDaca y respiratoria no se eval\u00FAan aqu\u00ED; use la referencia por edad)' : ' de adultos') + '. La valoraci\u00F3n cl\u00EDnica es del profesional.'; caja.appendChild(n);
+    caja.hidden = false;
+  }
+  campos.forEach(function (c) {
+    c.addEventListener('input', function () { var l = c.value.replace(/[^0-9.,]/g, ''); if (l !== c.value) c.value = l; poner(c, error(c)); validar(); pintar(); });
+    c.addEventListener('blur', function () { validar(); pintar(); });
+  });
+  form.addEventListener('submit', function (e) {
+    var p = validar(); pintar();
+    if (p) { e.preventDefault(); e.stopImmediatePropagation(); p.scrollIntoView({ block: 'center' }); p.focus(); }
+  }, true);
+  window.orlSvErrores = function (errs) {
+    if (!errs) return;
+    campos.forEach(function (c) { if (errs[c.name] && !c.classList.contains('is-invalid')) poner(c, errs[c.name]); });
+  };
+  validar(); pintar();
+}());
+
+
+// Plantillas por defecto (estructura para completar; no traen datos clínicos). Si el campo ya tiene texto, se pregunta antes de agregarla al final.
+(function () {
+  var form = document.getElementById('atencion-form');
+  if (!form || form.dataset.orlPlantilla) return; form.dataset.orlPlantilla = '1';
+  var plantillas = {
+    plan: 'Tratamiento farmacol\u00F3gico:\n- \nTratamiento no farmacol\u00F3gico:\n- \n\u00D3rdenes y ayudas diagn\u00F3sticas:\n- \nRemisiones:\n- ',
+    recomendaciones: 'Cuidados en casa:\n- \nIndicaciones sobre los medicamentos:\n- \nSignos de alarma (consultar de inmediato):\n- ',
+    seguimiento: 'Control en: \nMotivo del control: \nTraer al control: '
+  };
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.orl-plantilla-btn'); if (!b) return;
+    var t = document.getElementById(b.dataset.destino), txt = plantillas[b.dataset.plantilla];
+    if (!t || !txt || t.readOnly) return;
+    if (t.value.trim()) { if (!window.confirm('El campo ya tiene texto. \u00BFAgregar la plantilla al final?')) return; t.value = t.value.replace(/\s+$/, '') + '\n\n' + txt; }
+    else t.value = txt;
+    t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true }));
+    t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  });
+}());
+
+
+// Más de tres diagnósticos: «Agregar otro diagnóstico» muestra la siguiente fila (las filas ocultas siguen dentro del formulario, vacías).
+(function () {
+  var b = document.getElementById('dx-agregar');
+  if (!b || b.dataset.orlInit) return; b.dataset.orlInit = '1';
+  function actualizar() { b.hidden = !document.querySelector('[data-dx-fila][hidden]'); }
+  b.addEventListener('click', function () {
+    var f = document.querySelector('[data-dx-fila][hidden]'); if (!f) return;
+    f.hidden = false; var c = f.querySelector('input[data-cie10="cod"]'); if (c) c.focus(); actualizar();
+  });
+  actualizar();
 }());

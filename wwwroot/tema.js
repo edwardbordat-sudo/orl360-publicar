@@ -44,5 +44,27 @@
   document.addEventListener("DOMContentLoaded", aplicar);
   window.addEventListener("popstate", aplicar);
   window.addEventListener("resize", aplicar);
-  if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancedload", aplicar);
+  // Con la navegación mejorada de Blazor la página cambia sin recargarse: «Blazor» aún no existe cuando se lee este archivo, así que se detectan
+  // los cambios de dirección y de contenido directamente. Así el menú se oculta y el índice se activa desde la primera vez que se entra a la atención.
+  var espera = null;
+  function alCambiar() {
+    if (espera) return;
+    espera = requestAnimationFrame(function () {
+      espera = null; aplicar();
+      var f = document.getElementById("atencion-form"), i = document.getElementById("consulta-secciones");
+      var c1 = document.querySelector("[data-cie10],[data-cups],[data-cum]");
+      if ((f && !f.dataset.orlInit) || (i && !i.dataset.orlInit) || (c1 && !c1.dataset.orlCat)) setTimeout(function () {   // si Blazor no ejecutó atencion.js, se carga
+        var f2 = document.getElementById("atencion-form"), i2 = document.getElementById("consulta-secciones");
+        if ((f2 && !f2.dataset.orlInit) || (i2 && !i2.dataset.orlInit)) { var s = document.createElement("script"); s.src = new URL("atencion.js", document.baseURI).href; document.body.appendChild(s); }
+        var c2 = document.querySelector("[data-cie10],[data-cups],[data-cum]");
+        if (c2 && !c2.dataset.orlCat) { var s2 = document.createElement("script"); s2.src = new URL("catalogos.js", document.baseURI).href; document.body.appendChild(s2); }
+      }, 150);
+    });
+  }
+  ["pushState", "replaceState"].forEach(function (m) {
+    var o = history[m];
+    history[m] = function () { var r = o.apply(this, arguments); alCambiar(); return r; };
+  });
+  new MutationObserver(alCambiar).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", function () { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancedload", alCambiar); alCambiar(); });
 })();
