@@ -67,3 +67,39 @@
     });
   }).catch(function () { });
 })();
+
+// El índice resalta la sección visible: al hacer clic, al desplazarse y con el historial (Blazor intercepta los enlaces internos y no siempre dispara «hashchange»).
+(function () {
+  var indice = document.getElementById('consulta-secciones');
+  if (!indice) return;
+  var enlaces = Array.from(indice.querySelectorAll('a'));
+  var secciones = enlaces.map(function (a) { return a.hash ? document.getElementById(a.hash.slice(1)) : null; });
+  // El encabezado del paciente queda fijo arriba: el índice y las herramientas se colocan justo debajo de él (nunca tapados).
+  var raiz = document.documentElement, encabezado = document.querySelector('.orl-at-head'), bajo = 0;
+  function medir() {
+    if (!encabezado) return;
+    var cs = getComputedStyle(encabezado);
+    bajo = cs.position === 'sticky' ? Math.round(parseFloat(cs.top) + encabezado.offsetHeight + 12) : 0;
+    if (bajo) raiz.style.setProperty('--orl-at-bajo', bajo + 'px'); else raiz.style.removeProperty('--orl-at-bajo');
+  }
+  medir(); window.addEventListener('resize', medir); window.addEventListener('load', medir);
+  if (window.ResizeObserver && encabezado) new ResizeObserver(medir).observe(encabezado);
+  function marcar(i) {
+    enlaces.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    var nombre = enlaces[i] ? enlaces[i].textContent.trim() : '';
+    Array.prototype.forEach.call(document.querySelectorAll('.js-seccion-actual strong'), function (e) { if (e.textContent !== nombre) e.textContent = nombre; });
+  }
+  function porDesplazamiento() {
+    var se = document.scrollingElement || document.documentElement;
+    var alFinal = window.innerHeight + se.scrollTop >= se.scrollHeight - 8;      // al final de la página las últimas secciones nunca llegan arriba
+    var corte = Math.max(window.innerHeight * (alFinal ? 0.75 : 0.3), bajo + 40), mejor = 0;
+    secciones.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= corte) mejor = k; });
+    marcar(mejor);
+  }
+  enlaces.forEach(function (a, k) { a.addEventListener('click', function () { marcar(k); }); });
+  var espera = null;
+  window.addEventListener('scroll', function () { if (espera) return; espera = requestAnimationFrame(function () { espera = null; porDesplazamiento(); }); }, { passive: true, capture: true });   // sigue el desplazamiento mientras se mueve, no cuando se detiene
+  window.addEventListener('hashchange', function () { var k = enlaces.findIndex(function (a) { return a.hash === window.location.hash; }); if (k >= 0) marcar(k); });
+  var inicial = enlaces.findIndex(function (a) { return a.hash === window.location.hash; });
+  if (inicial >= 0) marcar(inicial); else porDesplazamiento();
+}());

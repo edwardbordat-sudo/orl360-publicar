@@ -224,3 +224,219 @@ html.orl-contraste .orl-auth-hero { background:#000; }
 /* Botón de envío por defecto (Enter en un campo guarda; antes disparaba «sin alergias»). Fuera de pantalla pero presente. */
 .orl-submit-defecto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 .orl-dx-aviso { background: #FFF4E5; border: 1px solid #F2B866; border-left-width: 4px; color: #7A4A00; border-radius: 6px; padding: .4rem .7rem; font-size: .9rem; margin-bottom: .4rem; }
+
+/* Jerarquía y legibilidad del panel clínico */
+.orl-shell-top { min-height:4.25rem; }
+.orl-shell .orl-main { width:100%; min-width:0; }
+.orl-card, .orl-kpi { border-radius:.85rem; }
+.orl-dashboard-head {
+  padding:clamp(1rem, 3vw, 2rem);
+  background:#eaf3f8;
+  border:1px solid #cbdfe9;
+  border-radius:1rem;
+  margin-bottom:1rem;
+}
+.orl-dashboard-head h1 {
+  font-size:clamp(1.6rem, 4vw, 2.25rem);
+  line-height:1.2;
+  color:var(--orl-accent);
+  overflow-wrap:anywhere;
+}
+.orl-dashboard-session { color:var(--orl-ink); overflow-wrap:anywhere; }
+.orl-kpis { grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); }
+.orl-kpi { min-height:6.25rem; gap:.35rem; justify-content:center; }
+.orl-dashboard-actions .btn, .orl-dashboard-panel-head a {
+  min-height:48px;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+}
+.orl-dash-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 22rem),1fr)); }
+.orl-dashboard-panel-head {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.25rem 1rem;
+  margin-bottom:.65rem;
+}
+.orl-dash-grid .orl-cita-pac { overflow-wrap:anywhere; }
+.orl-dash-grid .orl-cita .btn { min-height:48px; display:inline-flex; align-items:center; }
+html.orl-contraste .orl-dashboard-head { background:#fff; border-color:#000; }
+@media (max-width:420px) {
+  .orl-dash-grid .orl-cita { grid-template-columns:3.75rem minmax(0,1fr); }
+  .orl-dash-grid .orl-cita > :last-child { grid-column:2; }
+}
+
+/* Sistema visual de ORL 360 Clinic */
+@media screen {
+  :root { --orl-surface:#fff; --orl-subtle:#eaf2f8; --orl-elevation:0 4px 16px #163e5810; }
+  body { color:var(--orl-ink); background:var(--orl-bg); }
+  .orl-shell-top { box-shadow:var(--orl-elevation); }
+  .orl-side { background:var(--orl-surface); }
+  .orl-side a, .orl-bottom a { font-weight:600; }
+  .orl-side a.active { box-shadow:inset 3px 0 #59c8c2; }
+  .orl-work { max-width:1440px; }
+  .orl-section-head {
+    padding:clamp(1rem, 2.4vw, 1.65rem);
+    background:var(--orl-subtle);
+    border:1px solid var(--orl-line);
+    border-radius:1rem;
+    align-items:flex-start;
+  }
+  .orl-section-head h1 { font-size:clamp(1.5rem, 3vw, 2rem); }
+  .orl-section-head p { margin-top:.35rem; }
+  .orl-card, .orl-at-index, .orl-at-head { box-shadow:var(--orl-elevation); }
+  .orl-card h2, .orl-card h3 { color:var(--orl-accent); }
+  .orl-page-head .btn, .orl-toolbar .btn, .orl-cita-acc .btn,
+  .orl-actionbar .btn, .orl-at-index a, .orl-auth-panel .form-control {
+    min-height:48px;
+  }
+  .orl-toolbar .form-control, .orl-toolbar .form-select { min-height:48px; }
+  .orl-cita, .orl-fila-item { border-radius:.75rem; }
+  .orl-ag-create { scroll-margin-top:5rem; }
+  .orl-ag-create:target { outline:2px solid var(--orl-turq-txt); outline-offset:3px; }
+  .orl-sala-work .orl-actionbar-inline { margin-top:1rem; }
+  .orl-consulta-grid { grid-template-columns:minmax(11rem, .75fr) minmax(0, 3fr); }
+  .orl-consulta-grid > .orl-at-main { min-width:0; }
+  .orl-consulta-tools { position:static; grid-column:1 / -1; }
+  .orl-consulta-tools ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.35rem; }
+  .orl-auth-hero { background:linear-gradient(155deg,#102c46,#16476d 55%,#0f6d72); }
+  .orl-auth-panel { background:var(--orl-surface); }
+  .orl-auth-panel .orl-login h1 { font-size:clamp(1.75rem, 4vw, 2.45rem); }
+  .orl-work :is(a, button, input, select, textarea):focus-visible,
+  .orl-auth :is(a, button, input):focus-visible { outline:2px solid var(--orl-turq-txt); outline-offset:2px; }
+  html.orl-contraste { --orl-subtle:#fff; --orl-elevation:none; --orl-turq-txt:#003a70; }
+  html.orl-contraste .orl-side a.active { box-shadow:none; }
+  html.orl-contraste .orl-auth-hero { background:#000; }
+  @media (min-width:1280px) {
+    .orl-consulta-grid { grid-template-columns:minmax(10rem,.85fr) minmax(0,3.2fr) minmax(11rem,1fr); }
+    .orl-consulta-tools { position:sticky; top:11rem; grid-column:auto; }
+    .orl-consulta-tools ul { display:block; }
+  }
+  @media (max-width:800px) {
+    .orl-consulta-grid { grid-template-columns:minmax(0,1fr); }
+    .orl-consulta-grid > nav ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); }
+  }
+  @media (max-width:600px) {
+    .orl-side { top:4.25rem; }
+    .orl-section-head { gap:1rem; }
+    .orl-section-head .btn { max-width:100%; }
+  }
+}
+
+@media screen {
+  .orl-consulta-label { color:var(--orl-accent); font-weight:600; }
+  .orl-consulta-guardado {
+    flex-basis:100%;
+    color:var(--orl-ink);
+    background:var(--orl-subtle);
+    border-radius:.45rem;
+    padding:.45rem .75rem;
+    font-size:.95rem;
+    overflow-wrap:anywhere;
+  }
+  #consulta-secciones a[aria-current="location"] {
+    background:var(--orl-subtle);
+    box-shadow:inset 3px 0 var(--orl-turq-txt);
+    font-weight:700;
+  }
+  .orl-consulta-grid .orl-at-main :target { outline:2px solid var(--orl-turq-txt); outline-offset:2px; }
+  .orl-consulta-grid .orl-actionbar { scroll-margin-top:12rem; }
+  .orl-consulta-grid .orl-ab-btns { flex-wrap:wrap; }
+  @media (max-width:575.98px) {
+    #consulta-secciones ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #consulta-secciones a { overflow-wrap:anywhere; }
+    .orl-consulta-grid .orl-at-main :target { scroll-margin-top:5rem; }
+    .orl-consulta-grid .orl-ab-btns { width:100%; }
+    .orl-consulta-grid .orl-ab-btns > .btn { flex:1 1 9rem; }
+  }
+}
+
+/* Rediseño: sala, login, agenda y herramientas de la atención */
+@media screen {
+  .orl-turno { white-space:nowrap; min-width:5.5rem; text-align:center; font-size:.9rem; }
+  .orl-fila-item { grid-template-columns:6.5rem minmax(0,1fr) auto 6rem; }
+  .orl-sala-llamar { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.5rem; padding:1rem 1.25rem; margin-bottom:1rem; border-left:5px solid var(--orl-turq-txt); }
+  .orl-sala-llamar .btn { min-height:56px; min-width:14rem; font-size:1.2rem; }
+  .orl-sala-llamar-txt { flex:1 1 14rem; }
+  .orl-ag-ctx { background:var(--orl-subtle); border-radius:.5rem; padding:.6rem .85rem; margin-bottom:1rem; }
+  .orl-tools-nota { margin-bottom:.6rem; }
+  .orl-at-tools a { flex-wrap:wrap; }
+  .orl-at-tools small { display:block; width:100%; font-weight:400; color:#4a5966; margin-left:1.6rem; }
+  .orl-auth-panel .orl-login { max-width:26rem; }
+  .orl-auth-empresa { font-size:1.15rem; letter-spacing:.04em; margin-bottom:.75rem; padding-bottom:.6rem; border-bottom:3px solid var(--orl-turq-txt); text-align:left; }
+  .orl-form .btn:not(.btn-sm), .orl-card form > .btn { min-height:48px; }
+  .orl-at-index { align-self:start; }
+  @media (min-width:1280px) {
+    .orl-consulta-grid > nav.orl-at-index { position:sticky; top:11rem; }
+  }
+}
+html.orl-contraste .orl-sala-llamar { border-left-color:#000; }
+
+@media screen {
+  .orl-consulta-grid > nav.orl-at-index { grid-area:idx; }
+  .orl-consulta-grid > .orl-consulta-tools { grid-area:tools; }
+  .orl-consulta-grid > .orl-at-main { grid-area:main; }
+  .orl-consulta-grid { grid-template-areas:"idx main" "tools main"; grid-template-columns:minmax(11rem,.75fr) minmax(0,3fr); align-items:start; }
+  @media (min-width:1280px) { .orl-consulta-grid { grid-template-areas:"idx main tools"; grid-template-columns:minmax(10rem,.85fr) minmax(0,3.2fr) minmax(11rem,1fr); } }
+  @media (max-width:800px) { .orl-consulta-grid { grid-template-areas:"idx" "tools" "main"; grid-template-columns:minmax(0,1fr); } .orl-consulta-tools { position:static; } }
+}
+
+/* Barra superior en móvil: nada se sale de la pantalla; el nombre de la clínica se recorta con puntos suspensivos */
+@media screen and (max-width:600px) {
+  .orl-shell-top { gap:.4rem; padding:.5rem; }
+  .orl-shell-top .orl-brand { min-width:0; flex:1 1 auto; overflow:hidden; }
+  .orl-brand-txt { min-width:0; overflow:hidden; white-space:nowrap; }
+  .orl-brand-txt small { overflow:hidden; text-overflow:ellipsis; }
+  .orl-tools { flex:0 0 auto; margin-left:0; gap:.3rem; }
+  .orl-user summary { max-width:5.5rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}
+
+/* Tablas en móvil: se desplazan dentro de su tarjeta, sin ensanchar la página */
+@media screen and (max-width:700px) {
+  .orl-work table.table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+
+/* Indicador de la sección en la que está el profesional (columna derecha; franja fija en móvil) */
+@media screen {
+  .orl-seccion-actual { display:flex; flex-direction:column; gap:.15rem; margin:0 0 1rem; padding:.7rem .85rem; background:var(--orl-subtle); border-left:5px solid var(--orl-turq-txt); border-radius:.5rem; }
+  .orl-seccion-actual span, .orl-seccion-franja span { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:#4a5966; }
+  .orl-seccion-actual strong { font-size:1.1rem; color:var(--orl-accent); overflow-wrap:anywhere; }
+  .orl-seccion-franja { display:none; }
+  @media (max-width:800px) {
+    .orl-seccion-actual { display:none; }
+    .orl-seccion-franja { display:block; position:sticky; top:4.25rem; z-index:20; margin:0 0 .75rem; padding:.55rem .85rem; background:var(--orl-subtle); border-left:5px solid var(--orl-turq-txt); border-radius:.5rem; box-shadow:var(--orl-elevation); }
+  }
+}
+html.orl-contraste .orl-seccion-actual, html.orl-contraste .orl-seccion-franja { background:#fff; border-color:#000; }
+
+/* Índice y herramientas: acompañan al profesional al bajar; la sección actual se marca con fuerza */
+@media screen {
+  .orl-at-side { grid-area:side; align-self:start; min-width:0; }
+  .orl-consulta-grid { grid-template-areas:"side main"; grid-template-columns:minmax(12rem,.8fr) minmax(0,3fr); }
+  .orl-at-side { position:sticky; top:var(--orl-at-bajo, 5.25rem); max-height:calc(100vh - var(--orl-at-bajo, 5.25rem) - 1rem); overflow-y:auto; }
+  .orl-at-side > nav.orl-at-index, .orl-at-side > .orl-consulta-tools { position:static; margin-bottom:.75rem; }
+  .orl-at-side .orl-seccion-actual { display:none; }
+  @media (min-width:1280px) {
+    .orl-at-side { display:contents; }
+    .orl-consulta-grid { grid-template-areas:"idx main tools"; grid-template-columns:minmax(11rem,.85fr) minmax(0,3.2fr) minmax(12rem,1fr); }
+    .orl-consulta-grid > .orl-at-side > nav.orl-at-index { grid-area:idx; position:sticky; top:var(--orl-at-bajo, 5.25rem); align-self:start; max-height:calc(100vh - var(--orl-at-bajo, 5.25rem) - 1rem); overflow-y:auto; }
+    .orl-consulta-grid > .orl-at-side > .orl-consulta-tools { grid-area:tools; position:sticky; top:var(--orl-at-bajo, 5.25rem); align-self:start; max-height:calc(100vh - var(--orl-at-bajo, 5.25rem) - 1rem); overflow-y:auto; }
+    .orl-at-side .orl-seccion-actual { display:flex; }
+  }
+  @media (max-width:800px) {
+    .orl-consulta-grid { grid-template-areas:"side" "main"; grid-template-columns:minmax(0,1fr); }
+    .orl-at-side { position:static; max-height:none; overflow:visible; }
+  }
+  #consulta-secciones a[aria-current="location"] { background:#cfe6f2; box-shadow:inset 5px 0 var(--orl-turq-txt); font-weight:700; color:var(--orl-accent); }
+  #consulta-secciones a[aria-current="location"]::before { content:"▸ "; }
+}
+html.orl-contraste #consulta-secciones a[aria-current="location"] { background:#fff; outline:2px solid #000; }
+
+/* Encabezado fijo de la atención más compacto en escritorio: estado del guardado y alergia en la misma fila */
+@media screen and (min-width:992px) {
+  .orl-at-head { padding:.65rem 1.25rem; gap:.4rem 1.25rem; }
+  .orl-at-head .orl-consulta-guardado { flex:1 1 18rem; order:3; margin:0; }
+  .orl-at-head .orl-alerta-alergia { order:4; }
+}
