@@ -75,7 +75,7 @@
   var indice = document.getElementById('consulta-secciones');
   if (!indice) return;
   if (indice.dataset.orlInit) return; indice.dataset.orlInit = '1';
-  var enlaces = Array.from(indice.querySelectorAll('a'));
+  var enlaces = Array.from(indice.querySelectorAll('a')).filter(function (a) { return a.hash; });   // «Medicamentos y órdenes» abre otra pantalla: no es una sección de esta página
   var secciones = enlaces.map(function (a) { return a.hash ? document.getElementById(a.hash.slice(1)) : null; });
   // El encabezado del paciente queda fijo arriba: el índice y las herramientas se colocan justo debajo de él (nunca tapados).
   var raiz = document.documentElement, encabezado = document.querySelector('.orl-at-head'), bajo = 0;

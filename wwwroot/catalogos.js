@@ -39,7 +39,12 @@
   function mostrar(el, datos) {
     lista.innerHTML = '';
     items = datos;
-    if (!datos.length) { cerrar(); return; }
+    if (!datos.length) {   // sin resultados: se dice, en vez de dejar la lista vacía
+      var vacio = document.createElement('li'); vacio.setAttribute('role', 'option'); vacio.className = 'orl-cie-vacio'; vacio.textContent = 'Sin resultados para \u00AB' + el.value.trim() + '\u00BB en el cat\u00E1logo cargado.';
+      lista.appendChild(vacio);
+      var r0 = el.getBoundingClientRect(); lista.style.left = (r0.left + window.scrollX) + 'px'; lista.style.top = (r0.bottom + window.scrollY + 2) + 'px'; lista.style.minWidth = Math.max(r0.width, 360) + 'px';
+      lista.hidden = false; return;
+    }
     datos.forEach(function (h) {
       var li = document.createElement('li');
       li.setAttribute('role', 'option');
