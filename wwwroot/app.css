@@ -533,3 +533,8 @@ a.orl-fila-nombre:hover { color:var(--orl-accent); text-decoration:underline; }
 .orl-at-side .orl-at-tools a { padding:.45rem .6rem; min-height:2.75rem; }
 .orl-at-side .orl-at-tools a small { display:none; }
 .orl-at-side .orl-tools-nota { margin:0 0 .5rem; }
+
+/* Botón de ingreso con avance */
+.orl-btn-progreso { position:relative; overflow:hidden; }
+.orl-btn-progreso .orl-progreso-barra { position:absolute; left:0; bottom:0; height:4px; width:0; background:rgba(255,255,255,.85); transition:width .12s linear; }
+.orl-btn-ocupado { cursor:progress; opacity:1; }

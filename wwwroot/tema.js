@@ -75,4 +75,15 @@
   }
   new MutationObserver(autoImprimir).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("load", autoImprimir);
+  // Indicador de avance al ingresar: el botón muestra «Ingresando… N %» mientras el servidor responde (el porcentaje es un avance estimado).
+  document.addEventListener("submit", function (e) {
+    var f = e.target, b = f.querySelector && f.querySelector("button[data-progreso]");
+    if (!b || b.dataset.orlOcupado || (f.checkValidity && !f.checkValidity())) return;
+    b.dataset.orlOcupado = "1";
+    var texto = b.dataset.progreso, n = 0, barra = document.createElement("span"); barra.className = "orl-progreso-barra"; b.appendChild(barra);
+    function paso() { n = Math.min(95, n + Math.max(1, Math.round((95 - n) / 12))); b.firstChild.nodeValue = texto + "… " + n + " %"; barra.style.width = n + "%"; }
+    b.firstChild.nodeValue = texto + "… 0 %"; b.setAttribute("aria-busy", "true"); b.classList.add("orl-btn-ocupado");
+    var t = setInterval(function () { if (!b.isConnected) clearInterval(t); else paso(); }, 120);
+    setTimeout(function () { b.disabled = true; }, 0);   // se desactiva después del envío para no repetir el clic
+  });
 })();
