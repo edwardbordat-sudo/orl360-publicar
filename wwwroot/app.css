@@ -462,3 +462,20 @@ input.text-uppercase { text-transform:uppercase; }
 /* «Medicamentos y órdenes» al final del índice de secciones: abre otra pantalla */
 #consulta-secciones .orl-sec-aparte { margin-top:.5rem; padding-top:.5rem; border-top:1px solid #cfd8e1; }
 #consulta-secciones .orl-sec-aparte small { display:block; font-weight:400; color:#4a5966; }
+
+/* Administración · versiones de catálogos: la tabla cabe en pantalla (fuente larga recortada, acciones apiladas) */
+.orl-tabla-versiones { font-size:.95rem; }
+.orl-tabla-versiones td, .orl-tabla-versiones th { vertical-align:middle; }
+.orl-tabla-versiones .orl-fuente { max-width:16rem; }
+.orl-tabla-versiones .orl-fuente span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.orl-tabla-versiones .orl-acciones-v { display:flex; flex-direction:column; gap:.3rem; min-width:9rem; }
+.orl-tabla-versiones .orl-acciones-v .btn { min-height:44px; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+.orl-tabla-versiones .orl-badge { white-space:nowrap; }
+
+/* Ventana emergente «falta para finalizar» y aviso dentro de la sección */
+dialog.orl-modal { border:3px solid #b42318; border-radius:.75rem; padding:1.25rem 1.5rem; max-width:min(32rem, 92vw); box-shadow:0 1rem 3rem rgba(0,0,0,.35); }
+dialog.orl-modal::backdrop { background:rgba(10,30,50,.55); }
+dialog.orl-modal li { margin:.35rem 0; font-size:1.1rem; }
+.orl-falta { margin-bottom:.75rem; font-weight:600; }
+#consulta-secciones { overflow-x:hidden; }
+#consulta-secciones .orl-sec-aparte a { display:flex; align-items:center; gap:.5rem; }
