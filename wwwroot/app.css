@@ -498,3 +498,13 @@ dialog.orl-modal li { margin:.35rem 0; font-size:1.1rem; }
   .orl-at-head .orl-alerta-alergia, .orl-at-head .orl-alerta-pend { justify-self:stretch; }
 }
 .orl-cie-lista .orl-cie-vacio { color:#4a5966; font-style:italic; cursor:default; }
+
+/* Medicamentos y órdenes: secciones plegables (cerradas hasta que se necesiten) */
+details.orl-plegable > summary { cursor:pointer; list-style:none; display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .75rem; min-height:3rem; padding:.2rem 0; }
+details.orl-plegable > summary::-webkit-details-marker { display:none; }
+details.orl-plegable > summary::before { content:"\25B8"; font-size:1.2rem; color:var(--orl-accent); transition:transform .15s; }
+details.orl-plegable[open] > summary::before { transform:rotate(90deg); }
+details.orl-plegable > summary .h4 { margin:0; color:var(--orl-accent); font-weight:700; }
+.orl-plegable-info { color:#4a5966; font-size:.95rem; }
+details.orl-plegable[open] > summary { border-bottom:1px solid var(--orl-line); margin-bottom:1rem; }
+details.orl-plegable > summary:focus-visible { outline:3px solid var(--orl-turq); outline-offset:3px; border-radius:.4rem; }
