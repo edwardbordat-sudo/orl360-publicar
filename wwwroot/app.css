@@ -656,3 +656,7 @@ details.orl-config > summary .h4 { margin:0; }
 #panel-dia .orl-cita-acc { grid-column: 1 / -1; justify-content: flex-start; }
 .orl-slot-off { background: #e9edf1; color: #8a97a3; border: 1px dashed #c3ccd5; cursor: not-allowed; text-decoration: line-through; }
 .orl-slot-off:hover, .orl-slot-off:focus { background: #e3e8ee; color: #5b6770; }
+.orl-prof-chip { display: inline-flex; align-items: center; gap: .35rem; font-weight: 500; color: #4a5966; }
+.orl-prof-dot { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; flex: none; }
+.orl-cal-dia { background: color-mix(in srgb, var(--medico, #0f766e) 7%, white); }
+.orl-cal-dia:hover { background: color-mix(in srgb, var(--medico, #0f766e) 16%, white); }
