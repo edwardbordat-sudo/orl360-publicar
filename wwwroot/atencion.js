@@ -100,6 +100,22 @@
   var espera = null;
   window.addEventListener('scroll', function () { if (espera) return; espera = requestAnimationFrame(function () { espera = null; porDesplazamiento(); }); }, { passive: true, capture: true });   // sigue el desplazamiento mientras se mueve, no cuando se detiene
   window.addEventListener('hashchange', function () { var k = enlaces.findIndex(function (a) { return a.hash === window.location.hash; }); if (k >= 0) marcar(k); });
+  // Al guardar (o agregar una alergia, finalizar…) la página se vuelve a cargar: se recuerda la sección y su posición en pantalla para dejar al usuario donde estaba.
+  var KEY = 'orl-at-pos:', formAt = document.getElementById('atencion-form');
+  if (formAt) formAt.addEventListener('submit', function () {
+    var i = enlaces.findIndex(function (a) { return a.getAttribute('aria-current') === 'location'; });
+    var s = i >= 0 ? secciones[i] : null;
+    if (!s) return;
+    window.name = KEY + JSON.stringify({ p: window.location.pathname, id: s.id, t: Math.round(s.getBoundingClientRect().top) });   // window.name sobrevive a la recarga de la pestaña sin usar almacenamiento
+  });
+  var guardada = null;
+  if (window.name.indexOf(KEY) === 0) { try { guardada = JSON.parse(window.name.slice(KEY.length)); } catch (e) { } window.name = ''; }
   var inicial = enlaces.findIndex(function (a) { return a.hash === window.location.hash; });
-  if (inicial >= 0) marcar(inicial); else porDesplazamiento();
+  if (guardada && guardada.p === window.location.pathname && !window.location.hash) {
+    var destino = document.getElementById(guardada.id);
+    if (destino) {
+      var ir = function () { window.scrollTo({ top: window.scrollY + destino.getBoundingClientRect().top - guardada.t, behavior: 'instant' }); porDesplazamiento(); };
+      ir(); window.addEventListener('load', ir, { once: true });
+    } else porDesplazamiento();
+  } else if (inicial >= 0) marcar(inicial); else porDesplazamiento();
 }());

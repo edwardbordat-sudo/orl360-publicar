@@ -5,11 +5,15 @@
   function guardar(k, v) { try { localStorage.setItem("orl360." + k, v ? "1" : "0"); } catch (e) { } }
   // Dentro de una atención clínica el menú se oculta solo para dar todo el ancho al registro (no cambia la preferencia guardada);
   // con el botón de menú se puede abrir durante esa atención y al salir vuelve a lo que cada persona tenga configurado.
+  // El estado vive en memoria (no depende de que el navegador permita guardar datos) y se reinicia al entrar a otra atención.
+  var atAbierto = false, atRuta = "";
   function enAtencion() { return /\/atencion\/\d+(\/|$)/.test(window.location.pathname); }
-  function menuAtencionAbierto() { try { return sessionStorage.getItem("orl360.menuAtencionAbierto") === "1"; } catch (e) { return false; } }
+  function idAtencion() { var m = /\/atencion\/(\d+)/.exec(window.location.pathname); return m ? m[1] : ""; }
   function menuCerrado() {
     if (window.innerWidth < 992) return false;
-    return enAtencion() ? !menuAtencionAbierto() : leer("menucerrado");
+    if (!enAtencion()) { atAbierto = false; atRuta = ""; return leer("menucerrado"); }
+    if (idAtencion() !== atRuta) { atRuta = idAtencion(); atAbierto = false; }
+    return !atAbierto;
   }
   function aplicar() {
     h.classList.toggle(K.texto, leer("texto"));
@@ -30,7 +34,7 @@
       return;
     }
     else if (t === "menu") {
-      if (window.innerWidth >= 992 && enAtencion()) { try { sessionStorage.setItem("orl360.menuAtencionAbierto", menuAtencionAbierto() ? "0" : "1"); } catch (e) { } }
+      if (window.innerWidth >= 992 && enAtencion()) { menuCerrado(); atAbierto = !atAbierto; }
       else if (window.innerWidth >= 992) guardar("menucerrado", !leer("menucerrado"));
       else h.classList.toggle("orl-menu-abierto");
       e.stopPropagation();
