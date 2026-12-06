@@ -508,3 +508,28 @@ details.orl-plegable > summary .h4 { margin:0; color:var(--orl-accent); font-wei
 .orl-plegable-info { color:#4a5966; font-size:.95rem; }
 details.orl-plegable[open] > summary { border-bottom:1px solid var(--orl-line); margin-bottom:1rem; }
 details.orl-plegable > summary:focus-visible { outline:3px solid var(--orl-turq); outline-offset:3px; border-radius:.4rem; }
+
+/* Listas de trabajo (Atenciones): filas con nombre, dato secundario, estado y acción */
+.orl-lista-cab { display:flex; align-items:center; gap:.6rem; padding-bottom:.6rem; margin-bottom:.4rem; border-bottom:1px solid var(--orl-line); }
+.orl-lista-cab h2 { color:var(--orl-accent); font-weight:700; }
+.orl-contador { display:inline-flex; align-items:center; justify-content:center; min-width:1.9rem; height:1.9rem; padding:0 .5rem; border-radius:1rem; background:var(--orl-accent); color:#fff; font-weight:700; font-size:.95rem; }
+.orl-vacio { color:#4a5966; margin:.75rem 0 .25rem; }
+.orl-filas { list-style:none; margin:0; padding:0; }
+.orl-fila { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; padding:.75rem .25rem; border-bottom:1px solid var(--orl-line); }
+.orl-fila:last-child { border-bottom:0; }
+.orl-fila-datos { flex:1 1 16rem; min-width:0; display:flex; flex-direction:column; gap:.1rem; }
+.orl-fila-nombre { font-size:1.1rem; font-weight:700; color:var(--orl-ink); text-decoration:none; overflow-wrap:anywhere; }
+a.orl-fila-nombre:hover { color:var(--orl-accent); text-decoration:underline; }
+.orl-fila-sub { font-size:.93rem; color:#4a5966; }
+.orl-fila-accion { min-height:3rem; min-width:9rem; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+@media (max-width: 575.98px) { .orl-fila-accion { width:100%; } }
+
+/* Herramientas de la atención en la barra izquierda (debajo de las secciones): sin columna derecha */
+@media screen and (min-width:992px) {
+  .orl-consulta-grid { grid-template-areas:"side main" !important; grid-template-columns:minmax(14rem,.8fr) minmax(0,3.8fr) !important; }
+  .orl-at-side { display:block !important; grid-area:side !important; position:sticky; top:var(--orl-at-bajo, 5.25rem); align-self:start; max-height:calc(100vh - var(--orl-at-bajo, 5.25rem) - 1rem); overflow-y:auto; overflow-x:hidden; }
+  .orl-consulta-grid > .orl-at-side > nav.orl-at-index, .orl-consulta-grid > .orl-at-side > .orl-consulta-tools { grid-area:auto !important; position:static !important; max-height:none !important; overflow:visible !important; margin-bottom:.75rem; }
+}
+.orl-at-side .orl-at-tools a { padding:.45rem .6rem; min-height:2.75rem; }
+.orl-at-side .orl-at-tools a small { display:none; }
+.orl-at-side .orl-tools-nota { margin:0 0 .5rem; }
