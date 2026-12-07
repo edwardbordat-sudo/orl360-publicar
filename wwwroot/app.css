@@ -1,4 +1,7 @@
 :root { --orl-ink:#1b2a3a; --orl-accent:#16476D; --orl-turq:#168B91; --orl-turq-txt:#0F6D72; --orl-bg:#F2F6FA; --orl-line:#dde3e8; --orl-side:15rem; }
+/* Escala base: equivale a ver la aplicación al 75 % de zoom (decisión de la clínica); «Texto grande» y la impresión vuelven al 100 %. */
+html { font-size:75%; }
+html.orl-texto-grande { font-size:100%; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--orl-ink); background: var(--orl-bg); font-size: 1.05rem; }
 h1:focus { outline: none; }
 .orl-top { display:flex; justify-content:space-between; align-items:center; padding:.75rem 1.5rem; background:#fff; border-bottom:1px solid #dde3e8; }
@@ -39,6 +42,7 @@ h1:focus { outline: none; }
   .orl-at-index, .orl-actionbar,
   .orl-auth-hero,
   .orl-top, .orl-nav, .orl-shell-top, .orl-side, .orl-bottom, .orl-skip, .no-imprimir, .orl-footer { display:none !important; }
+  html, html.orl-texto-grande { font-size:100%; }
   body { background:#fff; font-size:11pt; }
   .orl-card { border:none; padding:0; }
   .orl-main { max-width:none; margin:0; }
