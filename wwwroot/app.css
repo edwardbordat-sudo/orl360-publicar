@@ -38,7 +38,7 @@ h1:focus { outline: none; }
   .orl-toolbar, .orl-cita-acc,
   .orl-at-index, .orl-actionbar,
   .orl-auth-hero,
-  .orl-top, .orl-nav, .orl-shell-top, .orl-side, .orl-bottom, .orl-skip, .no-imprimir, footer { display:none !important; }
+  .orl-top, .orl-nav, .orl-shell-top, .orl-side, .orl-bottom, .orl-skip, .no-imprimir, .orl-footer { display:none !important; }
   body { background:#fff; font-size:11pt; }
   .orl-card { border:none; padding:0; }
   .orl-main { max-width:none; margin:0; }
@@ -660,3 +660,31 @@ details.orl-config > summary .h4 { margin:0; }
 .orl-prof-dot { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; flex: none; }
 .orl-cal-dia { background: color-mix(in srgb, var(--medico, #0f766e) 7%, white); }
 .orl-cal-dia:hover { background: color-mix(in srgb, var(--medico, #0f766e) 16%, white); }
+
+/* Historia clínica de una atención: carta vertical, márgenes de 13 mm, azul médico, encabezado del paciente repetido en cada página */
+.hc-at { --orl-accent:#0b4f8a; page:hc; }
+.hc-at .hc-hoja { width:100%; border-collapse:collapse; } .hc-at .hc-hoja > thead, .hc-at .hc-hoja > tbody > tr > td { padding:0; }
+.hc-at .hc-hoja > thead { display:none; } .hc-at .hc-hoja > tbody > tr > td, .hc-at .hc-hoja > thead td { padding:0; vertical-align:top; }
+.hc-at .hc-enc { display:flex; align-items:center; gap:1rem; text-align:left; border-bottom:3px solid #0b4f8a; }
+.hc-at .hc-logo { flex:0 0 auto; } .hc-logo-img { display:block; max-height:3.6rem; max-width:9rem; width:auto; height:auto; }
+.hc-at .hc-enc-txt { flex:1 1 auto; } .hc-clinica { font-size:1.15rem; font-weight:700; color:#0b4f8a; } .hc-sede { font-weight:600; color:#1f2d3a; }
+.hc-at h1, .hc-at h2 { color:#0b4f8a; } .hc-at h2 { font-size:1.05rem; border-bottom:1.5px solid #0b4f8a; padding-bottom:.15rem; margin:1.1rem 0 .5rem; }
+.hc-at h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:#0b4f8a; margin:.1rem 0 .15rem; }
+.hc-at .hc-tabla th { color:#1f2d3a; border-bottom:1.5px solid #1f2d3a; }
+.hc-at .hc-sello { border:1.5px solid currentColor; }
+.hc-at .hc-sello-borrador { color:#7a4f00; background:#fff7e0; letter-spacing:.14em; }
+.hc-corrido { display:flex; justify-content:space-between; gap:1rem; font-size:8.5pt; color:#1f2d3a; border-bottom:1px solid #1f2d3a; padding:0 0 1.5mm; margin-bottom:2.5mm; }
+@page hc { size:letter portrait; margin:13mm;
+  @bottom-center { content:none; }
+  @bottom-left { content:"Documento confidencial"; font:8pt Arial, Helvetica, sans-serif; color:#1f2d3a; }
+  @bottom-right { content:"Página " counter(page) " de " counter(pages); font:8pt Arial, Helvetica, sans-serif; color:#1f2d3a; } }
+@media print {
+  .hc-at { font-size:9.5pt; line-height:1.35; color:#000; }
+  .hc-at .hc-hoja > thead { display:table-header-group; }
+  .hc-at .hc-tabla { font-size:9pt; } .hc-at .hc-tabla thead { display:table-header-group; } .hc-at .hc-tabla tr, .hc-at .hc-tabla td { break-inside:avoid; }
+  .hc-at .hc-bloque > h2, .hc-at .hc-campo > h4 { break-after:avoid; }
+  .hc-at .hc-corta { break-inside:avoid; } .hc-at .hc-campo { break-inside:auto; } .hc-at p { orphans:3; widows:3; }
+  .hc-at .at-alerta { border-width:2px; font-weight:600; }
+  .hc-at .hc-logo-img { max-height:14mm; }
+  .hc-at .hc-sello, .hc-at .at-alerta, .hc-at .at-ident section { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
