@@ -11,6 +11,16 @@
       if (el) cont.appendChild(el);   // los que no están en la lista (menú nuevo) quedan al final
     });
   }
+  // La posición de desplazamiento del menú se conserva entre pantallas (no vuelve arriba al elegir una opción).
+  var SK = "orl360.menu.scroll";
+  function restaurarScroll() {
+    var m = document.querySelector(".orl-side"); if (!m) return;
+    var y = 0; try { y = parseInt(sessionStorage.getItem(SK) || "0", 10) || 0; } catch (e) { }
+    if (y > 0) m.scrollTop = y;
+  }
+  document.addEventListener("scroll", function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains("orl-side")) { try { sessionStorage.setItem(SK, String(e.target.scrollTop)); } catch (x) { } }
+  }, true);
   function aplicar() {
     var r = raiz(); if (!r) return;
     var st = leer();
@@ -21,6 +31,7 @@
       if (st.abiertos && g in st.abiertos && !d.querySelector("a.active")) d.open = !!st.abiertos[g];
     });
     var rb = document.querySelector("[data-menu=reiniciar]"); if (rb) rb.hidden = !(st.grupos || st.items);
+    restaurarScroll(); requestAnimationFrame(restaurarScroll);
   }
   function capturar() {
     var r = raiz(), st = leer(); if (!r) return;

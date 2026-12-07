@@ -703,3 +703,28 @@ details.orl-side-grupo > summary.orl-side-h:hover { background:#eaf1f7; }
 .orl-arrastre-despues { box-shadow:0 3px 0 var(--orl-turq); }
 .orl-side-reset { background:none; border:0; padding:.25rem .5rem; font-size:.75rem; color:#4a5966; text-decoration:underline; cursor:pointer; }
 @media print { .orl-side-reset { display:none !important; } }
+
+/* Calendario: selector de profesional dentro de la barra del mes (gana el espacio de la tarjeta superior) */
+.orl-cal-barra { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.orl-cal-prof { display:flex; gap:.5rem; align-items:center; flex:1 1 14rem; min-width:0; margin:0; }
+.orl-cal-prof .form-select { flex:1 1 auto; min-width:0; }
+.orl-cal-mes { white-space:nowrap; }
+@media print { .orl-cal-prof { display:none !important; } }
+
+/* Menú lateral fijo en pantallas anchas: siempre a la vista y con su propio desplazamiento */
+@media (min-width: 992px) {
+  .orl-side { position:sticky; top:0; align-self:flex-start; max-height:100vh; overflow-y:auto; }
+}
+
+/* Logo de la empresa en la barra superior y en el inicio */
+.orl-logo-img { height:2.4rem; max-width:8rem; object-fit:contain; border-radius:.3rem; background:#fff; }
+.orl-home-logo { height:4.5rem; max-width:12rem; object-fit:contain; margin-right:1rem; }
+.orl-dashboard-head { align-items:center; }
+.orl-home-id { display:flex; align-items:center; min-width:0; }
+
+/* Configuración de la agenda: secciones elegidas con botones a la derecha */
+.orl-cfg-grid { display:grid; grid-template-columns:minmax(0,1fr) 17rem; gap:1rem; align-items:start; }
+.orl-cfg-nav { display:flex; flex-direction:column; gap:.5rem; position:sticky; top:1rem; }
+.orl-cfg-nav .btn { text-align:left; white-space:normal; }
+@media (max-width: 991px) { .orl-cfg-grid { grid-template-columns:1fr; } .orl-cfg-nav { order:-1; position:static; } }
+@media print { .orl-cfg-nav { display:none !important; } }
