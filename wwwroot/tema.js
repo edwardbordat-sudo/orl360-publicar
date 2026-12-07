@@ -86,6 +86,26 @@
     var t = setInterval(function () { if (!b.isConnected) clearInterval(t); else paso(); }, 120);
     setTimeout(function () { b.disabled = true; }, 0);   // se desactiva después del envío para no repetir el clic
   });
+  // Estado de carga general: el botón que envía muestra «Guardando…» (u otro texto) y no admite un segundo envío; los datos digitados no se tocan.
+  (function () {
+    var ocupado = null;
+    function liberar() { if (!ocupado) return; var b = ocupado; ocupado = null; b.removeAttribute("aria-busy"); if (b.dataset.orlTxt && !b.querySelector("*")) b.textContent = b.dataset.orlTxt; }
+    document.addEventListener("submit", function (e) { if (ocupado) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // sin envíos duplicados
+    document.addEventListener("submit", function (e) {   // fase de burbuja: ya corrieron las validaciones de la página
+      var f = e.target, b = e.submitter;
+      if (!f || !b || e.defaultPrevented || f.getAttribute("method") !== "post" || b.hasAttribute("data-progreso")) return;
+      ocupado = b; b.setAttribute("aria-busy", "true");
+      if (!b.querySelector("*")) {
+        b.dataset.orlTxt = b.textContent;
+        var v = (b.value || "").toLowerCase(), t = b.dataset.ocupado || (/guardar/.test(v) ? "Guardando…" : /finalizar/.test(v) ? "Finalizando…" : /firmar/.test(v) ? "Firmando…" : /anular/.test(v) ? "Anulando…" : "Procesando…");
+        setTimeout(function () { if (ocupado === b) b.textContent = t; }, 0);
+      }
+      setTimeout(liberar, 30000);
+    }, false);
+    window.addEventListener("pageshow", liberar);
+    function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", liberar); else setTimeout(enganchar, 300); }
+    enganchar();
+  })();
   // Selector de hora propio: la lista se desplaza con la rueda y también ARRASTRANDO con el mouse (el selector nativo del navegador solo admite la rueda).
   // Los campos son de texto «HH:MM» con data-hora (y data-paso en minutos): también se puede escribir la hora directamente.
   var horaPanel = null, horaInput = null;
