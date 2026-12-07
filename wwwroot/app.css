@@ -688,3 +688,14 @@ details.orl-config > summary .h4 { margin:0; }
   .hc-at .hc-logo-img { max-height:14mm; }
   .hc-at .hc-sello, .hc-at .at-alerta, .hc-at .at-ident section { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
+
+/* Menú lateral reordenable */
+#orl-side-grupos > details.orl-side-grupo { margin:.25rem 0; border-radius:.5rem; }
+details.orl-side-grupo > summary.orl-side-h { margin:.5rem .25rem .15rem; padding:.45rem .5rem; border-radius:.4rem; cursor:grab; user-select:none; }
+details.orl-side-grupo > summary.orl-side-h:hover { background:#eaf1f7; }
+.orl-side li[data-item] { cursor:grab; }
+.orl-arrastrando { opacity:.45; }
+.orl-arrastre-antes { box-shadow:0 -3px 0 var(--orl-turq); }
+.orl-arrastre-despues { box-shadow:0 3px 0 var(--orl-turq); }
+.orl-side-reset { background:none; border:0; padding:.25rem .5rem; font-size:.75rem; color:#4a5966; text-decoration:underline; cursor:pointer; }
+@media print { .orl-side-reset { display:none !important; } }
