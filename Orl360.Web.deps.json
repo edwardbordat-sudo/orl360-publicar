@@ -7,18 +7,18 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "Orl360.Web/0.9.50": {
+      "Orl360.Web/0.9.51": {
         "dependencies": {
-          "Orl360.AI": "0.9.50",
-          "Orl360.Application": "0.9.50",
-          "Orl360.Catalogs": "0.9.50",
-          "Orl360.Database": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.Infrastructure": "0.9.50",
-          "Orl360.Licensing": "0.9.50",
-          "Orl360.MultiTenancy": "0.9.50",
-          "Orl360.Provisioning": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.AI": "0.9.51",
+          "Orl360.Application": "0.9.51",
+          "Orl360.Catalogs": "0.9.51",
+          "Orl360.Database": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.Infrastructure": "0.9.51",
+          "Orl360.Licensing": "0.9.51",
+          "Orl360.MultiTenancy": "0.9.51",
+          "Orl360.Provisioning": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Web.dll": {}
@@ -393,140 +393,140 @@
           }
         }
       },
-      "Orl360.AI/0.9.50": {
+      "Orl360.AI/0.9.51": {
         "dependencies": {
-          "Orl360.Application": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Application": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.AI.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Application/0.9.50": {
+      "Orl360.Application/0.9.51": {
         "dependencies": {
-          "Orl360.Domain": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Domain": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Application.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Catalogs/0.9.50": {
+      "Orl360.Catalogs/0.9.51": {
         "dependencies": {
-          "Orl360.Application": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Application": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Catalogs.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Database/0.9.50": {
+      "Orl360.Database/0.9.51": {
         "runtime": {
           "Orl360.Database.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Domain/0.9.50": {
+      "Orl360.Domain/0.9.51": {
         "dependencies": {
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Domain.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Infrastructure/0.9.50": {
+      "Orl360.Infrastructure/0.9.51": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Data.SqlClient": "8.0.0",
           "Microsoft.Extensions.Identity.Core": "11.0.0",
           "Microsoft.Extensions.Options": "11.0.0",
-          "Orl360.Application": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.MultiTenancy": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Application": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.MultiTenancy": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Infrastructure.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Licensing/0.9.50": {
+      "Orl360.Licensing/0.9.51": {
         "dependencies": {
-          "Orl360.Application": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Application": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.Licensing.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.MultiTenancy/0.9.50": {
+      "Orl360.MultiTenancy/0.9.51": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Data.SqlClient": "8.0.0",
-          "Orl360.Shared": "0.9.50"
+          "Orl360.Shared": "0.9.51"
         },
         "runtime": {
           "Orl360.MultiTenancy.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Provisioning/0.9.50": {
+      "Orl360.Provisioning/0.9.51": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Data.SqlClient": "8.0.0",
           "Microsoft.Extensions.Identity.Core": "11.0.0",
           "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "Microsoft.Extensions.Options": "11.0.0",
-          "Orl360.Application": "0.9.50",
-          "Orl360.Database": "0.9.50",
-          "Orl360.Domain": "0.9.50",
-          "Orl360.MultiTenancy": "0.9.50",
-          "Orl360.Shared": "0.9.50",
+          "Orl360.Application": "0.9.51",
+          "Orl360.Database": "0.9.51",
+          "Orl360.Domain": "0.9.51",
+          "Orl360.MultiTenancy": "0.9.51",
+          "Orl360.Shared": "0.9.51",
           "dbup-sqlserver": "7.2.0"
         },
         "runtime": {
           "Orl360.Provisioning.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       },
-      "Orl360.Shared/0.9.50": {
+      "Orl360.Shared/0.9.51": {
         "runtime": {
           "Orl360.Shared.dll": {
-            "assemblyVersion": "0.9.50.0",
-            "fileVersion": "0.9.50.0"
+            "assemblyVersion": "0.9.51.0",
+            "fileVersion": "0.9.51.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "Orl360.Web/0.9.50": {
+    "Orl360.Web/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -720,52 +720,52 @@
       "path": "system.security.cryptography.protecteddata/10.0.15",
       "hashPath": "system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
     },
-    "Orl360.AI/0.9.50": {
+    "Orl360.AI/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Application/0.9.50": {
+    "Orl360.Application/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Catalogs/0.9.50": {
+    "Orl360.Catalogs/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Database/0.9.50": {
+    "Orl360.Database/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Domain/0.9.50": {
+    "Orl360.Domain/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Infrastructure/0.9.50": {
+    "Orl360.Infrastructure/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Licensing/0.9.50": {
+    "Orl360.Licensing/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.MultiTenancy/0.9.50": {
+    "Orl360.MultiTenancy/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Provisioning/0.9.50": {
+    "Orl360.Provisioning/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Shared/0.9.50": {
+    "Orl360.Shared/0.9.51": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -728,3 +728,40 @@ details.orl-side-grupo > summary.orl-side-h:hover { background:#eaf1f7; }
 .orl-cfg-nav .btn { text-align:left; white-space:normal; }
 @media (max-width: 991px) { .orl-cfg-grid { grid-template-columns:1fr; } .orl-cfg-nav { order:-1; position:static; } }
 @media print { .orl-cfg-nav { display:none !important; } }
+
+/* ===== Diseño 2026: menú oscuro y tarjetas suaves (según maqueta aprobada) ===== */
+:root { --orl-nav:#0F2A43; --orl-nav-2:#173B5C; --orl-nav-txt:#DCE8F3; --orl-nav-mut:#8FA9C2; --orl-mint:#7FE3C4; --orl-mint-txt:#0B2A3A; --orl-bg:#EEF3F8; --orl-radius:.9rem; }
+.orl-side { background:var(--orl-nav); border-right:0; color:var(--orl-nav-txt); }
+.orl-side a { color:var(--orl-nav-txt); font-weight:500; }
+.orl-side a:hover { background:rgba(255,255,255,.09); color:#fff; }
+.orl-side a.active { background:var(--orl-mint); color:var(--orl-mint-txt); font-weight:700; box-shadow:none; }
+.orl-side-h { color:var(--orl-nav-mut); }
+.orl-side-ver, .orl-side .btn-link, .orl-side button { color:var(--orl-nav-mut); }
+.orl-side .btn-link:hover, .orl-side button:hover { color:#fff; }
+.orl-side-grupo[open] > .orl-side-h { color:#B9CDE0; }
+.orl-side li.orl-arrastrando, .orl-side .orl-soltar { outline-color:var(--orl-mint); }
+@media (max-width:991.98px) { .orl-side { box-shadow:4px 0 18px rgba(0,0,0,.35); } }
+.orl-card, .orl-at-head, .orl-at-index, .orl-kpi, .orl-fila-item, .orl-cita { border-radius:var(--orl-radius); border-color:#e1e8ef; }
+.orl-card { box-shadow:0 2px 10px rgba(16,42,67,.06); }
+.orl-shell-top { box-shadow:0 1px 8px rgba(16,42,67,.06); }
+.btn { border-radius:.65rem; }
+.btn-success { --bs-btn-bg:var(--orl-turq-txt); --bs-btn-border-color:var(--orl-turq-txt); --bs-btn-hover-bg:#0b5659; --bs-btn-hover-border-color:#0b5659; --bs-btn-active-bg:#0b5659; }
+html.orl-contraste .orl-side { background:#000; }
+html.orl-contraste .orl-side a { color:#fff; }
+html.orl-contraste .orl-side a.active { background:#fff; color:#000; }
+html.orl-contraste .orl-side-h, html.orl-contraste .orl-side-ver { color:#ddd; }
+.orl-una [hidden], .orl-una > .orl-card[hidden] { display:none !important; }
+.orl-at-index a[aria-current="location"] { background:var(--orl-nav); color:#fff; font-weight:700; border-radius:2rem; }
+.orl-at-index a { border-radius:2rem; }
+.orl-at-tools a { border-radius:.8rem; justify-content:space-between; }
+.orl-at-tools a::after { content:"›"; margin-left:auto; font-size:1.3rem; color:var(--orl-nav-mut); }
+.orl-at-tools a small { display:none; }
+.orl-alerta-alergia { background:#FCE4E6; color:#8A1F28; border:1px solid #F3B7BD; border-radius:.8rem; }
+.orl-actionbar { justify-content:center; text-align:center; background:transparent; border:0; border-top:0; box-shadow:none; }
+.orl-actionbar .orl-ab-btns { justify-content:center; }
+.orl-actionbar .btn-success { background:var(--orl-turq-txt); border-color:var(--orl-turq-txt); }
+
+/* Todo enlace de texto subrayado en el contenido se muestra como botón */
+#contenido a:not([class]):not([data-cerrar-modal]), .orl-main a:not([class]), .orl-user-panel a:not([class]) { display:inline-flex; align-items:center; gap:.35rem; padding:.35rem .85rem; min-height:2.5rem; border:1px solid var(--orl-accent); border-radius:.65rem; background:#fff; color:var(--orl-accent); font-weight:600; text-decoration:none; }
+#contenido a:not([class]):not([data-cerrar-modal]):hover, .orl-main a:not([class]):hover, .orl-user-panel a:not([class]):hover { background:var(--orl-accent); color:#fff; }
+html.orl-contraste #contenido a:not([class]) { border-color:#000; color:#000; text-decoration:none; }

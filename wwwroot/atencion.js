@@ -92,18 +92,56 @@
     var nombre = enlaces[i] ? enlaces[i].textContent.trim() : '';
     Array.prototype.forEach.call(document.querySelectorAll('.js-seccion-actual strong'), function (e) { if (e.textContent !== nombre) e.textContent = nombre; });
   }
+  // Una sección a la vez (mejora progresiva: sin JavaScript se ven todas). Todas siguen dentro del mismo formulario.
+  var formUna = document.getElementById('atencion-form');
+  var una = !!formUna && secciones.every(function (s) { return s; });
+  if (una) formUna.classList.add('orl-una');
+  function mostrar(i) {
+    if (!una || i < 0) return;
+    secciones.forEach(function (s, k) { s.hidden = k !== i; });
+    window.orlUnaId = secciones[i].id;
+    marcar(i);
+  }
+  // Blazor puede reutilizar los elementos y quitar «hidden» y la clase al aplicar el HTML nuevo: se vuelve a aplicar la sección actual.
+  if (una && !window.orlUnaEscucha) {
+    var intentos = 0, t = setInterval(function () {
+      if (window.Blazor && Blazor.addEventListener) {
+        clearInterval(t); window.orlUnaEscucha = true;
+        Blazor.addEventListener('enhancednavigationend', function () {
+          var f = document.getElementById('atencion-form'), ind = document.getElementById('consulta-secciones');
+          if (!f || !ind || !window.orlUnaId) return;
+          f.classList.add('orl-una');
+          var ids = Array.from(ind.querySelectorAll('a')).filter(function (a) { return a.hash; }).map(function (a) { return a.hash.slice(1); });
+          var k = ids.indexOf(window.orlUnaId); if (k < 0) k = 0;
+          ids.forEach(function (id, j) { var e = document.getElementById(id); if (e) e.hidden = j !== k; });
+          Array.from(ind.querySelectorAll('a')).filter(function (a) { return a.hash; }).forEach(function (a, j) { if (j === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        });
+      } else if (++intentos > 100) clearInterval(t);
+    }, 200);
+  }
+  window.orlMostrarSeccion = function (id) {
+    var k = secciones.findIndex(function (s) { return s && (s === document.getElementById(id) || s.contains(document.getElementById(id))); });
+    if (k >= 0) mostrar(k);
+  };
   function porDesplazamiento() {
-    if (!indice.isConnected) return;
+    if (una || !indice.isConnected) return;
     var se = document.scrollingElement || document.documentElement;
     var alFinal = window.innerHeight + se.scrollTop >= se.scrollHeight - 8;      // al final de la página las últimas secciones nunca llegan arriba
     var corte = Math.max(window.innerHeight * (alFinal ? 0.75 : 0.3), bajo + 40), mejor = 0;
     secciones.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= corte) mejor = k; });
     marcar(mejor);
   }
-  enlaces.forEach(function (a, k) { a.addEventListener('click', function () { marcar(k); }); });
+  enlaces.forEach(function (a, k) {
+    a.addEventListener('click', function (e) {
+      if (!una) { marcar(k); return; }
+      e.preventDefault(); e.stopPropagation(); mostrar(k);
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search + a.hash); } catch (x) { }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, true);
+  });
   var espera = null;
   window.addEventListener('scroll', function () { if (espera) return; espera = requestAnimationFrame(function () { espera = null; porDesplazamiento(); }); }, { passive: true, capture: true });   // sigue el desplazamiento mientras se mueve, no cuando se detiene
-  window.addEventListener('hashchange', function () { var k = enlaces.findIndex(function (a) { return a.hash === window.location.hash; }); if (k >= 0) marcar(k); });
+  window.addEventListener('hashchange', function () { var k = enlaces.findIndex(function (a) { return a.hash === window.location.hash; }); if (k >= 0) mostrar(k); });
   // Al guardar (o agregar una alergia, finalizar…) la página se vuelve a cargar: se recuerda la sección y su posición en pantalla para dejar al usuario donde estaba.
   var KEY = 'orl-at-pos:', formAt = document.getElementById('atencion-form');
   if (formAt) formAt.addEventListener('submit', function () {
@@ -115,7 +153,12 @@
   var guardada = null;
   if (window.name.indexOf(KEY) === 0) { try { guardada = JSON.parse(window.name.slice(KEY.length)); } catch (e) { } window.name = ''; }
   var inicial = enlaces.findIndex(function (a) { return a.hash === window.location.hash; });
-  if (guardada && guardada.p === window.location.pathname && !window.location.hash) {
+  if (una) {
+    var gi = guardada && guardada.p === window.location.pathname && !window.location.hash ? secciones.findIndex(function (s) { return s.id === guardada.id; }) : -1;
+    var pf = document.getElementById('orl-faltan'), pi = pf ? secciones.findIndex(function (s) { return s.id === pf.dataset.primera; }) : -1;
+    var ui = window.orlUnaId ? secciones.findIndex(function (s) { return s.id === window.orlUnaId; }) : -1;
+    mostrar(inicial >= 0 ? inicial : pi >= 0 ? pi : gi >= 0 ? gi : ui >= 0 ? ui : 0);
+  } else if (guardada && guardada.p === window.location.pathname && !window.location.hash) {
     var destino = document.getElementById(guardada.id);
     if (destino) {
       var ir = function () { window.scrollTo({ top: window.scrollY + destino.getBoundingClientRect().top - guardada.t, behavior: 'instant' }); porDesplazamiento(); };
@@ -198,7 +241,7 @@
   });
   form.addEventListener('submit', function (e) {
     var p = validar(); pintar();
-    if (p) { e.preventDefault(); e.stopImmediatePropagation(); p.scrollIntoView({ block: 'center' }); p.focus(); }
+    if (p) { e.preventDefault(); e.stopImmediatePropagation(); if (window.orlMostrarSeccion) window.orlMostrarSeccion('sec-signos'); p.scrollIntoView({ block: 'center' }); p.focus(); }
   }, true);
   window.orlSvErrores = function (errs) {
     if (!errs) return;
@@ -245,7 +288,7 @@
 (function () {
   var d = document.getElementById('orl-faltan');
   if (!d || d.dataset.orlInit) return; d.dataset.orlInit = '1';
-  function ir() { var s = document.getElementById(d.dataset.primera); if (s) s.scrollIntoView({ block: 'start' }); }
+  function ir() { if (window.orlMostrarSeccion) window.orlMostrarSeccion(d.dataset.primera); var s = document.getElementById(d.dataset.primera); if (s) s.scrollIntoView({ block: 'start' }); }
   d.addEventListener('close', ir);
   Array.prototype.forEach.call(d.querySelectorAll('[data-cerrar-modal]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute('href').split('#')[1]; d.close(); }); });
   if (d.showModal && !d.open) d.showModal();
