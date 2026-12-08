@@ -86,6 +86,17 @@
     var t = setInterval(function () { if (!b.isConnected) clearInterval(t); else paso(); }, 120);
     setTimeout(function () { b.disabled = true; }, 0);   // se desactiva después del envío para no repetir el clic
   });
+  // Filtro de tablas por texto (data-filtro-tabla="#tabla") y «Elegir» un valor para un campo (data-elegir-usuario + data-destino).
+  document.addEventListener("input", function (e) {
+    var t = e.target, sel = t && t.getAttribute && t.getAttribute("data-filtro-tabla"); if (!sel) return;
+    var q = t.value.trim().toLowerCase();
+    Array.prototype.forEach.call(document.querySelectorAll(sel + " tbody tr"), function (tr) { tr.hidden = q && tr.textContent.toLowerCase().indexOf(q) < 0; });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-elegir-usuario]"); if (!b) return;
+    var d = document.querySelector(b.getAttribute("data-destino")); if (!d) return;
+    d.value = b.getAttribute("data-elegir-usuario"); d.focus(); d.scrollIntoView({ block: "center" });
+  });
   // Estado de carga general: el botón que envía muestra «Guardando…» (u otro texto) y no admite un segundo envío; los datos digitados no se tocan.
   (function () {
     var ocupado = null;
