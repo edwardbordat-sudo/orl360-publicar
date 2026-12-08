@@ -277,6 +277,21 @@
   var b = document.getElementById('dx-agregar');
   if (!b || b.dataset.orlInit) return; b.dataset.orlInit = '1';
   function actualizar() { b.hidden = !document.querySelector('[data-dx-fila][hidden]'); }
+  // El primer diagnóstico con código es el principal; los demás son relacionados.
+  function roles() {
+    var primero = null;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dx-fila]'), function (f) {
+      var c = f.querySelector('input[data-cie10="cod"]'), r = f.querySelector('[data-dx-rol]'); if (!r) return;
+      var lleno = c && c.value.trim() !== ''; if (lleno && primero === null) primero = f;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dx-fila]'), function (f) {
+      var r = f.querySelector('[data-dx-rol]'); if (!r) return;
+      var es = primero ? f === primero : f.getAttribute('data-dx-fila') === '1';
+      r.textContent = es ? 'Principal' : 'Relacionado'; r.classList.toggle('orl-dx-rol-principal', es);
+    });
+  }
+  document.addEventListener('input', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
+  document.addEventListener('change', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
   b.addEventListener('click', function () {
     var f = document.querySelector('[data-dx-fila][hidden]'); if (!f) return;
     f.hidden = false; var c = f.querySelector('input[data-cie10="cod"]'); if (c) c.focus(); actualizar();

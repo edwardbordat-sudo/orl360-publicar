@@ -884,3 +884,6 @@ html.orl-contraste .orl-kpi-ico { background:#fff; color:#000; border:2px solid 
   :is(.btn):disabled, .btn.disabled { transform:none !important; box-shadow:none !important; }
 }
 @media (prefers-reduced-motion: reduce) { :is(.btn, #contenido a:not([class]):not([data-cerrar-modal]), .orl-main a:not([class]), .orl-user-panel a:not([class]), .orl-btn-menu, .orl-user summary, .orl-at-index a, .orl-at-tools a, .orl-side-reset, .orl-plantilla-btn)::after { display:none; } :is(.btn, #contenido a:not([class]):not([data-cerrar-modal]), .orl-main a:not([class]), .orl-user-panel a:not([class]), .orl-btn-menu, .orl-user summary, .orl-at-index a, .orl-at-tools a, .orl-side-reset, .orl-plantilla-btn):hover { transform:none !important; } }
+.orl-solo-info { background:#D3E0EB !important; border-style:dashed !important; color:var(--orl-texto-suave); cursor:default; }
+.orl-dx-rol { display:inline-block; padding:.35rem .75rem; border-radius:1rem; background:#D3E0EB; color:var(--orl-texto-suave); font-weight:600; font-size:.9rem; margin-bottom:.35rem; }
+.orl-dx-rol-principal { background:var(--orl-primario); color:#fff; }
