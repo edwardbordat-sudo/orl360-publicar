@@ -887,3 +887,11 @@ html.orl-contraste .orl-kpi-ico { background:#fff; color:#000; border:2px solid 
 .orl-solo-info { background:#D3E0EB !important; border-style:dashed !important; color:var(--orl-texto-suave); cursor:default; }
 .orl-dx-rol { display:inline-block; padding:.35rem .75rem; border-radius:1rem; background:#D3E0EB; color:var(--orl-texto-suave); font-weight:600; font-size:.9rem; margin-bottom:.35rem; }
 .orl-dx-rol-principal { background:var(--orl-primario); color:#fff; }
+.orl-dia-si { color:#0B5A3A; } .orl-dia-no { color:var(--orl-peligro); }
+html.orl-contraste .orl-dia-si, html.orl-contraste .orl-dia-no { color:#000; }
+.orl-cal-profs { display:flex; flex-wrap:wrap; gap:.2rem; margin:.15rem 0; }
+.orl-cal-pp { display:inline-flex; align-items:center; justify-content:center; min-width:1.4rem; height:1.4rem; padding:0 .3rem; border-radius:1rem; background:var(--pc, #9fb3c4); color:#fff; font-size:.78rem; font-weight:700; text-shadow:0 1px 1px rgba(0,0,0,.45); }
+html.orl-contraste .orl-cal-pp { border:2px solid #000; }
+.orl-pac-etiqueta { margin-top:.35rem; padding:.3rem .75rem; border-radius:1rem; display:inline-block; font-weight:600; font-size:.95rem; background:#D3E0EB; color:var(--orl-texto-suave); }
+.orl-pac-ok { background:#D9F2EA; color:#0B4A3A; } .orl-pac-no { background:#FBE4E2; color:#7A1A14; }
+html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px solid #000; }

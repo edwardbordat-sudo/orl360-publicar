@@ -97,6 +97,41 @@
     var d = document.querySelector(b.getAttribute("data-destino")); if (!d) return;
     d.value = b.getAttribute("data-elegir-usuario"); d.focus(); d.scrollIntoView({ block: "center" });
   });
+  // Listas que consultan solas al elegir una opción (data-autoenviar); el botón «Ver» queda para quien no use JavaScript.
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.matches || !t.matches("select[data-autoenviar], input[type=date][data-autoenviar]") || !t.form) return;
+    if (t.form.requestSubmit) t.form.requestSubmit(); else t.form.submit();
+  });
+  // Consulta del paciente por documento: al escribir el número (o salir del campo) se muestra una etiqueta con el nombre.
+  (function () {
+    var temporizador = null, ultima = "";
+    function consultar(inp) {
+      var et = document.querySelector(inp.getAttribute("data-paciente-etiqueta")), tipo = document.querySelector(inp.getAttribute("data-paciente-tipo"));
+      if (!et) return;
+      var num = inp.value.trim();
+      if (num.length < 3) { et.hidden = true; et.textContent = ""; return; }
+      var clave = (tipo ? tipo.value : "") + "|" + num; if (clave === ultima && !et.hidden) return; ultima = clave;
+      et.hidden = false; et.className = "orl-pac-etiqueta"; et.textContent = "Consultando…";
+      fetch("paciente/buscar-documento?tipo=" + encodeURIComponent(tipo ? tipo.value : "CC") + "&numero=" + encodeURIComponent(num), { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          if (inp.value.trim() !== num) return;
+          if (d.encontrado) { et.className = "orl-pac-etiqueta orl-pac-ok"; et.textContent = "Paciente: " + d.nombre + " (" + d.documento + ")"; }
+          else { et.className = "orl-pac-etiqueta orl-pac-no"; et.textContent = "No existe un paciente con ese documento."; }
+        })
+        .catch(function () { et.className = "orl-pac-etiqueta orl-pac-no"; et.textContent = "No se pudo consultar el paciente."; });
+    }
+    document.addEventListener("input", function (e) {
+      var t = e.target; if (!t || !t.matches || !t.matches("input[data-paciente-doc]")) return;
+      clearTimeout(temporizador); temporizador = setTimeout(function () { consultar(t); }, 350);
+    });
+    document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-paciente-doc]")) consultar(t); });
+    document.addEventListener("change", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-paciente-tipo-campo], #TipoId, #BTipoId")) { var n = document.querySelector("input[data-paciente-doc]"); if (n) consultar(n); } });
+    function inicial() { Array.prototype.forEach.call(document.querySelectorAll("input[data-paciente-doc]"), function (i) { if (i.value.trim().length >= 3) consultar(i); }); }
+    document.addEventListener("DOMContentLoaded", inicial);
+    function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", inicial); else setTimeout(enganchar, 300); }
+    enganchar();
+  })();
   // Estado de carga general: el botón que envía muestra «Guardando…» (u otro texto) y no admite un segundo envío; los datos digitados no se tocan.
   (function () {
     var ocupado = null;
