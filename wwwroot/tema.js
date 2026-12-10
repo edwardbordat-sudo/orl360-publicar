@@ -196,3 +196,28 @@
   document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-hora]")) { var n = normalizarHora(t.value); if (n) t.value = n; } });
   window.addEventListener("resize", cerrarHora);
 })();
+
+/* Agendar cita: el horario disponible muestra solo los espacios del profesional elegido (cada opción trae «hora|profesional|consultorio») */
+(function () {
+  function filtrar(sel) {
+    var dest = document.querySelector(sel.getAttribute("data-filtra-prof")); if (!dest || dest.tagName !== "SELECT") return;
+    var prof = sel.value, primera = null;
+    Array.prototype.forEach.call(dest.options, function (o) {
+      var ok = !prof || o.value.split("|")[1] === prof;
+      o.hidden = !ok; o.disabled = !ok;
+      if (ok && !primera) primera = o;
+    });
+    var actual = dest.selectedOptions[0];
+    if (!actual || actual.disabled) dest.value = primera ? primera.value : "";
+    var vacio = !primera, form = dest.closest("form");
+    dest.disabled = vacio;
+    var aviso = document.getElementById("hora-sin-prof"); if (aviso) aviso.hidden = !vacio;
+    var boton = form && form.querySelector("[data-agendar]"); if (boton) boton.disabled = vacio;
+  }
+  function todos() { Array.prototype.forEach.call(document.querySelectorAll("select[data-filtra-prof]"), filtrar); }
+  document.addEventListener("change", function (e) { var t = e.target; if (t && t.matches && t.matches("select[data-filtra-prof]")) filtrar(t); });
+  document.addEventListener("DOMContentLoaded", todos);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", todos); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") todos();
+})();

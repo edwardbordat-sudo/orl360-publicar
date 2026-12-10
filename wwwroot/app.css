@@ -927,3 +927,37 @@ html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px s
   .orl-side-ver, .orl-side-reset { font-size:.95rem; }
 }
 .orl-auth-points strong { margin-right:.3em; }
+
+/* Ingreso: mejor distribución. Texto grande a lo ancho de la columna azul y formulario más grande y centrado; en pantallas muy anchas el hero pasa a dos columnas */
+@media screen and (min-width:992px) {
+  .orl-auth-hero { align-items:center; }
+  .orl-auth-hero-in { width:100%; max-width:none; padding:3rem clamp(2.5rem, 6vw, 6rem); }
+  .orl-auth-hero-in .orl-auth-brand { margin-bottom:clamp(2rem, 6vh, 3.5rem); }
+  .orl-auth-hero-in .orl-auth-claim { font-size:clamp(2.2rem, 3.4vw, 3.4rem); margin-bottom:2rem; max-width:34rem; }
+  .orl-auth-hero-in .orl-auth-points { gap:1.2rem; }
+  .orl-auth-hero-in .orl-auth-points li { font-size:1.15rem; }
+  .orl-auth-hero-in .orl-auth-art { max-width:26rem; margin-top:1rem; }
+  .orl-auth-panel { padding:2.5rem clamp(1.5rem, 4vw, 4rem); }
+  .orl-auth-panel > * { max-width:34rem; }
+  .orl-auth-panel .orl-login.orl-card { max-width:34rem; padding:2.25rem 2.25rem 2.5rem; }
+  .orl-auth-panel .orl-login h1 { font-size:clamp(1.7rem, 2.6vw, 2.3rem); }
+  .orl-auth-panel .orl-login .form-label { font-size:1.05rem; }
+  .orl-auth-empresa { font-size:1.2rem; }
+}
+@media screen and (min-width:1700px) {
+  .orl-auth-hero-in { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr); column-gap:3rem; align-items:center; }
+  .orl-auth-hero-in .orl-auth-brand { grid-column:1 / -1; }
+  .orl-auth-hero-in .orl-auth-claim, .orl-auth-hero-in .orl-auth-points { grid-column:1; }
+  .orl-auth-hero-in .orl-auth-art { grid-column:2; grid-row:2 / span 2; justify-self:center; align-self:center; width:100%; max-width:30rem; margin-top:0; }
+}
+
+/* Calendario: ir a cualquier fecha y moverse día a día */
+.orl-cal-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.orl-cal-ir { display:flex; align-items:center; gap:.4rem; margin:0; }
+.orl-cal-ir .form-control { width:11.5rem; }
+@media print { .orl-cal-nav { display:none !important; } }
+
+/* Profesionales: cada uno plegado (datos + firma) y «Agregar profesional» plegado */
+.orl-subplegable { border: 1px solid var(--orl-border, #cfd8e3); border-radius: .6rem; padding: .55rem .9rem; background: rgba(255,255,255,.35); }
+.orl-subplegable > summary { cursor: pointer; list-style-position: inside; }
+.orl-subplegable[open] > summary { margin-bottom: .5rem; }
