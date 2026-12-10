@@ -7,18 +7,19 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "Orl360.Web/0.9.58": {
+      "Orl360.Web/0.9.59": {
         "dependencies": {
-          "Orl360.AI": "0.9.58",
-          "Orl360.Application": "0.9.58",
-          "Orl360.Catalogs": "0.9.58",
-          "Orl360.Database": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.Infrastructure": "0.9.58",
-          "Orl360.Licensing": "0.9.58",
-          "Orl360.MultiTenancy": "0.9.58",
-          "Orl360.Provisioning": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.AI": "0.9.59",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Catalogs": "0.9.59",
+          "Orl360.Database": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.Infrastructure": "0.9.59",
+          "Orl360.Licensing": "0.9.59",
+          "Orl360.MultiTenancy": "0.9.59",
+          "Orl360.Provisioning": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Web.dll": {}
@@ -52,36 +53,36 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Cryptography.Internal/11.0.0": {
+      "Microsoft.AspNetCore.Cryptography.Internal/11.0.1": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.AspNetCore.Cryptography.KeyDerivation/11.0.0": {
+      "Microsoft.AspNetCore.Cryptography.KeyDerivation/11.0.1": {
         "dependencies": {
-          "Microsoft.AspNetCore.Cryptography.Internal": "11.0.0"
+          "Microsoft.AspNetCore.Cryptography.Internal": "11.0.1"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Bcl.Cryptography/10.0.15": {
+      "Microsoft.Bcl.Cryptography/10.0.16": {
         "runtime": {
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {
-            "assemblyVersion": "10.0.0.15",
-            "fileVersion": "10.0.1526.53008"
+            "assemblyVersion": "10.0.0.16",
+            "fileVersion": "10.0.1626.57010"
           }
         }
       },
       "Microsoft.Data.SqlClient/8.0.0": {
         "dependencies": {
-          "Microsoft.Bcl.Cryptography": "10.0.15",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient.Extensions.Abstractions": "8.0.0",
           "Microsoft.Data.SqlClient.Internal.Logging": "8.0.0",
           "Microsoft.Data.SqlClient.SNI.runtime": "8.0.0",
@@ -204,157 +205,157 @@
           }
         }
       },
-      "Microsoft.Extensions.Configuration/11.0.0": {
+      "Microsoft.Extensions.Configuration/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Primitives": "11.0.0"
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Primitives": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Configuration.Abstractions/11.0.0": {
+      "Microsoft.Extensions.Configuration.Abstractions/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.Primitives": "11.0.0"
+          "Microsoft.Extensions.Primitives": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Configuration.Binder/11.0.0": {
+      "Microsoft.Extensions.Configuration.Binder/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "11.0.0",
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0"
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection/11.0.0": {
+      "Microsoft.Extensions.DependencyInjection/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.1": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Diagnostics/11.0.0": {
+      "Microsoft.Extensions.Diagnostics/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "11.0.0",
-          "Microsoft.Extensions.Diagnostics.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "11.0.0"
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.Diagnostics.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Options.ConfigurationExtensions": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Diagnostics.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0": {
+      "Microsoft.Extensions.Diagnostics.Abstractions/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0",
-          "System.Diagnostics.DiagnosticSource": "11.0.0"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1",
+          "System.Diagnostics.DiagnosticSource": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Identity.Core/11.0.0": {
+      "Microsoft.Extensions.Identity.Core/11.0.1": {
         "dependencies": {
-          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "11.0.0",
-          "Microsoft.Extensions.Diagnostics": "11.0.0",
-          "Microsoft.Extensions.Logging": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0"
+          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "11.0.1",
+          "Microsoft.Extensions.Diagnostics": "11.0.1",
+          "Microsoft.Extensions.Logging": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Extensions.Identity.Core.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Logging/11.0.0": {
+      "Microsoft.Extensions.Logging/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "11.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0"
+          "Microsoft.Extensions.DependencyInjection": "11.0.1",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions/11.0.0": {
+      "Microsoft.Extensions.Logging.Abstractions/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
-          "System.Diagnostics.DiagnosticSource": "11.0.0"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1",
+          "System.Diagnostics.DiagnosticSource": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Options/11.0.0": {
+      "Microsoft.Extensions.Options/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Primitives": "11.0.0"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Primitives": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.0": {
+      "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.1": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0",
-          "Microsoft.Extensions.Primitives": "11.0.0"
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.1",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1",
+          "Microsoft.Extensions.Primitives": "11.0.1"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
-      "Microsoft.Extensions.Primitives/11.0.0": {
+      "Microsoft.Extensions.Primitives/11.0.1": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
@@ -377,11 +378,11 @@
           }
         }
       },
-      "System.Diagnostics.DiagnosticSource/11.0.0": {
+      "System.Diagnostics.DiagnosticSource/11.0.1": {
         "runtime": {
           "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.126.57004"
           }
         }
       },
@@ -393,140 +394,154 @@
           }
         }
       },
-      "Orl360.AI/0.9.58": {
+      "Orl360.AI/0.9.59": {
         "dependencies": {
-          "Orl360.Application": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.AI.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Application/0.9.58": {
+      "Orl360.Application/0.9.59": {
         "dependencies": {
-          "Orl360.Domain": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Application.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Catalogs/0.9.58": {
+      "Orl360.Catalogs/0.9.59": {
         "dependencies": {
-          "Orl360.Application": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Catalogs.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Database/0.9.58": {
+      "Orl360.Database/0.9.59": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "10.0.16"
+        },
         "runtime": {
           "Orl360.Database.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Domain/0.9.58": {
+      "Orl360.Domain/0.9.59": {
         "dependencies": {
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Domain.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Infrastructure/0.9.58": {
+      "Orl360.Infrastructure/0.9.59": {
         "dependencies": {
           "Dapper": "2.1.100",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient": "8.0.0",
-          "Microsoft.Extensions.Identity.Core": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0",
-          "Orl360.Application": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.MultiTenancy": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Extensions.Identity.Core": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.MultiTenancy": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Infrastructure.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Licensing/0.9.58": {
+      "Orl360.Licensing/0.9.59": {
         "dependencies": {
-          "Orl360.Application": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.Shared": "0.9.58"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.Licensing.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.MultiTenancy/0.9.58": {
+      "Orl360.MultiTenancy/0.9.59": {
         "dependencies": {
           "Dapper": "2.1.100",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient": "8.0.0",
-          "Orl360.Shared": "0.9.58"
+          "Orl360.Shared": "0.9.59"
         },
         "runtime": {
           "Orl360.MultiTenancy.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Provisioning/0.9.58": {
+      "Orl360.Provisioning/0.9.59": {
         "dependencies": {
           "Dapper": "2.1.100",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient": "8.0.0",
-          "Microsoft.Extensions.Identity.Core": "11.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
-          "Microsoft.Extensions.Options": "11.0.0",
-          "Orl360.Application": "0.9.58",
-          "Orl360.Database": "0.9.58",
-          "Orl360.Domain": "0.9.58",
-          "Orl360.MultiTenancy": "0.9.58",
-          "Orl360.Shared": "0.9.58",
+          "Microsoft.Extensions.Identity.Core": "11.0.1",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Options": "11.0.1",
+          "Orl360.Application": "0.9.59",
+          "Orl360.Database": "0.9.59",
+          "Orl360.Domain": "0.9.59",
+          "Orl360.MultiTenancy": "0.9.59",
+          "Orl360.Shared": "0.9.59",
           "dbup-sqlserver": "7.2.0"
         },
         "runtime": {
           "Orl360.Provisioning.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       },
-      "Orl360.Shared/0.9.58": {
+      "Orl360.Shared/0.9.59": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "10.0.16"
+        },
         "runtime": {
           "Orl360.Shared.dll": {
-            "assemblyVersion": "0.9.58.0",
-            "fileVersion": "0.9.58.0"
+            "assemblyVersion": "0.9.59.0",
+            "fileVersion": "0.9.59.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "Orl360.Web/0.9.58": {
+    "Orl360.Web/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -552,26 +567,26 @@
       "path": "dbup-sqlserver/7.2.0",
       "hashPath": "dbup-sqlserver.7.2.0.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Cryptography.Internal/11.0.0": {
+    "Microsoft.AspNetCore.Cryptography.Internal/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Rv1aSRRqCOcpN5SGs7wnyF1tOZ6I/H6ccCc55qGnD8pKKTHdyTYR+56Ge/o8Lkw1PfC9rZDvrD9ud4VnXBXhEA==",
-      "path": "microsoft.aspnetcore.cryptography.internal/11.0.0",
-      "hashPath": "microsoft.aspnetcore.cryptography.internal.11.0.0.nupkg.sha512"
+      "sha512": "sha512-d2BeRgJuqg6xgdNq2EtZsq/v+WNCtkSJNbb0uPd5JbapcwQae2xgQbf6FENVu6OnI+5p3k2aZumSG5F3dD09OQ==",
+      "path": "microsoft.aspnetcore.cryptography.internal/11.0.1",
+      "hashPath": "microsoft.aspnetcore.cryptography.internal.11.0.1.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Cryptography.KeyDerivation/11.0.0": {
+    "Microsoft.AspNetCore.Cryptography.KeyDerivation/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-XjSxwhv3Pz+u7b7mD73I8k8XSIkgUEzmcnTH/yC6ny5B6m1Ok0I8P6GJA4GYyavLeAGApBsz97tVSX4hh72ulA==",
-      "path": "microsoft.aspnetcore.cryptography.keyderivation/11.0.0",
-      "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.11.0.0.nupkg.sha512"
+      "sha512": "sha512-PnJvCopkvLzU55sPE3xyrwSdrejlcxQal6sSKSq9hYhYiIdcPGUfXP/58wBuFMdSw6JmH/tdOHA8hRVZk63eHQ==",
+      "path": "microsoft.aspnetcore.cryptography.keyderivation/11.0.1",
+      "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Bcl.Cryptography/10.0.15": {
+    "Microsoft.Bcl.Cryptography/10.0.16": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A==",
-      "path": "microsoft.bcl.cryptography/10.0.15",
-      "hashPath": "microsoft.bcl.cryptography.10.0.15.nupkg.sha512"
+      "sha512": "sha512-RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA==",
+      "path": "microsoft.bcl.cryptography/10.0.16",
+      "hashPath": "microsoft.bcl.cryptography.10.0.16.nupkg.sha512"
     },
     "Microsoft.Data.SqlClient/8.0.0": {
       "type": "package",
@@ -601,96 +616,96 @@
       "path": "microsoft.data.sqlclient.sni.runtime/8.0.0",
       "hashPath": "microsoft.data.sqlclient.sni.runtime.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Configuration/11.0.0": {
+    "Microsoft.Extensions.Configuration/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-VQS/GkFU9oLQmXZv0AR/zluF0YAbEAoUQ5aYMqcRc2TWeKa6m2AjInAOnDhCcoWI5a6LQUCzTcl8B3DZZaPZLg==",
-      "path": "microsoft.extensions.configuration/11.0.0",
-      "hashPath": "microsoft.extensions.configuration.11.0.0.nupkg.sha512"
+      "sha512": "sha512-/VjBdcu01co8cRUu3MUcuqMSSXQzE03eP1r4awWVvMnuF9e8JLcEz+80NowgNtYXH4tkXM8Iqsa4onUueQq/DA==",
+      "path": "microsoft.extensions.configuration/11.0.1",
+      "hashPath": "microsoft.extensions.configuration.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Configuration.Abstractions/11.0.0": {
+    "Microsoft.Extensions.Configuration.Abstractions/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-oyBSWnEsEi9SZTiwAfuKIdVIiEZ7TvNOtdFaGqyzF9WtomNV+uZHCqhQbnz/ipjtM50BYJ4s0MWbYafolq2mAg==",
-      "path": "microsoft.extensions.configuration.abstractions/11.0.0",
-      "hashPath": "microsoft.extensions.configuration.abstractions.11.0.0.nupkg.sha512"
+      "sha512": "sha512-CI0iTr43i1xSmieuS8CqlQ/8zDM8vqMaa2j7kIM7yAodxqVuC+t8J1B9WCqbJ7EGOMwSWg0lQVAP6xAANuVuVg==",
+      "path": "microsoft.extensions.configuration.abstractions/11.0.1",
+      "hashPath": "microsoft.extensions.configuration.abstractions.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Configuration.Binder/11.0.0": {
+    "Microsoft.Extensions.Configuration.Binder/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-3eoaKF4Stat1PSN+KFwqmy04sM9DwGuHM1o1lHwuNFM/TqwQ+PCIvaQHS4lcT3kJl5rwvDK4w/rIlR0wc024eQ==",
-      "path": "microsoft.extensions.configuration.binder/11.0.0",
-      "hashPath": "microsoft.extensions.configuration.binder.11.0.0.nupkg.sha512"
+      "sha512": "sha512-H3EzAXLouOgHWykxMOhZso9g4+VR1nn/Wut0xzNerVdNDtaypiIFw6lCV+mChstHLv09LMvrtAV93VRRj2HPSw==",
+      "path": "microsoft.extensions.configuration.binder/11.0.1",
+      "hashPath": "microsoft.extensions.configuration.binder.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection/11.0.0": {
+    "Microsoft.Extensions.DependencyInjection/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-KygQMITBDDPXw7+AAgdwQvVAaTXuDsc1iCAuvhO73ERxKX+d92cdbgZmpoYF7DIUq2hfs/yO2KD87uIreRy3MA==",
-      "path": "microsoft.extensions.dependencyinjection/11.0.0",
-      "hashPath": "microsoft.extensions.dependencyinjection.11.0.0.nupkg.sha512"
+      "sha512": "sha512-jP60yZEsYAVbGHSGHF8oi/QBdDo+X1D0iH21/19Wv5BcUxhCILwjNS3qMAn+IDLiAceN9wXCvBx1VWUaT6Z4YQ==",
+      "path": "microsoft.extensions.dependencyinjection/11.0.1",
+      "hashPath": "microsoft.extensions.dependencyinjection.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-a2c4Kp55miXT6G+DSb75pczXQJHgNMzPyZEyMxrrKxuQrgvctcDWJWD9fVe/uGbQdu4Z0c3B7AVKp1DXmD64nQ==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/11.0.0",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512"
+      "sha512": "sha512-mvuQFlzKlwR+g6igrL1So6G1IpOCDwbAHe46fMoynN1nE9G9QS8v6AZYiefkUYS0wq91kr69AgMufn0MuvvDig==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/11.0.1",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Diagnostics/11.0.0": {
+    "Microsoft.Extensions.Diagnostics/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-tX8piU+KbYHXIf5F70leczIWwtTkPKhyjRqjbo6D2uTA1PwrhcMD+Ls7rzqSMkx1U3osyrD4/kCrZeF13Lkgnw==",
-      "path": "microsoft.extensions.diagnostics/11.0.0",
-      "hashPath": "microsoft.extensions.diagnostics.11.0.0.nupkg.sha512"
+      "sha512": "sha512-Il0fR2QKoHk06YPID/TXaAeEl4G47tENOjYaDQjeqHnIn2msZlB+G6rmskrCUCVgVy2ip75M7KhWfd36hUgDFg==",
+      "path": "microsoft.extensions.diagnostics/11.0.1",
+      "hashPath": "microsoft.extensions.diagnostics.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0": {
+    "Microsoft.Extensions.Diagnostics.Abstractions/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-o188Hh1AqAI91K+R8eY3REW5HzofGastQk8OPLIy4uS8FnJo4Niok/X+HH/nHRO1ApsxW7q1yYFoHDpAZC36fA==",
-      "path": "microsoft.extensions.diagnostics.abstractions/11.0.0",
-      "hashPath": "microsoft.extensions.diagnostics.abstractions.11.0.0.nupkg.sha512"
+      "sha512": "sha512-H3uU/Gro38Mipeq9/fXmOdaN9dECn36OM+KI1EbGspdAGsA532yXmjbJjbi15SMBxQKWUsFT8lfVbZq8UArJGg==",
+      "path": "microsoft.extensions.diagnostics.abstractions/11.0.1",
+      "hashPath": "microsoft.extensions.diagnostics.abstractions.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Identity.Core/11.0.0": {
+    "Microsoft.Extensions.Identity.Core/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Wh5qQT6fIoDt6FAsbyChZIRqLi/302zBYDx13hCxriV+VXO4L1WO7c7R/3IYiIQRQDKf2RqFrRL4qC41gc8PBg==",
-      "path": "microsoft.extensions.identity.core/11.0.0",
-      "hashPath": "microsoft.extensions.identity.core.11.0.0.nupkg.sha512"
+      "sha512": "sha512-MnceylT1hkvKmeR9h+AUY6/uiYYEUvDBMeOcIsQjPLLeYYkektNdvsCWxKNBtYvJhPr+s1+8MnALyzPwXRQ3pA==",
+      "path": "microsoft.extensions.identity.core/11.0.1",
+      "hashPath": "microsoft.extensions.identity.core.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging/11.0.0": {
+    "Microsoft.Extensions.Logging/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-zsse8MOgo0bj2KAEsSkg9WtNAfZbHbTlGeqfhy5PGozomM3zQM0XzumSQzQ0451IWNSJWLqYaSIQEpCi2j1sCA==",
-      "path": "microsoft.extensions.logging/11.0.0",
-      "hashPath": "microsoft.extensions.logging.11.0.0.nupkg.sha512"
+      "sha512": "sha512-nhyQtnOfPUumnAzPRRHLUFh9IbKMdjpFnJNVxwTA3k8Z8jgMMb7eUGPNyQgwDwMop+UQUPyuo1D7au4hZYqrPQ==",
+      "path": "microsoft.extensions.logging/11.0.1",
+      "hashPath": "microsoft.extensions.logging.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging.Abstractions/11.0.0": {
+    "Microsoft.Extensions.Logging.Abstractions/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MTMO2V1eT9Dm5VIpJGLNwIjAjoBErUlfuB+DEaZ0tb8J+Nf/Xlj8he5AztK9p1iOJPIyuBeOrVy2u/CSdsfzPw==",
-      "path": "microsoft.extensions.logging.abstractions/11.0.0",
-      "hashPath": "microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512"
+      "sha512": "sha512-j+PCC0f+zoadnp5WKUi3nEXgKRzT9YngpHyxxcYeWyf9HnJIbnOYRKXfLnrUwtDhwuBvIiBcNMTNxs7tdeWo/A==",
+      "path": "microsoft.extensions.logging.abstractions/11.0.1",
+      "hashPath": "microsoft.extensions.logging.abstractions.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Options/11.0.0": {
+    "Microsoft.Extensions.Options/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-AaNswJ3NqdNCNqQVlU7iTkvrrrzqrSSxkOC3bLlrwv/CPN7YRz3HoJk7o4ey5v6U8bOHocHsyYoJ7ihK1KUWyQ==",
-      "path": "microsoft.extensions.options/11.0.0",
-      "hashPath": "microsoft.extensions.options.11.0.0.nupkg.sha512"
+      "sha512": "sha512-MQAQINdGDKuq+vblUVlk+og3IvZJcrMW7ZsFwEIJpjH3sDnexYcDSN5Uwan1buKbqe/YENtZOqqVQDZhrNk+4Q==",
+      "path": "microsoft.extensions.options/11.0.1",
+      "hashPath": "microsoft.extensions.options.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.0": {
+    "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s4JrxDPwxk8pE6LFVj+M5TrDHxOVIoCnQBy5lexs5uAYeggPYwAc/pSDNgVuZN14pCmZGCInygI/2ylCdLYShw==",
-      "path": "microsoft.extensions.options.configurationextensions/11.0.0",
-      "hashPath": "microsoft.extensions.options.configurationextensions.11.0.0.nupkg.sha512"
+      "sha512": "sha512-lUDBVPCPaLANlCJ9HUk/NuifUgzLMF/OpJTnrrY3Dzp4xBZXRKjBDYgEIzdLeFzLtSLdnH/9GK886WdkuZ1HqA==",
+      "path": "microsoft.extensions.options.configurationextensions/11.0.1",
+      "hashPath": "microsoft.extensions.options.configurationextensions.11.0.1.nupkg.sha512"
     },
-    "Microsoft.Extensions.Primitives/11.0.0": {
+    "Microsoft.Extensions.Primitives/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-HH2akbW2HeY/xeZJA5UceuQQX+1Pv/Kxrz/x4XPoH6wYDtgPIlBeOTZlQXlT+b50b1Ym/xfP+WJCX9FW4uLBXQ==",
-      "path": "microsoft.extensions.primitives/11.0.0",
-      "hashPath": "microsoft.extensions.primitives.11.0.0.nupkg.sha512"
+      "sha512": "sha512-zaBYNedf9nbR/cezCxCbkvAanHcvonSnqZLnp0NbcxrRF4QrweXNVcJdzYgDdy17GjB8hu3D4sMWb0IOw+lh4Q==",
+      "path": "microsoft.extensions.primitives/11.0.1",
+      "hashPath": "microsoft.extensions.primitives.11.0.1.nupkg.sha512"
     },
     "Microsoft.SqlServer.Server/1.0.0": {
       "type": "package",
@@ -706,12 +721,12 @@
       "path": "system.configuration.configurationmanager/10.0.15",
       "hashPath": "system.configuration.configurationmanager.10.0.15.nupkg.sha512"
     },
-    "System.Diagnostics.DiagnosticSource/11.0.0": {
+    "System.Diagnostics.DiagnosticSource/11.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+boRR9uSKiIPtFeRLGwO5xylhDF80xpwM+dmk5jgIqqeUKLbujGkGICMTKqQrBzKO6fIp8BU8DV6YZkQukqo3A==",
-      "path": "system.diagnostics.diagnosticsource/11.0.0",
-      "hashPath": "system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+      "sha512": "sha512-ZoXxzRlqESIeIQTa849ROokip2026g20rvyfA5ogrOmhrxXqn7Sqs8Y2iI2vlVVBxACbKlGmIdxGGeRYlauikA==",
+      "path": "system.diagnostics.diagnosticsource/11.0.1",
+      "hashPath": "system.diagnostics.diagnosticsource.11.0.1.nupkg.sha512"
     },
     "System.Security.Cryptography.ProtectedData/10.0.15": {
       "type": "package",
@@ -720,52 +735,52 @@
       "path": "system.security.cryptography.protecteddata/10.0.15",
       "hashPath": "system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
     },
-    "Orl360.AI/0.9.58": {
+    "Orl360.AI/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Application/0.9.58": {
+    "Orl360.Application/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Catalogs/0.9.58": {
+    "Orl360.Catalogs/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Database/0.9.58": {
+    "Orl360.Database/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Domain/0.9.58": {
+    "Orl360.Domain/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Infrastructure/0.9.58": {
+    "Orl360.Infrastructure/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Licensing/0.9.58": {
+    "Orl360.Licensing/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.MultiTenancy/0.9.58": {
+    "Orl360.MultiTenancy/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Provisioning/0.9.58": {
+    "Orl360.Provisioning/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Shared/0.9.58": {
+    "Orl360.Shared/0.9.59": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

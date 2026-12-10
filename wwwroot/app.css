@@ -666,7 +666,10 @@ details.orl-config > summary .h4 { margin:0; }
 .orl-cal-dia:hover { background: color-mix(in srgb, var(--medico, #0f766e) 16%, white); }
 
 /* Historia clínica de una atención: carta vertical, márgenes de 13 mm, azul médico, encabezado del paciente repetido en cada página */
-.hc-at { --orl-accent:#0b4f8a; page:hc; }
+.hc-at { --orl-accent:#0b4f8a; }
+/* La página con nombre va en la raíz: si fuera solo en el artículo, el cambio de página forzaba una hoja en blanco al final */
+html:has(.hc-at) { page:hc; }
+@media print { html:has(.hc-at) .orl-shell { min-height:0 !important; } html:has(.hc-at) .documento-impreso { margin:0; padding:0; } }
 .hc-at .hc-hoja { width:100%; border-collapse:collapse; } .hc-at .hc-hoja > thead, .hc-at .hc-hoja > tbody > tr > td { padding:0; }
 .hc-at .hc-hoja > thead { display:none; } .hc-at .hc-hoja > tbody > tr > td, .hc-at .hc-hoja > thead td { padding:0; vertical-align:top; }
 .hc-at .hc-enc { display:flex; align-items:center; gap:1rem; text-align:left; border-bottom:3px solid #0b4f8a; }
@@ -895,3 +898,10 @@ html.orl-contraste .orl-cal-pp { border:2px solid #000; }
 .orl-pac-etiqueta { margin-top:.35rem; padding:.3rem .75rem; border-radius:1rem; display:inline-block; font-weight:600; font-size:.95rem; background:#D3E0EB; color:var(--orl-texto-suave); }
 .orl-pac-ok { background:#D9F2EA; color:#0B4A3A; } .orl-pac-no { background:#FBE4E2; color:#7A1A14; }
 html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px solid #000; }
+
+/* Enviar por correo, lista de todas las atenciones y correo faltante del paciente */
+.orl-correo-det > summary { list-style:none; cursor:pointer; display:inline-block; }
+.orl-correo-det > summary::-webkit-details-marker { display:none; }
+.orl-correo-caja { min-width:16rem; max-width:22rem; margin-top:.4rem; padding:.6rem .75rem; border:1px solid var(--orl-line); border-radius:.5rem; background:#fff; }
+.orl-correo-falta { display:flex; gap:.35rem; align-items:center; min-width:15rem; }
+@media print { .orl-correo-det, .orl-correo-caja, .orl-correo-falta { display:none !important; } }
