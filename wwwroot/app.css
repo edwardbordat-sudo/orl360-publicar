@@ -905,3 +905,25 @@ html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px s
 .orl-correo-caja { min-width:16rem; max-width:22rem; margin-top:.4rem; padding:.6rem .75rem; border:1px solid var(--orl-line); border-radius:.5rem; background:#fff; }
 .orl-correo-falta { display:flex; gap:.35rem; align-items:center; min-width:15rem; }
 @media print { .orl-correo-det, .orl-correo-caja, .orl-correo-falta { display:none !important; } }
+
+/* Pantalla de ingreso: la tarjeta del formulario con aire, borde y sombra; el título ya no se sale del ancho */
+@media screen {
+  .orl-auth-panel { background:#f1f5f9; }
+  .orl-auth-panel .orl-login { padding:1.75rem 1.75rem 2rem; background:#fff; border:1px solid var(--orl-line); border-radius:.9rem; box-shadow:0 10px 30px rgba(16,42,67,.10); }
+  .orl-auth-panel .orl-login h1 { font-size:clamp(1.4rem, 2.4vw, 1.85rem); line-height:1.2; margin-bottom:.5rem; overflow-wrap:anywhere; }
+  .orl-auth-panel .orl-login .alert { font-size:.95rem; }
+  .orl-auth-empresa { margin-bottom:1rem; }
+}
+
+/* Menú lateral más grande: más ancho, texto e iconos mayores y encabezados legibles */
+@media screen {
+  :root { --orl-side:19.5rem; }
+  .orl-side { padding:1.1rem .9rem; }
+  .orl-side a { font-size:1.28rem; line-height:1.25; gap:.8rem; padding:.8rem .95rem; min-height:3.6rem; }
+  .orl-side a .orl-ico, .orl-side a svg { width:1.75rem; height:1.75rem; flex:none; }
+  .orl-side-h { font-size:1.02rem; letter-spacing:.07em; }
+  details.orl-side-grupo > summary.orl-side-h { padding:.6rem .6rem; margin-top:.75rem; }
+  details.orl-side-grupo > summary::after { font-size:1.3rem; }
+  .orl-side-ver, .orl-side-reset { font-size:.95rem; }
+}
+.orl-auth-points strong { margin-right:.3em; }
