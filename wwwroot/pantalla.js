@@ -37,12 +37,12 @@
   function siguiente() {
     if (hablando || cola.length === 0) return; hablando = true;
     var c = cola.shift();
-    nombreEl.textContent = c.nombre; turnoEl.textContent = 'Turno ' + c.turno; if (consEl) { consEl.textContent = c.consultorio || ''; consEl.hidden = !c.consultorio; }
+    nombreEl.textContent = c.nombre; turnoEl.textContent = 'Turno ' + c.turno; if (consEl) { consEl.textContent = c.consultorio ? 'Consultorio: ' + c.consultorio : ''; consEl.hidden = !c.consultorio; }
     tv.classList.remove('orl-tv-nuevo'); void tv.offsetWidth; tv.classList.add('orl-tv-nuevo');
     anunciar(c).then(function () { hablando = false; siguiente(); });
   }
   function pintar(lista) {
-    previosEl.innerHTML = lista.slice(1, 5).map(function (c) { return '<li><span class="orl-tv-p-nom">' + esc(c.nombre) + '</span><span class="orl-tv-p-turno">' + esc(c.consultorio || c.turno) + '</span></li>'; }).join('');
+    previosEl.innerHTML = lista.slice(1, 5).map(function (c) { return '<li><span class="orl-tv-p-nom">' + esc(c.nombre) + '</span><span class="orl-tv-p-turno">' + esc(c.consultorio ? 'Consultorio: ' + c.consultorio : c.turno) + '</span></li>'; }).join('');
   }
   async function refrescar() {
     try {
