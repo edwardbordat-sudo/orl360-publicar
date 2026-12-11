@@ -221,3 +221,40 @@
   enganchar();
   if (document.readyState !== "loading") todos();
 })();
+
+/* Avisos emergentes (popup): <div class="orl-toast" data-toast> se muestra arriba a la derecha, se cierra solo o con la X.
+   Sin JavaScript queda visible como aviso fijo. */
+(function () {
+  function preparar(t) {
+    if (t.getAttribute("data-listo")) return; t.setAttribute("data-listo", "1");
+    var x = document.createElement("button"); x.type = "button"; x.className = "orl-toast-x"; x.setAttribute("aria-label", "Cerrar aviso"); x.innerHTML = "&times;";
+    function cerrar() { t.classList.add("orl-toast-sale"); setTimeout(function () { t.remove(); }, 250); }
+    x.addEventListener("click", cerrar); t.appendChild(x);
+    if (!t.classList.contains("orl-toast-error")) setTimeout(cerrar, 6000);
+  }
+  function todos() { Array.prototype.forEach.call(document.querySelectorAll(".orl-toast[data-toast]"), preparar); }
+  document.addEventListener("DOMContentLoaded", todos);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", todos); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") todos();
+})();
+
+/* Tablero: los números de las tarjetas suben desde 0 (solo en pantalla, sin «reducir movimiento» y no en pruebas automáticas). */
+(function () {
+  var sin = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || navigator.webdriver;
+  if (sin) document.documentElement.classList.add("orl-sin-anim");
+  function contar(el) {
+    if (sin || el.getAttribute("data-contado")) return; el.setAttribute("data-contado", "1");
+    var txt = el.textContent.trim(); if (!/^\d{1,7}$/.test(txt)) return;
+    var fin = parseInt(txt, 10); if (fin < 2) return;
+    var ini = null, dur = Math.min(1100, 450 + fin * 6);
+    el.textContent = "0";
+    function paso(t) { if (ini === null) ini = t; var p = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = String(Math.round(fin * e)); if (p < 1) requestAnimationFrame(paso); else el.textContent = String(fin); }
+    requestAnimationFrame(paso);
+  }
+  function todos() { Array.prototype.forEach.call(document.querySelectorAll(".orl-kpis .orl-kpi-n"), contar); }
+  document.addEventListener("DOMContentLoaded", todos);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", todos); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") todos();
+})();
