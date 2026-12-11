@@ -382,3 +382,34 @@
   });
   document.addEventListener("change", function (e) { var t = e.target; if (t && t.id && /^(d|fr|dias|v|f)_\d+$/.test(t.id)) recalcular(grupo(t)); });
 })();
+
+/* Título de página como banner: al primer <h1> del contenido (o a su cabecera) se le pone la clase orl-banner. */
+(function () {
+  function banner() {
+    var c = document.getElementById("contenido"); if (!c) return;
+    var h = c.querySelector("h1"); if (!h || h.closest(".orl-dashboard-head, .orl-at-head, .orl-banner, .orl-no-banner, dialog")) return;
+    var cont = h.closest(".orl-page-head, .orl-section-head") || h;
+    cont.classList.add("orl-banner");
+  }
+  document.addEventListener("DOMContentLoaded", banner);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", banner); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") banner();
+})();
+
+/* Ventanas emergentes estándar: <dialog class="orl-dialogo" data-modal>. Se abren con [data-abrir="#id"], se cierran con [data-cerrar],
+   la tecla Esc o un clic fuera. Si el servidor la entrega con «open» (p. ej. tras un error al guardar) se convierte en modal. */
+(function () {
+  function abrir(d) { if (!d || d.open && d.matches(":modal")) return; if (d.open) d.close(); if (d.showModal) { d.showModal(); var f = d.querySelector("input:not([type=hidden]), select, textarea"); if (f) f.focus(); } else d.setAttribute("open", ""); }
+  function preparar() { Array.prototype.forEach.call(document.querySelectorAll("dialog[data-modal][open]"), function (d) { if (!d.matches(":modal")) abrir(d); }); }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var a = t.closest("[data-abrir]"); if (a) { var d = document.querySelector(a.getAttribute("data-abrir")); if (d && d.showModal) { e.preventDefault(); abrir(d); } return; }
+    var c = t.closest("[data-cerrar]"); if (c) { var dd = c.closest("dialog"); if (dd) dd.close(); return; }
+    if (t.tagName === "DIALOG" && t.hasAttribute("data-modal")) { var r = t.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close(); }
+  });
+  document.addEventListener("DOMContentLoaded", preparar);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", preparar); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") preparar();
+})();
