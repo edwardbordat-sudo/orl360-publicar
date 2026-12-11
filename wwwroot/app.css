@@ -1061,3 +1061,17 @@ html.contraste .orl-auth-panel .orl-auth-empresa, html.alto-contraste .orl-auth-
 .orl-kpi-link:hover .orl-kpi-ico, .orl-kpi-link:focus-visible .orl-kpi-ico { background:#fff; color:var(--k1); box-shadow:0 6px 16px rgba(0,0,0,.28); }
 .orl-kpi-link:hover .orl-kpi-ico .orl-ico { filter:none; }
 html.orl-contraste .orl-kpi-link:hover { background:#000; color:#fff; }
+
+/* Pantalla de TV: volver a la sala y cerrar sesión */
+.orl-tv-barra { flex-wrap:wrap; }
+.orl-tv-salir { display:inline; margin:0; }
+.orl-tv-btn-sec { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.4); color:#fff; text-decoration:none; display:inline-block; }
+.orl-tv-btn-sec:hover { background:rgba(255,255,255,.25); color:#fff; }
+
+/* Accesos rápidos: iconos ilustrados a color */
+.orl-quick-tiles .btn .orl-ico-real { width:2.9rem; height:2.9rem; flex:0 0 auto; filter:drop-shadow(0 3px 4px rgba(11,34,56,.22)); transition:transform .25s cubic-bezier(.2,.7,.2,1); }
+.orl-quick-tiles .btn { min-height:6.5rem; font-weight:700; }
+.orl-quick-tiles .btn:hover .orl-ico-real { transform:translateY(-2px) scale(1.12) rotate(-4deg); }
+.orl-quick-tiles .btn.btn-primary { background:linear-gradient(135deg,#0f6d72,#1b8a8f); }
+.orl-quick-tiles .btn-outline-primary:hover { background:linear-gradient(135deg,#0f6d72,#1b8a8f); border-color:#0f6d72; color:#fff; }
+@media (prefers-reduced-motion: reduce) { .orl-quick-tiles .btn:hover .orl-ico-real { transform:none; } }
