@@ -1166,3 +1166,6 @@ dialog.orl-dialogo.orl-saliendo::backdrop { animation:orl-dlg-fondo-sale .2s eas
 
 /* Maestros: se escriben siempre en MAYÚSCULAS, aunque el teclado esté en minúsculas */
 input[data-mayus] { text-transform:uppercase; }
+
+/* El título en banner siempre es blanco, también en el inicio de sesión (que tenía su propio color de título) */
+html body .orl-auth-panel .orl-login h1.orl-banner, html body h1.orl-banner, html body .orl-banner h1 { color:#fff; }
