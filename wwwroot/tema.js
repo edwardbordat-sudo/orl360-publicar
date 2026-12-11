@@ -232,7 +232,24 @@
     x.addEventListener("click", cerrar); t.appendChild(x);
     if (!t.classList.contains("orl-toast-error")) setTimeout(cerrar, 6000);
   }
-  function todos() { Array.prototype.forEach.call(document.querySelectorAll(".orl-toast[data-toast]"), preparar); }
+  /* Los avisos de resultado de las pantallas (<div class="alert" data-aviso>) se muestran como popup. */
+  function convertir(a) {
+    var error = a.classList.contains("alert-danger") || a.classList.contains("alert-warning");
+    var texto = a.textContent.trim(); if (!texto) return;
+    var t = document.createElement("div");
+    t.className = "orl-toast" + (error ? " orl-toast-error" : ""); t.setAttribute("data-toast", "");
+    t.setAttribute("role", error ? "alert" : "status"); t.setAttribute("aria-live", error ? "assertive" : "polite");
+    var ic = document.createElement("span"); ic.className = "orl-toast-icono"; ic.setAttribute("aria-hidden", "true"); ic.textContent = error ? "!" : "\u2713";
+    var tx = document.createElement("div"); tx.className = "orl-toast-texto";
+    var st = document.createElement("strong"); st.textContent = error ? (a.classList.contains("alert-warning") ? "Atención" : "No se pudo completar") : "Listo";
+    var sp = document.createElement("span"); sp.textContent = texto; tx.appendChild(st); tx.appendChild(sp);
+    t.appendChild(ic); t.appendChild(tx);
+    a.parentNode.insertBefore(t, a); a.remove();
+  }
+  function todos() {
+    Array.prototype.forEach.call(document.querySelectorAll(".alert[data-aviso]"), convertir);
+    Array.prototype.forEach.call(document.querySelectorAll(".orl-toast[data-toast]"), preparar);
+  }
   document.addEventListener("DOMContentLoaded", todos);
   function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", todos); else setTimeout(enganchar, 300); }
   enganchar();
