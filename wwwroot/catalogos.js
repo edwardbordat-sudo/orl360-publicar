@@ -33,6 +33,7 @@
     cod.value = h.codigo; desc.value = h.descripcion;
     var cambiados = [cod, desc];
     ['principio', 'concentracion', 'via'].forEach(function (k) { var e = h[k] ? sel(k) : null; if (e) { e.value = h[k]; cambiados.push(e); } });
+    var ef = h.presentacion ? sel('forma') : null; if (ef) { ef.value = h.presentacion; cambiados.push(ef); }
     cambiados.forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
     cerrar(); actual.focus();
   }

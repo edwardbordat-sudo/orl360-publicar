@@ -125,6 +125,50 @@
       var t = e.target; if (!t || !t.matches || !t.matches("input[data-paciente-doc]")) return;
       clearTimeout(temporizador); temporizador = setTimeout(function () { consultar(t); }, 350);
     });
+    /* Lista de pacientes bajo el campo: Enter (aunque esté vacío) o escribir un nombre la muestra; al elegir se llenan tipo y número. */
+    var lista = null, listaDe = null, idx = -1, tmrLista = null;
+    function cerrarLista() { if (lista) { lista.remove(); lista = null; listaDe = null; idx = -1; } }
+    function mostrarLista(inp) {
+      var q = inp.value.trim();
+      fetch("paciente/lista?q=" + encodeURIComponent(q), { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          if (inp.value.trim() !== q) return; cerrarLista();
+          lista = document.createElement("ul"); lista.className = "orl-pac-lista list-group"; lista.setAttribute("role", "listbox"); listaDe = inp;
+          if (!d.pacientes.length) { var v = document.createElement("li"); v.className = "list-group-item text-muted"; v.textContent = "No hay pacientes que coincidan."; lista.appendChild(v); }
+          d.pacientes.forEach(function (p) {
+            var li = document.createElement("li"); li.className = "list-group-item orl-pac-item"; li.setAttribute("role", "option"); li.tabIndex = -1;
+            var n = document.createElement("strong"); n.textContent = p.nombre; var s = document.createElement("small"); s.className = "text-muted d-block"; s.textContent = p.tipo + " " + p.numero + (p.celular ? " · " + p.celular : "");
+            li.appendChild(n); li.appendChild(s);
+            li.addEventListener("mousedown", function (ev) { ev.preventDefault(); elegir(p); });
+            lista.appendChild(li);
+          });
+          inp.parentNode.appendChild(lista);
+        }).catch(function () { cerrarLista(); });
+    }
+    function elegir(p) {
+      var inp = listaDe; if (!inp) return;
+      var tipo = document.querySelector(inp.getAttribute("data-paciente-tipo")); if (tipo) tipo.value = p.tipo;
+      inp.value = p.numero; cerrarLista(); inp.dispatchEvent(new Event("change", { bubbles: true })); consultar(inp);
+    }
+    document.addEventListener("keydown", function (e) {
+      var t = e.target; if (!t || !t.matches || !t.matches("input[data-paciente-doc]")) return;
+      if (e.key === "Enter") {
+        if (lista && idx >= 0) { e.preventDefault(); var items = lista.querySelectorAll(".orl-pac-item"); if (items[idx]) items[idx].dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); return; }
+        if (!lista) { e.preventDefault(); mostrarLista(t); }
+        else if (t.value.trim() === "") e.preventDefault();
+      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && lista) {
+        e.preventDefault(); var its = lista.querySelectorAll(".orl-pac-item"); if (!its.length) return;
+        idx = e.key === "ArrowDown" ? Math.min(idx + 1, its.length - 1) : Math.max(idx - 1, 0);
+        Array.prototype.forEach.call(its, function (x, i) { x.classList.toggle("active", i === idx); });
+      } else if (e.key === "Escape") cerrarLista();
+    });
+    document.addEventListener("input", function (e) {
+      var t = e.target; if (!t || !t.matches || !t.matches("input[data-paciente-doc]")) return;
+      idx = -1; clearTimeout(tmrLista);
+      if (/[^0-9\s]/.test(t.value) && t.value.trim().length >= 2) tmrLista = setTimeout(function () { mostrarLista(t); }, 300); else cerrarLista();
+    });
+    document.addEventListener("click", function (e) { if (lista && !(e.target.closest && e.target.closest(".orl-pac-lista, input[data-paciente-doc]"))) cerrarLista(); });
     document.addEventListener("focusout", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-paciente-doc]")) consultar(t); });
     document.addEventListener("change", function (e) { var t = e.target; if (t && t.matches && t.matches("input[data-paciente-tipo-campo], #TipoId, #BTipoId")) { var n = document.querySelector("input[data-paciente-doc]"); if (n) consultar(n); } });
     function inicial() { Array.prototype.forEach.call(document.querySelectorAll("input[data-paciente-doc]"), function (i) { if (i.value.trim().length >= 3) consultar(i); }); }
@@ -274,4 +318,67 @@
   function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", todos); else setTimeout(enganchar, 300); }
   enganchar();
   if (document.readyState !== "loading") todos();
+})();
+
+
+/* Agenda: el campo «Paciente» filtra al escribir las citas visibles del día (Enter consulta en el servidor). */
+(function () {
+  function norm(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.matches || !t.matches("input[data-filtra-citas]")) return;
+    var q = norm(t.value.trim());
+    Array.prototype.forEach.call(document.querySelectorAll(t.getAttribute("data-filtra-citas")), function (li) { li.hidden = q !== "" && norm(li.textContent).indexOf(q) < 0; });
+  });
+})();
+
+/* Formularios con data-enter-siguiente: Enter pasa al siguiente campo (no envía el formulario ni dispara «Finalizar»).
+   En áreas de texto Enter sigue siendo salto de línea; Ctrl+Enter no se toca. */
+(function () {
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.defaultPrevented || e.ctrlKey || e.shiftKey || e.altKey || e.isComposing) return;
+    var t = e.target; if (!t || t.tagName !== "INPUT") return;
+    var tipo = (t.type || "").toLowerCase(); if (tipo === "submit" || tipo === "button" || tipo === "checkbox" || tipo === "radio" || tipo === "file") return;
+    var f = t.form; if (!f || !f.hasAttribute("data-enter-siguiente")) return;
+    e.preventDefault();
+    var campos = Array.prototype.filter.call(f.elements, function (el) {
+      if (el.disabled || el.readOnly || el.type === "hidden" || el.type === "submit" || el.type === "button" || el.type === "reset") return false;
+      if (el.tabIndex < 0) return false;
+      return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    });
+    var i = campos.indexOf(t);
+    if (i >= 0 && i < campos.length - 1) { var s = campos[i + 1]; s.focus(); if (s.select && s.tagName === "INPUT") try { s.select(); } catch (x) { } }
+  });
+})();
+
+/* Prescripción: la cantidad total y las indicaciones se calculan solas con dosis, vía, frecuencia (horas) y días.
+   Si la persona edita a mano la cantidad o las indicaciones, se respeta y deja de recalcularse ese campo. */
+(function () {
+  function num(t) { // «1», «1,5», «1/2», «cada 8 horas» → número
+    t = (t || "").toString().replace(",", ".");
+    var f = t.match(/(\d+)\s*\/\s*(\d+)/); if (f && +f[2]) return +f[1] / +f[2];
+    var m = t.match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : NaN;
+  }
+  function grupo(el) { var i = el.id.lastIndexOf("_"); return i < 0 ? null : el.id.slice(i + 1); }
+  function campo(pref, g) { return document.getElementById(pref + "_" + g); }
+  function recalcular(g) {
+    var d = campo("d", g), fr = campo("fr", g), dias = campo("dias", g), cant = campo("cant", g), ind = campo("ind", g), v = campo("v", g), f = campo("f", g);
+    if (!d || !fr) return;
+    var dosis = num(d.value), horas = num(fr.value), nd = num(dias && dias.value);
+    if (cant && !cant.dataset.manual && dosis > 0 && horas > 0 && nd > 0) cant.value = String(Math.ceil(dosis * (24 / horas) * nd - 1e-9));
+    if (ind && !ind.dataset.manual && d.value.trim() && fr.value.trim()) {
+      var dtxt = d.value.trim(), forma = f ? f.value.trim().toLowerCase() : "";
+      if (forma && /^[\d.,\/\s]+$/.test(dtxt)) dtxt += " " + forma;
+      var via = v && v.value.trim() ? " por vía " + v.value.trim().toLowerCase() : "";
+      var cada = /^[\d.,\s]+$/.test(fr.value.trim()) ? "cada " + fr.value.trim() + " horas" : fr.value.trim().toLowerCase();
+      var dur = nd > 0 ? " durante " + nd + (nd === 1 ? " día" : " días") : "";
+      ind.value = "Tomar " + dtxt + via + " " + cada + dur + ".";
+    }
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.id || !/^(d|fr|dias|v|f|cant|ind)_\d+$/.test(t.id)) return;
+    var g = grupo(t);
+    if (/^(cant|ind)_/.test(t.id)) { if (e.isTrusted) { if (t.value.trim() === "") delete t.dataset.manual; else t.dataset.manual = "1"; recalcular(g); } return; }
+    recalcular(g);
+  });
+  document.addEventListener("change", function (e) { var t = e.target; if (t && t.id && /^(d|fr|dias|v|f)_\d+$/.test(t.id)) recalcular(grupo(t)); });
 })();

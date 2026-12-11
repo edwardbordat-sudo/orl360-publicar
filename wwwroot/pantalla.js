@@ -1,7 +1,7 @@
 // Pantalla de llamado para TV: nombra al paciente cuando se le llama. Consulta la lista cada pocos segundos y de inmediato cuando el canal de la sala avisa un cambio.
 (function () {
   var tv = document.getElementById('tv'); if (!tv) return;
-  var nombreEl = document.getElementById('tv-nombre'), turnoEl = document.getElementById('tv-turno'), previosEl = document.getElementById('tv-previos');
+  var nombreEl = document.getElementById('tv-nombre'), turnoEl = document.getElementById('tv-turno'), consEl = document.getElementById('tv-consultorio'), previosEl = document.getElementById('tv-previos');
   var btn = document.getElementById('tv-activar'), estado = document.getElementById('tv-estado'), reloj = document.getElementById('tv-reloj');
   var url = tv.dataset.datos, vistos = null, sonido = false, ctx = null, cola = [], hablando = false;
 
@@ -29,7 +29,7 @@
       if (!sonido) { ok(); return; }
       pitar();
       setTimeout(function () {
-        var frase = c.nombre + ', por favor pase a consulta.';
+        var frase = c.nombre + ', por favor pase a ' + (c.consultorio ? c.consultorio : 'consulta') + '.';
         decir(frase, function () { setTimeout(function () { decir(frase, ok); }, 1800); });
       }, 900);
     });
@@ -37,12 +37,12 @@
   function siguiente() {
     if (hablando || cola.length === 0) return; hablando = true;
     var c = cola.shift();
-    nombreEl.textContent = c.nombre; turnoEl.textContent = 'Turno ' + c.turno;
+    nombreEl.textContent = c.nombre; turnoEl.textContent = 'Turno ' + c.turno; if (consEl) { consEl.textContent = c.consultorio || ''; consEl.hidden = !c.consultorio; }
     tv.classList.remove('orl-tv-nuevo'); void tv.offsetWidth; tv.classList.add('orl-tv-nuevo');
     anunciar(c).then(function () { hablando = false; siguiente(); });
   }
   function pintar(lista) {
-    previosEl.innerHTML = lista.slice(1, 5).map(function (c) { return '<li><span class="orl-tv-p-nom">' + esc(c.nombre) + '</span><span class="orl-tv-p-turno">' + esc(c.turno) + '</span></li>'; }).join('');
+    previosEl.innerHTML = lista.slice(1, 5).map(function (c) { return '<li><span class="orl-tv-p-nom">' + esc(c.nombre) + '</span><span class="orl-tv-p-turno">' + esc(c.consultorio || c.turno) + '</span></li>'; }).join('');
   }
   async function refrescar() {
     try {
@@ -54,7 +54,7 @@
       var nuevos = lista.filter(function (c) { return !vistos[c.clave]; }).reverse();
       nuevos.forEach(function (c) { vistos[c.clave] = 1; cola.push(c); });
       if (nuevos.length) { pintar(lista); siguiente(); }
-      else if (lista.length === 0) { nombreEl.textContent = '—'; turnoEl.textContent = 'Espere su llamado, por favor'; }
+      else if (lista.length === 0) { nombreEl.textContent = '—'; turnoEl.textContent = 'Espere su llamado, por favor'; if (consEl) consEl.hidden = true; }
     } catch (e) { /* se reintenta en el próximo ciclo */ }
   }
   btn.addEventListener('click', function () {
