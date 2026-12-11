@@ -1174,3 +1174,43 @@ html body .orl-auth-panel .orl-login h1.orl-banner, html body h1.orl-banner, htm
 .orl-vias-lista { position:absolute; z-index:1080; margin:0; padding:.25rem; list-style:none; background:#fff; border:2px solid var(--orl-accent, #0F6D72); border-radius:.6rem; box-shadow:0 10px 28px rgba(11,34,56,.28); animation:orl-dlg-entra .15s ease-out; }
 .orl-vias-lista li { padding:.5rem .8rem; border-radius:.4rem; cursor:pointer; font-weight:600; }
 .orl-vias-lista li:hover, .orl-vias-lista li:focus { background:#0F6D72; color:#fff; outline:none; }
+
+/* Apertura profesional de las ventanas emergentes: el fondo se desenfoca, la ventana sube con un pequeño rebote, el encabezado barre una luz y los campos aparecen en cascada */
+dialog.orl-dialogo[open] { animation:orl-dlg-abre .42s cubic-bezier(.16,1.1,.3,1) both; transform-origin:50% 30%; }
+@keyframes orl-dlg-abre {
+  0%   { opacity:0; transform:translateY(34px) scale(.94); filter:blur(3px); }
+  60%  { opacity:1; filter:blur(0); }
+  100% { opacity:1; transform:none; filter:none; }
+}
+dialog.orl-dialogo[open]::backdrop { animation:orl-dlg-fondo-abre .35s ease-out both; }
+@keyframes orl-dlg-fondo-abre { from { opacity:0; backdrop-filter:blur(0); } to { opacity:1; backdrop-filter:blur(5px); } }
+dialog.orl-dialogo::backdrop { backdrop-filter:blur(5px); }
+.orl-dialogo-cab { position:sticky; overflow:hidden; }
+.orl-dialogo-cab::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg, transparent 20%, rgba(255,255,255,.28) 50%, transparent 80%); transform:translateX(-120%); pointer-events:none; }
+dialog.orl-dialogo[open] .orl-dialogo-cab::after { animation:orl-dlg-luz 1s .25s ease-out 1 both; }
+@keyframes orl-dlg-luz { to { transform:translateX(120%); } }
+dialog.orl-dialogo[open] .orl-dialogo-cab h2 { animation:orl-dlg-campo .45s .12s ease-out both; }
+dialog.orl-dialogo[open] .row > div, dialog.orl-dialogo[open] .orl-dialogo-pie, dialog.orl-dialogo[open] .orl-dialogo-cuerpo > form > .mt-3 { animation:orl-dlg-campo .4s ease-out both; }
+dialog.orl-dialogo[open] .row > div:nth-child(1) { animation-delay:.14s; } dialog.orl-dialogo[open] .row > div:nth-child(2) { animation-delay:.18s; }
+dialog.orl-dialogo[open] .row > div:nth-child(3) { animation-delay:.22s; } dialog.orl-dialogo[open] .row > div:nth-child(4) { animation-delay:.26s; }
+dialog.orl-dialogo[open] .row > div:nth-child(5) { animation-delay:.30s; } dialog.orl-dialogo[open] .row > div:nth-child(6) { animation-delay:.34s; }
+dialog.orl-dialogo[open] .row > div:nth-child(7) { animation-delay:.38s; } dialog.orl-dialogo[open] .row > div:nth-child(n+8) { animation-delay:.42s; }
+dialog.orl-dialogo[open] .orl-dialogo-pie { animation-delay:.46s; }
+@keyframes orl-dlg-campo { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.orl-dialogo-x { transition:transform .25s ease, background .2s; }
+.orl-dialogo-x:hover { transform:rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.orl-dialogo[open], dialog.orl-dialogo[open]::backdrop, dialog.orl-dialogo[open] .orl-dialogo-cab::after, dialog.orl-dialogo[open] .orl-dialogo-cab h2,
+  dialog.orl-dialogo[open] .row > div, dialog.orl-dialogo[open] .orl-dialogo-pie { animation:none !important; }
+}
+dialog.orl-dialogo[open].orl-saliendo { animation:orl-dlg-sale .22s cubic-bezier(.4,0,1,1) forwards; }
+dialog.orl-dialogo[open].orl-saliendo::backdrop { animation:orl-dlg-fondo-sale .22s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) { dialog.orl-dialogo[open].orl-saliendo, dialog.orl-dialogo[open].orl-saliendo::backdrop { animation:none !important; } }
+
+/* Cuerpo de las ventanas emergentes: margen interior, sin desbordes y agrupación de campos */
+.orl-dialogo-cuerpo { padding:1.2rem 1.5rem 1.5rem; overflow-x:hidden; }
+.orl-dialogo-grupo { margin:0 0 .6rem; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#0F6D72; }
+.orl-dialogo-cuerpo .orl-dialogo-grupo:not(:first-child) { margin-top:1.3rem; padding-top:1rem; border-top:1px solid #e1e8ef; }
+.orl-dialogo-cuerpo .form-label { font-weight:600; font-size:.9rem; margin-bottom:.25rem; }
+/* Sin JavaScript no hay ventana: el formulario se muestra en línea (no se usa <noscript>, que la navegación mejorada interpretaba mal) */
+@media (scripting: none) { dialog.orl-dialogo { display:block; position:static; width:auto; margin:1rem 0; box-shadow:none; border:1px solid #ccd; } }
