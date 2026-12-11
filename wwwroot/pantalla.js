@@ -29,7 +29,7 @@
       if (!sonido) { ok(); return; }
       pitar();
       setTimeout(function () {
-        var frase = c.nombre + ', por favor pase a ' + (c.consultorio ? c.consultorio : 'consulta') + '.';
+        var frase = c.nombre + ' pasar ' + (c.consultorio ? 'al consultorio ' + c.consultorio : 'a consulta') + '.';
         decir(frase, function () { setTimeout(function () { decir(frase, ok); }, 1800); });
       }, 900);
     });
