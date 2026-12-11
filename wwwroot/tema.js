@@ -401,15 +401,57 @@
    la tecla Esc o un clic fuera. Si el servidor la entrega con «open» (p. ej. tras un error al guardar) se convierte en modal. */
 (function () {
   function abrir(d) { if (!d || d.open && d.matches(":modal")) return; if (d.open) d.close(); if (d.showModal) { d.showModal(); var f = d.querySelector("input:not([type=hidden]), select, textarea"); if (f) f.focus(); } else d.setAttribute("open", ""); }
+  function cerrar(d) {
+    if (!d || !d.open) return;
+    var sin = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || navigator.webdriver;
+    if (sin) { d.close(); return; }
+    if (d.classList.contains("orl-saliendo")) return;
+    d.classList.add("orl-saliendo");
+    var fin = function () { d.classList.remove("orl-saliendo"); if (d.open) d.close(); };
+    d.addEventListener("animationend", fin, { once: true });
+    setTimeout(fin, 400);
+  }
+  document.addEventListener("cancel", function (e) { var d = e.target; if (d && d.matches && d.matches("dialog[data-modal]")) { e.preventDefault(); cerrar(d); } }, true);
   function preparar() { Array.prototype.forEach.call(document.querySelectorAll("dialog[data-modal][open]"), function (d) { if (!d.matches(":modal")) abrir(d); }); }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     var a = t.closest("[data-abrir]"); if (a) { var d = document.querySelector(a.getAttribute("data-abrir")); if (d && d.showModal) { e.preventDefault(); abrir(d); } return; }
-    var c = t.closest("[data-cerrar]"); if (c) { var dd = c.closest("dialog"); if (dd) dd.close(); return; }
-    if (t.tagName === "DIALOG" && t.hasAttribute("data-modal")) { var r = t.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close(); }
+    var c = t.closest("[data-cerrar]"); if (c) { var dd = c.closest("dialog"); if (dd) cerrar(dd); return; }
+    if (t.tagName === "DIALOG" && t.hasAttribute("data-modal")) { var r = t.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrar(t); }
   });
   document.addEventListener("DOMContentLoaded", preparar);
   function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", preparar); else setTimeout(enganchar, 300); }
   enganchar();
   if (document.readyState !== "loading") preparar();
+})();
+
+/* Si el formulario de una ventana emergente devuelve un error, la ventana se vuelve a abrir para corregirlo; si se guardó bien, queda cerrada. */
+(function () {
+  var CLAVE = "orl-dlg-enviado";
+  document.addEventListener("submit", function (e) {
+    var d = e.target && e.target.closest && e.target.closest("dialog[data-modal]");
+    try { if (d && d.id) sessionStorage.setItem(CLAVE, d.id); } catch (x) { }
+  }, true);
+  function revisar() {
+    var id; try { id = sessionStorage.getItem(CLAVE); sessionStorage.removeItem(CLAVE); } catch (x) { return; }
+    if (!id) return;
+    var d = document.getElementById(id); if (!d || !d.showModal || d.open) return;
+    var avisos = Array.prototype.slice.call(document.querySelectorAll(".orl-toast, .alert[data-aviso], .alert-danger"));
+    var malo = avisos.some(function (a) { return a.classList.contains("orl-toast-error") || a.classList.contains("alert-danger") || /no se pudo|inv[aá]lid|debe |falta|ya existe|error|obligatori|requerid|rechaz/i.test(a.textContent); });
+    if (malo) d.showModal();
+  }
+  setTimeout(function () { document.addEventListener("DOMContentLoaded", revisar); if (document.readyState !== "loading") revisar(); }, 0);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", function () { setTimeout(revisar, 50); }); else setTimeout(enganchar, 300); }
+  enganchar();
+})();
+
+/* Campos de maestros (data-mayus): se escriben en MAYÚSCULAS aunque el teclado esté en minúsculas (se conserva la posición del cursor). */
+(function () {
+  function mayus(el) {
+    var v = el.value, u = v.toLocaleUpperCase("es"); if (v === u) return;
+    var a = el.selectionStart, b = el.selectionEnd; el.value = u;
+    try { el.setSelectionRange(a, b); } catch (x) { }
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.matches && e.target.matches("input[data-mayus]")) mayus(e.target); }, true);
+  document.addEventListener("submit", function (e) { Array.prototype.forEach.call(e.target.querySelectorAll ? e.target.querySelectorAll("input[data-mayus]") : [], mayus); }, true);
 })();

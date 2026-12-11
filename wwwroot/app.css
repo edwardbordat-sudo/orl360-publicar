@@ -1145,3 +1145,24 @@ dialog.orl-dialogo:not([open]) { display:none; }
 /* Evita que una tabla ancha dentro de la configuración ensanche la página en móvil */
 .orl-cfg-main, .orl-cfg-main > details, .orl-cfg-main form { min-width:0; max-width:100%; }
 .orl-tabla-tipos { min-width:34rem; }
+
+/* Botones dentro del banner de título: legibles sobre el fondo oscuro */
+.orl-banner .btn, .orl-page-head .btn { color:#fff; border-color:rgba(255,255,255,.65); background:rgba(255,255,255,.12); font-weight:600; }
+.orl-banner .btn:hover, .orl-banner .btn:focus-visible, .orl-page-head .btn:hover, .orl-page-head .btn:focus-visible { color:#0B2238; background:#fff; border-color:#fff; }
+.orl-banner .btn-primary, .orl-page-head .btn-primary, .orl-banner .btn-light, .orl-page-head .btn-light { color:#0B2238; background:#fff; border-color:#fff; }
+.orl-banner .btn-primary:hover, .orl-page-head .btn-primary:hover { background:#e6f4f1; }
+.orl-banner .btn svg, .orl-page-head .btn svg { color:inherit; stroke:currentColor; }
+.orl-banner a:not(.btn), .orl-page-head a:not(.btn) { color:#fff; }
+.orl-banner .text-muted, .orl-page-head .text-muted, .orl-banner .small, .orl-page-head .small { color:rgba(255,255,255,.85) !important; }
+
+/* Efecto al abrir (sube y aparece) y al cerrar (baja y se desvanece) de las ventanas emergentes */
+dialog.orl-dialogo[open]::backdrop { animation:orl-dlg-fondo-entra .22s ease-out; }
+dialog.orl-dialogo.orl-saliendo { animation:orl-dlg-sale .2s cubic-bezier(.4,0,1,1) forwards; }
+dialog.orl-dialogo.orl-saliendo::backdrop { animation:orl-dlg-fondo-sale .2s ease-in forwards; }
+@keyframes orl-dlg-sale { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(16px) scale(.97); } }
+@keyframes orl-dlg-fondo-entra { from { opacity:0; } to { opacity:1; } }
+@keyframes orl-dlg-fondo-sale { from { opacity:1; } to { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { dialog.orl-dialogo[open]::backdrop, dialog.orl-dialogo.orl-saliendo, dialog.orl-dialogo.orl-saliendo::backdrop { animation:none; } }
+
+/* Maestros: se escriben siempre en MAYÚSCULAS, aunque el teclado esté en minúsculas */
+input[data-mayus] { text-transform:uppercase; }
