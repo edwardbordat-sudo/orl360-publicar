@@ -32,7 +32,14 @@
     var cod = sel('cod'), desc = sel('desc');
     cod.value = h.codigo; desc.value = h.descripcion;
     var cambiados = [cod, desc];
-    ['principio', 'concentracion', 'via'].forEach(function (k) { var e = h[k] ? sel(k) : null; if (e) { e.value = h[k]; cambiados.push(e); } });
+    ['principio', 'concentracion'].forEach(function (k) { var e = h[k] ? sel(k) : null; if (e) { e.value = h[k]; cambiados.push(e); } });
+    // vía: una sola opción se escribe sola; si hay varias (p. ej. intravenosa o intramuscular) se muestran al llegar al campo
+    var ev = sel('via');
+    if (ev) {
+      var ops = (h.vias && h.vias.length) ? h.vias : (h.via ? [h.via] : []);
+      ev.dataset.vias = JSON.stringify(ops);
+      if (ops.length === 1) { ev.value = ops[0]; cambiados.push(ev); } else if (ops.length > 1) { ev.value = ''; cambiados.push(ev); }
+    }
     var ef = h.presentacion ? sel('forma') : null; if (ef) { ef.value = h.presentacion; cambiados.push(ef); }
     cambiados.forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
     cerrar(); actual.focus();
@@ -105,4 +112,30 @@
       });
     });
   });
+})();
+
+
+/* Campo «Vía»: al llegar a él se muestran automáticamente las vías posibles del medicamento elegido (p. ej. intravenosa / intramuscular). */
+(function () {
+  var lista = null;
+  function cerrar() { if (lista) { lista.remove(); lista = null; } }
+  function elegir(campo, v) { campo.value = v; campo.dispatchEvent(new Event('input', { bubbles: true })); campo.dispatchEvent(new Event('change', { bubbles: true })); cerrar(); }
+  function mostrar(campo) {
+    cerrar();
+    var ops = []; try { ops = JSON.parse(campo.dataset.vias || '[]'); } catch (x) { }
+    if (ops.length < 2) return;
+    lista = document.createElement('ul'); lista.className = 'orl-vias-lista'; lista.setAttribute('role', 'listbox'); lista.setAttribute('aria-label', 'Vías de administración');
+    ops.forEach(function (v) {
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = 0; li.textContent = v;
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); elegir(campo, v); });
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(campo, v); campo.focus(); } else if (e.key === 'ArrowDown' && li.nextSibling) li.nextSibling.focus(); else if (e.key === 'ArrowUp' && li.previousSibling) li.previousSibling.focus(); else if (e.key === 'Escape') { cerrar(); campo.focus(); } });
+      lista.appendChild(li);
+    });
+    var r = campo.getBoundingClientRect();
+    lista.style.left = (r.left + window.scrollX) + 'px'; lista.style.top = (r.bottom + window.scrollY + 2) + 'px'; lista.style.minWidth = r.width + 'px';
+    document.body.appendChild(lista);
+  }
+  document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.matches && t.matches('[data-cum="via"]')) { if (!t.value.trim()) mostrar(t); } else if (lista && !lista.contains(t)) cerrar(); });
+  document.addEventListener('keydown', function (e) { var t = e.target; if (lista && t && t.matches && t.matches('[data-cum="via"]') && e.key === 'ArrowDown') { e.preventDefault(); lista.firstChild.focus(); } });
+  document.addEventListener('click', function (e) { if (lista && !lista.contains(e.target) && !(e.target.matches && e.target.matches('[data-cum="via"]'))) cerrar(); });
 })();
