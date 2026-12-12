@@ -455,3 +455,37 @@
   document.addEventListener("input", function (e) { if (e.target && e.target.matches && e.target.matches("input[data-mayus]")) mayus(e.target); }, true);
   document.addEventListener("submit", function (e) { Array.prototype.forEach.call(e.target.querySelectorAll ? e.target.querySelectorAll("input[data-mayus]") : [], mayus); }, true);
 })();
+
+/* Aplicación instalable (PWA): registra el service worker de la empresa y ofrece «Instalar app» cuando el navegador lo permite
+   (en iPhone/iPad se muestra una guía: Compartir → Añadir a pantalla de inicio). */
+(function () {
+  var base = document.baseURI.replace(/[^/]*$/, '');
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () { }); });
+  }
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (standalone) { document.documentElement.classList.add('orl-app'); return; }
+  var evento = null, boton = null;
+  function quitar() { if (boton) { boton.remove(); boton = null; } }
+  function poner(texto, alClic) {
+    if (boton || document.querySelector('.orl-instalar')) return;
+    boton = document.createElement('button'); boton.type = 'button'; boton.className = 'orl-instalar';
+    boton.innerHTML = '<span aria-hidden="true">⬇</span> ' + texto;
+    boton.addEventListener('click', alClic);
+    var cerrar = document.createElement('span'); cerrar.className = 'orl-instalar-x'; cerrar.setAttribute('role', 'button'); cerrar.setAttribute('aria-label', 'Ocultar'); cerrar.textContent = '×';
+    cerrar.addEventListener('click', function (e) { e.stopPropagation(); try { localStorage.setItem('orl-instalar-oculto', String(Date.now())); } catch (x) { } quitar(); });
+    boton.appendChild(cerrar); document.body.appendChild(boton);
+  }
+  function oculto() { try { var t = parseInt(localStorage.getItem('orl-instalar-oculto') || '0', 10); return t && Date.now() - t < 14 * 86400000; } catch (x) { return false; } }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); evento = e; if (oculto()) return;
+    poner('Instalar app', function () { if (!evento) return; evento.prompt(); evento.userChoice.finally(function () { evento = null; quitar(); }); });
+  });
+  window.addEventListener('appinstalled', quitar);
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if (ios && !oculto()) {
+    window.addEventListener('load', function () {
+      poner('Instalar app', function () { alert('Para instalar la aplicación:\n1. Toque el botón Compartir de Safari.\n2. Elija «Añadir a pantalla de inicio».'); });
+    });
+  }
+})();

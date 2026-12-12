@@ -1214,3 +1214,16 @@ dialog.orl-dialogo[open].orl-saliendo::backdrop { animation:orl-dlg-fondo-sale .
 .orl-dialogo-cuerpo .form-label { font-weight:600; font-size:.9rem; margin-bottom:.25rem; }
 /* Sin JavaScript no hay ventana: el formulario se muestra en línea (no se usa <noscript>, que la navegación mejorada interpretaba mal) */
 @media (scripting: none) { dialog.orl-dialogo { display:block; position:static; width:auto; margin:1rem 0; box-shadow:none; border:1px solid #ccd; } }
+
+/* Aplicación instalable: botón «Instalar app» y apariencia de app cuando se abre desde el ícono */
+.orl-instalar { position:fixed; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom, 0px)); z-index:1050; display:inline-flex; align-items:center; gap:.5rem; border:0; border-radius:2rem; padding:.7rem 1.1rem .7rem 1.2rem; font-weight:700; color:#fff; background:linear-gradient(135deg,#0B2238,#0F6D72); box-shadow:0 10px 26px rgba(11,34,56,.35); cursor:pointer; animation:orl-dlg-campo .4s ease-out both; }
+.orl-instalar:hover { filter:brightness(1.12); }
+.orl-instalar-x { margin-left:.2rem; width:1.5rem; height:1.5rem; line-height:1.4rem; text-align:center; border-radius:50%; background:rgba(255,255,255,.2); font-size:1.1rem; }
+.orl-instalar-x:hover { background:rgba(255,255,255,.4); }
+@media print { .orl-instalar { display:none !important; } }
+html { -webkit-tap-highlight-color:transparent; }
+.orl-shell-top { padding-top:env(safe-area-inset-top, 0px); }
+body { padding-left:env(safe-area-inset-left, 0px); padding-right:env(safe-area-inset-right, 0px); }
+html.orl-app body, html.orl-app { overscroll-behavior-y:contain; }
+html.orl-app .orl-instalar { display:none; }
+@media (display-mode: standalone) { html, body { -webkit-user-select:none; user-select:none; } input, textarea, select, [contenteditable], .orl-card, table, p, td, th { -webkit-user-select:text; user-select:text; } }
