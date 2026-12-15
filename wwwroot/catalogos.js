@@ -77,7 +77,7 @@
     var mi = ++seq;
     try {
       var r = await fetch(base + tipo.ruta + '?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
-      if (!r.ok || mi !== seq) return;
+      if (!r.ok || mi !== seq || document.activeElement !== el || !el.offsetParent) return;   // si el campo ya perdió el foco o su sección se ocultó, no se muestra la lista
       var datos = await r.json();
       mostrar(el, tipo.forma ? datos.map(function (f) { return { forma: f }; }) : datos);
     } catch (e) { cerrar(); }
@@ -117,7 +117,7 @@
       el.addEventListener('input', function () { actual = el; tipoActual = tp; clearTimeout(timer); timer = setTimeout(function () { buscar(el, tp); }, 250); });
       el.addEventListener('focus', function () { actual = el; tipoActual = tp; if (tp.forma) buscar(el, tp); });
       if (tp.forma) { el.addEventListener('click', function () { actual = el; tipoActual = tp; if (lista.hidden) buscar(el, tp); }); el.classList.add('orl-desplegable'); }
-      el.addEventListener('blur', function () { setTimeout(cerrar, 150); });
+      el.addEventListener('blur', function () { clearTimeout(timer); seq++; setTimeout(cerrar, 150); });
       el.addEventListener('keydown', function (e) {
         if (lista.hidden) return;
         if (e.key === 'ArrowDown') { e.preventDefault(); marcar(Math.min(items.length - 1, activo + 1)); }
