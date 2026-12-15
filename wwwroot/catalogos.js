@@ -8,6 +8,7 @@
   var lista = document.createElement('ul');
   lista.className = 'orl-cie-lista'; lista.setAttribute('role', 'listbox'); lista.hidden = true;
   document.body.appendChild(lista);
+  document.addEventListener('focusin', function (e) { if (e.target !== actual) { clearTimeout(timer); seq++; cerrar(); } });   // al pasar a otro campo la lista siempre se cierra
   var actual = null, tipoActual = null, items = [], activo = -1, timer = null, seq = 0;
 
   function cerrar() { lista.hidden = true; items = []; activo = -1; }
@@ -60,6 +61,7 @@
     cerrar(); actual.focus();
   }
   function mostrar(el, datos) {
+    if (document.activeElement !== el) return;   // la lista solo existe mientras el campo tiene el cursor
     lista.innerHTML = '';
     items = datos;
     if (!datos.length) {   // sin resultados: se dice, en vez de dejar la lista vacía
@@ -99,7 +101,7 @@
     var g = cod.getAttribute('data-cie10-grupo');
     cod.addEventListener('input', function () { var t = cod.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (t !== cod.value) cod.value = t; });
     // La descripción del catálogo no se edita ni se enfoca: al terminar el código el cursor pasa al tipo de diagnóstico.
-    function irATipo() { var t = document.getElementById('Dx' + g + 'Tipo'); if (t && !t.disabled) t.focus(); }
+    function irATipo() { clearTimeout(timer); seq++; cerrar(); var t = document.getElementById('Dx' + g + 'Tipo'); if (t && !t.disabled) t.focus(); }
     if (cod.getAttribute('data-catalogo') === '1') {
       var d0 = document.getElementById('Dx' + g + 'Desc');
       if (d0) d0.addEventListener('focus', function () { d0.blur(); irATipo(); });
