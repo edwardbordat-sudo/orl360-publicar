@@ -1298,3 +1298,22 @@ html.orl-contraste .orl-svg .orl-zona > :not(text) { stroke: #000; }
 html.orl-contraste .orl-svg .orl-zona-sel > :not(text) { fill: #000; }
 @media (prefers-reduced-motion: reduce) { .orl-svg .orl-zona > :not(text) { transition: none; } }
 @media print { .orl-me-modos, .orl-me-primera, .orl-me-control, .orl-me-ref, #borrador-reintentar { display: none !important; } }
+
+/* ───────── «Organizar con IA» en Enfermedad actual ───────── */
+.orl-ia { margin-top: .6rem; }
+.orl-ia-panel { margin-top: .6rem; padding: .8rem 1rem; background: #fff; border: 2px solid #0F6D72; border-radius: .75rem; }
+.orl-ia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .orl-ia-cols { grid-template-columns: 1fr; } }
+.orl-ia-estado { margin: 0 0 .5rem; font-weight: 600; color: #0B2238; }
+.orl-ia-estado.orl-ia-error { color: #b3261e; }
+.orl-ia-prov { margin-left: .4rem; font-size: .75rem; font-weight: 600; color: #46607a; background: #E4ECF3; border-radius: 1rem; padding: .1rem .5rem; }
+.orl-ia-adv { margin: .5rem 0; padding-left: 1.2rem; color: #8a5a00; font-weight: 600; }
+.orl-ia textarea[readonly] { background: #f3f6f9; }
+@media print { .orl-ia { display: none !important; } }
+
+/* Historia clínica: estado general, Glasgow, revisión y examen por sistemas */
+.orl-glasgow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.orl-glasgow .form-select { width: auto; min-width: 5.5rem; }
+.orl-glasgow-total { font-weight: 700; padding: .25rem .6rem; border-radius: .5rem; background: var(--bs-light, #f1f3f5); }
+.hc-legal { font-size: .78rem; color: #444; border-top: 1px solid #ccc; margin-top: 1rem; padding-top: .5rem; }
+.hc-vacio { color: #777; font-style: italic; }
