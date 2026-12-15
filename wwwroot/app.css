@@ -1236,3 +1236,65 @@ label.form-label:has(+ input[required])::after, label.form-label:has(+ select[re
 /* Campo con lista desplegable (forma farmacéutica): flecha a la derecha y lista con desplazamiento. */
 input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2346607a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; padding-right: 2rem; cursor: pointer; }
 .orl-cie-lista { max-height: 18rem; overflow-y: auto; }
+
+/* ───────── Motivo y enfermedad actual: mapa de síntomas y seguimiento entre consultas ───────── */
+.orl-me { --me-petroleo: #0F6D72; --me-noche: #0B2238; --me-panel: #E4ECF3; --me-pizarra: #B2C4D4; }
+.orl-me-modos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: .9rem; }
+.orl-me-modos-t { font-weight: 700; color: var(--me-noche); margin-right: .2rem; }
+.orl-pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+.orl-pill { position: relative; margin: 0; cursor: pointer; }
+.orl-pill input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.orl-pill span { display: inline-block; padding: .5rem 1rem; min-height: 2.5rem; border: 2px solid var(--me-pizarra); border-radius: 2rem; background: #fff; color: var(--me-noche); font-weight: 600; line-height: 1.4; }
+.orl-pill input:checked + span { background: var(--me-petroleo); border-color: var(--me-petroleo); color: #fff; }
+.orl-pill input:focus-visible + span { outline: 3px solid #0B2238; outline-offset: 2px; }
+.orl-pill input:disabled + span { opacity: .6; cursor: default; }
+.orl-pill-mejoro input:checked + span { background: #1f7a4d; border-color: #1f7a4d; }
+.orl-pill-empeoro input:checked + span { background: #b3261e; border-color: #b3261e; }
+.orl-pill-igual input:checked + span { background: #5b6b7b; border-color: #5b6b7b; }
+
+.orl-me-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.orl-me-hoy { min-width: 0; order: 1; }
+.orl-me-ref { min-width: 0; order: 2; background: #fff; border: 2px dashed var(--me-pizarra); border-radius: .75rem; padding: .75rem 1rem; }
+.orl-me[data-modo="control"] .orl-me-ref { order: 0; }
+.orl-me[data-modo="primera"] .orl-me-ref { display: none; }
+@media (max-width: 900px) { .orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: 1fr; } .orl-me[data-modo="control"] .orl-me-ref { order: 2; } }
+.orl-me-ref > summary { cursor: pointer; font-weight: 700; color: var(--me-noche); }
+.orl-me-solo { margin-left: .4rem; font-size: .75rem; font-weight: 600; color: #46607a; background: var(--me-panel); border-radius: 1rem; padding: .1rem .5rem; }
+.orl-me-reffecha { font-weight: 700; margin: .6rem 0 .2rem; }
+.orl-me-refh { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #46607a; margin: .6rem 0 .1rem; }
+.orl-me-reftxt { white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
+.orl-me-tit { font-size: 1.05rem; font-weight: 800; color: var(--me-noche); margin: 0 0 .5rem; }
+.orl-me-sub { font-size: 1rem; font-weight: 700; color: var(--me-noche); margin: 1rem 0 .5rem; }
+.orl-me[data-modo="control"] .orl-me-primera, .orl-me[data-modo="primera"] .orl-me-control { display: none; }
+
+.orl-me-mapa { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 700px) { .orl-me-mapa { grid-template-columns: 1fr; } .orl-me-svgcol { max-width: 13rem; margin: 0 auto; } }
+.orl-svg { width: 100%; height: auto; display: block; }
+.orl-svg .orl-base { fill: var(--me-panel); stroke: var(--me-pizarra); stroke-width: 2; }
+.orl-svg .orl-zona { cursor: pointer; }
+.orl-svg .orl-zona > :not(text) { fill: #fff; stroke: var(--me-petroleo); stroke-width: 2; transition: fill .15s; }
+.orl-svg .orl-zona:hover > :not(text) { fill: #cfe6f2; }
+.orl-svg .orl-zona text { font-size: 9px; font-weight: 700; fill: var(--me-noche); pointer-events: none; }
+.orl-svg .orl-zona-sel > :not(text) { fill: var(--me-petroleo); }
+.orl-svg .orl-zona-sel text { fill: #fff; }
+.orl-me-nota { font-size: .75rem; color: #46607a; margin: .3rem 0 0; text-align: center; }
+.orl-me-fs { border: 0; padding: 0; margin: 0 0 .5rem; min-width: 0; }
+.orl-me-fs > legend { font-size: .9rem; font-weight: 700; color: var(--me-noche); margin-bottom: .3rem; float: none; width: auto; padding: 0; }
+.orl-zona-txt { margin: .2rem 0 .6rem; font-weight: 600; color: #46607a; }
+.orl-zona-txt.orl-zona-ok { color: var(--me-petroleo); }
+.orl-me-error { color: #b3261e; font-weight: 700; margin: .5rem 0 0; }
+.orl-me-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .7rem; }
+.orl-sintomas { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .5rem; }
+.orl-sintoma { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; background: #fff; border: 1px solid var(--me-pizarra); border-left: 5px solid var(--me-petroleo); border-radius: .6rem; padding: .55rem .8rem; }
+.orl-sintoma-txt { min-width: 0; overflow-wrap: anywhere; }
+.orl-sintoma-acc { display: flex; gap: .4rem; }
+.orl-me-resumen { margin-top: .9rem; padding: .8rem 1rem; background: #fff; border: 2px solid var(--me-petroleo); border-radius: .75rem; }
+.orl-me-resumen-txt { white-space: pre-wrap; font-family: inherit; font-size: .95rem; margin: 0 0 .6rem; }
+.orl-guardado-error { color: #b3261e; font-weight: 700; }
+html.orl-contraste .orl-pill span { border-color: #000; }
+html.orl-contraste .orl-pill input:checked + span { background: #000; color: #fff; border-color: #000; }
+html.orl-contraste .orl-svg .orl-zona > :not(text) { stroke: #000; }
+html.orl-contraste .orl-svg .orl-zona-sel > :not(text) { fill: #000; }
+@media (prefers-reduced-motion: reduce) { .orl-svg .orl-zona > :not(text) { transition: none; } }
+@media print { .orl-me-modos, .orl-me-primera, .orl-me-control, .orl-me-ref, #borrador-reintentar { display: none !important; } }

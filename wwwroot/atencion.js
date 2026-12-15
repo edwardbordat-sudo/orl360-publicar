@@ -7,7 +7,9 @@
   if (form.dataset.orlInit) return; form.dataset.orlInit = '1';   // con la navegación mejorada de Blazor este archivo puede ejecutarse más de una vez
   var url = form.dataset.autoguardar, urlBorrador = form.dataset.borrador, intervalo = (parseInt(form.dataset.segundos, 10) || 20) * 1000;
   var token = form.querySelector('input[name="__RequestVerificationToken"]').value;
-  var estado = document.getElementById('borrador-estado');
+  var estado = document.getElementById('borrador-estado'), reintentar = document.getElementById('borrador-reintentar');
+  function fallo(msg) { if (estado) estado.textContent = msg; if (estado) estado.classList.add('orl-guardado-error'); if (reintentar) reintentar.hidden = false; }
+  function bien() { if (estado) estado.classList.remove('orl-guardado-error'); if (reintentar) reintentar.hidden = true; }
   var version = parseInt(form.dataset.version, 10) || 0, ultimo = '', timer = null, enCurso = false, pendiente = false;
 
   function campos() {
@@ -34,14 +36,15 @@
     try {
       var r = await fetch(url + '?v=' + (version + 1), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: json });
       if (r.ok) {
-        var d = await r.json(); version++; ultimo = json; avisos(d.avisos); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores);
+        var d = await r.json(); version++; ultimo = json; avisos(d.avisos); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores); bien();
         var n = (d.avisos || []).length;
         if (estado) estado.textContent = (n || d.signosRechazados ? 'Guardado ' : 'Guardado automáticamente ') + new Date().toLocaleTimeString() + (n ? ' · ' + n + ' diagnóstico(s) sin guardar: revise el aviso' : '') + (d.signosRechazados ? ' · signos vitales fuera de rango sin guardar' : '');
-      } else if (estado) estado.textContent = 'No se pudo guardar (' + r.status + '). Lo escrito sigue aquí; use «Guardar».';
-    } catch (e) { if (estado) estado.textContent = 'Sin conexión: se guardará al volver. Lo escrito sigue aquí.'; }
+      } else fallo('No se pudo guardar (' + r.status + '). Lo escrito sigue aquí; use «Reintentar guardado» o «Guardar».');
+    } catch (e) { fallo('Sin conexión: no se pudo guardar. Lo escrito sigue aquí; use «Reintentar guardado» cuando vuelva la conexión.'); }
     enCurso = false;
     if (pendiente) { pendiente = false; guardar(); }
   }
+  if (reintentar) reintentar.addEventListener('click', function () { if (estado) { estado.textContent = 'Guardando…'; estado.classList.remove('orl-guardado-error'); } ultimo = ''; guardar(); });
   function programar() { clearTimeout(timer); timer = setTimeout(guardar, 2500); }
   form.addEventListener('input', programar);
   form.addEventListener('change', function () { clearTimeout(timer); guardar(); });          // al salir del campo
@@ -65,6 +68,7 @@
         if (contenido[el.name] === undefined) return;
         if (el.type === 'radio') el.checked = el.value === contenido[el.name]; else el.value = contenido[el.name];
       });
+      form.dispatchEvent(new Event('orl-restaurado'));
       banner.hidden = true; guardar();
     });
   }).catch(function () { });
@@ -253,18 +257,14 @@
 }());
 
 
-// Plantillas por defecto (estructura para completar; no traen datos clínicos). Si el campo ya tiene texto, se pregunta antes de agregarla al final.
+// Plantillas de la atención: cada tipo tiene una lista (código — nombre) configurada por la clínica. Al elegir una se carga su contenido; si el campo ya tiene texto, se pregunta antes de agregarla al final.
 (function () {
   var form = document.getElementById('atencion-form');
   if (!form || form.dataset.orlPlantilla) return; form.dataset.orlPlantilla = '1';
-  var plantillas = {
-    plan: 'Tratamiento farmacol\u00F3gico:\n- \nTratamiento no farmacol\u00F3gico:\n- \n\u00D3rdenes y ayudas diagn\u00F3sticas:\n- \nRemisiones:\n- ',
-    recomendaciones: 'Cuidados en casa:\n- \nIndicaciones sobre los medicamentos:\n- \nSignos de alarma (consultar de inmediato):\n- ',
-    seguimiento: 'Control en: \nMotivo del control: \nTraer al control: '
-  };
-  form.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.orl-plantilla-btn'); if (!b) return;
-    var t = document.getElementById(b.dataset.destino), txt = form.getAttribute('data-plantilla-' + b.dataset.plantilla) || plantillas[b.dataset.plantilla];
+  form.addEventListener('change', function (e) {
+    var sel = e.target && e.target.closest && e.target.closest('.orl-plantilla-sel'); if (!sel || !sel.value) return;
+    var op = sel.options[sel.selectedIndex], txt = op.getAttribute('data-texto'), t = document.getElementById(sel.dataset.destino);
+    sel.selectedIndex = 0;
     if (!t || !txt || t.readOnly) return;
     if (t.value.trim()) { if (!window.confirm('El campo ya tiene texto. \u00BFAgregar la plantilla al final?')) return; t.value = t.value.replace(/\s+$/, '') + '\n\n' + txt; }
     else t.value = txt;
