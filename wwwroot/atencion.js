@@ -144,7 +144,9 @@
   window.addEventListener('hashchange', function () { var k = enlaces.findIndex(function (a) { return a.hash === window.location.hash; }); if (k >= 0) mostrar(k); });
   // Al guardar (o agregar una alergia, finalizar…) la página se vuelve a cargar: se recuerda la sección y su posición en pantalla para dejar al usuario donde estaba.
   var KEY = 'orl-at-pos:', formAt = document.getElementById('atencion-form');
-  if (formAt) formAt.addEventListener('submit', function () {
+  // también al agregar/quitar medicamentos u órdenes (formulario del panel de tratamiento, que está fuera de «atencion-form»)
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || !(f === formAt || (f.closest && f.closest('#sec-tratamiento')))) return;
     var i = enlaces.findIndex(function (a) { return a.getAttribute('aria-current') === 'location'; });
     var s = i >= 0 ? secciones[i] : null;
     if (!s) return;
@@ -262,7 +264,7 @@
   };
   form.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.orl-plantilla-btn'); if (!b) return;
-    var t = document.getElementById(b.dataset.destino), txt = plantillas[b.dataset.plantilla];
+    var t = document.getElementById(b.dataset.destino), txt = form.getAttribute('data-plantilla-' + b.dataset.plantilla) || plantillas[b.dataset.plantilla];
     if (!t || !txt || t.readOnly) return;
     if (t.value.trim()) { if (!window.confirm('El campo ya tiene texto. \u00BFAgregar la plantilla al final?')) return; t.value = t.value.replace(/\s+$/, '') + '\n\n' + txt; }
     else t.value = txt;

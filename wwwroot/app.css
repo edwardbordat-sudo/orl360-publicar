@@ -1227,3 +1227,12 @@ body { padding-left:env(safe-area-inset-left, 0px); padding-right:env(safe-area-
 html.orl-app body, html.orl-app { overscroll-behavior-y:contain; }
 html.orl-app .orl-instalar { display:none; }
 @media (display-mode: standalone) { html, body { -webkit-user-select:none; user-select:none; } input, textarea, select, [contenteditable], .orl-card, table, p, td, th { -webkit-user-select:text; user-select:text; } }
+input.orl-ro[tabindex="-1"] { pointer-events:none; }
+
+/* Obligatorios: asterisco rojo en la etiqueta y borde rojo cuando falta el dato. */
+label.form-label:has(+ input[required])::after, label.form-label:has(+ select[required])::after, label.form-label:has(+ textarea[required])::after { content: " *"; color: #c0392b; font-weight: 700; }
+.orl-falta, .form-control.orl-falta, .form-select.orl-falta { border-color: #c0392b !important; background-color: #fdf1f0 !important; box-shadow: 0 0 0 .2rem rgba(192,57,43,.18) !important; }
+
+/* Campo con lista desplegable (forma farmacéutica): flecha a la derecha y lista con desplazamiento. */
+input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2346607a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; padding-right: 2rem; cursor: pointer; }
+.orl-cie-lista { max-height: 18rem; overflow-y: auto; }

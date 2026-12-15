@@ -16,6 +16,10 @@
     Array.prototype.forEach.call(lista.children, function (li, k) { li.classList.toggle('orl-cie-activo', k === i); li.setAttribute('aria-selected', k === i); });
   }
   function elegir(h) {
+    if (h.forma) {   // campo «Forma farmacéutica»: solo se escribe la forma, nunca un medicamento
+      actual.value = h.forma; actual.dispatchEvent(new Event('input', { bubbles: true })); actual.dispatchEvent(new Event('change', { bubbles: true }));
+      cerrar(); actual.focus(); return;
+    }
     var g = actual.getAttribute('data-' + tipoActual.attr + '-grupo');
     if (g === '0') {   // buscador general de diagnósticos: va a la primera fila libre (se muestra otra fila si hace falta)
       var libre = null;
@@ -56,8 +60,8 @@
     datos.forEach(function (h) {
       var li = document.createElement('li');
       li.setAttribute('role', 'option');
-      var c = document.createElement('strong'); c.textContent = h.codigo;
-      li.appendChild(c); li.appendChild(document.createTextNode('  ' + h.descripcion + (h.presentacion ? ' · ' + h.presentacion : '')));
+      if (h.forma) li.textContent = h.forma;
+      else { var c = document.createElement('strong'); c.textContent = h.codigo; li.appendChild(c); li.appendChild(document.createTextNode('  ' + h.descripcion + (h.presentacion ? ' · ' + h.presentacion : ''))); }
       li.addEventListener('mousedown', function (e) { e.preventDefault(); elegir(h); });
       lista.appendChild(li);
     });
@@ -69,12 +73,13 @@
   }
   async function buscar(el, tipo) {
     var q = el.value.trim();
-    if (q.length < 2) { cerrar(); return; }
+    if (q.length < 2 && !tipo.forma) { cerrar(); return; }   // la lista de formas se despliega aun con el campo vacío
     var mi = ++seq;
     try {
       var r = await fetch(base + tipo.ruta + '?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
       if (!r.ok || mi !== seq) return;
-      mostrar(el, await r.json());
+      var datos = await r.json();
+      mostrar(el, tipo.forma ? datos.map(function (f) { return { forma: f }; }) : datos);
     } catch (e) { cerrar(); }
   }
   // Código CIE-10 digitado: solo mayúsculas, números y punto; al salir del campo se completa la descripción oficial o se avisa que no existe.
@@ -82,6 +87,13 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-cie10="cod"]'), function (cod) {
     var g = cod.getAttribute('data-cie10-grupo');
     cod.addEventListener('input', function () { var t = cod.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (t !== cod.value) cod.value = t; });
+    // La descripción del catálogo no se edita ni se enfoca: al terminar el código el cursor pasa al tipo de diagnóstico.
+    function irATipo() { var t = document.getElementById('Dx' + g + 'Tipo'); if (t && !t.disabled) t.focus(); }
+    if (cod.getAttribute('data-catalogo') === '1') {
+      var d0 = document.getElementById('Dx' + g + 'Desc');
+      if (d0) d0.addEventListener('focus', function () { d0.blur(); irATipo(); });
+      cod.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cod.dispatchEvent(new Event('change', { bubbles: true })); irATipo(); } });
+    }
     cod.addEventListener('change', async function () {
       if (cod.getAttribute('data-catalogo') !== '1') return;
       var desc = document.getElementById('Dx' + g + 'Desc'), aviso = document.getElementById('dx-aviso-' + g), q = cod.value.trim();
@@ -100,8 +112,11 @@
 
   tipos.forEach(function (tipo) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-' + tipo.attr + ']'), function (el) {
-      el.addEventListener('input', function () { actual = el; tipoActual = tipo; clearTimeout(timer); timer = setTimeout(function () { buscar(el, tipo); }, 250); });
-      el.addEventListener('focus', function () { actual = el; tipoActual = tipo; });
+      if (tipo.attr === 'cum' && ['cod', 'desc', 'forma'].indexOf(el.getAttribute('data-cum')) < 0) return;   // vía, concentración, etc.: no proponen medicamentos
+      var tp = (tipo.attr === 'cum' && el.getAttribute('data-cum') === 'forma') ? { attr: 'cum', ruta: 'cum/formas', forma: true } : tipo;
+      el.addEventListener('input', function () { actual = el; tipoActual = tp; clearTimeout(timer); timer = setTimeout(function () { buscar(el, tp); }, 250); });
+      el.addEventListener('focus', function () { actual = el; tipoActual = tp; if (tp.forma) buscar(el, tp); });
+      if (tp.forma) { el.addEventListener('click', function () { actual = el; tipoActual = tp; if (lista.hidden) buscar(el, tp); }); el.classList.add('orl-desplegable'); }
       el.addEventListener('blur', function () { setTimeout(cerrar, 150); });
       el.addEventListener('keydown', function (e) {
         if (lista.hidden) return;

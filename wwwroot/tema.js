@@ -274,12 +274,40 @@
     var x = document.createElement("button"); x.type = "button"; x.className = "orl-toast-x"; x.setAttribute("aria-label", "Cerrar aviso"); x.innerHTML = "&times;";
     function cerrar() { t.classList.add("orl-toast-sale"); setTimeout(function () { t.remove(); }, 250); }
     x.addEventListener("click", cerrar); t.appendChild(x);
-    if (!t.classList.contains("orl-toast-error")) setTimeout(cerrar, 6000);
+    if (!t.classList.contains("orl-toast-error")) setTimeout(cerrar, 6000); else { sonar(); marcarFaltantes(document); }
   }
+  /* Un aviso que habla de algo faltante, inválido u obligatorio se muestra siempre en rojo y con sonido, aunque la pantalla lo haya marcado como informativo. */
+  var MALO = /no se pudo|inv[a\u00E1]lid|debe |falta|ya existe|error|obligatori|requerid|rechaz|incorrect|supera|no coincide/i;
+  var ctx = null;
+  function sonar() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = ctx || new AC(); if (ctx.state === "suspended") ctx.resume();
+      [0, 0.17].forEach(function (d, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime + d;
+        o.type = "sine"; o.frequency.value = i ? 440 : 660;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+        o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.16);
+      });
+    } catch (e) { }
+  }
+  window.orlSonidoError = sonar;
+  /* Campos obligatorios vacíos: se marcan en rojo (y el primero recibe el foco). */
+  function marcarFaltantes(raiz) {
+    var primero = null;
+    Array.prototype.forEach.call((raiz || document).querySelectorAll("input[required], select[required], textarea[required]"), function (c) {
+      if (c.disabled || c.type === "hidden" || c.closest("[hidden]")) return;
+      var vacio = c.type === "checkbox" ? !c.checked : !String(c.value || "").trim();
+      c.classList.toggle("orl-falta", vacio); if (vacio && !primero) primero = c;
+    });
+    return primero;
+  }
+  document.addEventListener("input", function (e) { var c = e.target; if (c && c.classList && c.classList.contains("orl-falta") && String(c.value || "").trim()) c.classList.remove("orl-falta"); }, true);
+  document.addEventListener("invalid", function (e) { var c = e.target; if (c && c.classList) { c.classList.add("orl-falta"); sonar(); } }, true);
   /* Los avisos de resultado de las pantallas (<div class="alert" data-aviso>) se muestran como popup. */
   function convertir(a) {
-    var error = a.classList.contains("alert-danger") || a.classList.contains("alert-warning");
     var texto = a.textContent.trim(); if (!texto) return;
+    var error = a.classList.contains("alert-danger") || a.classList.contains("alert-warning") || MALO.test(texto);
     var t = document.createElement("div");
     t.className = "orl-toast" + (error ? " orl-toast-error" : ""); t.setAttribute("data-toast", "");
     t.setAttribute("role", error ? "alert" : "status"); t.setAttribute("aria-live", error ? "assertive" : "polite");
@@ -289,6 +317,7 @@
     var sp = document.createElement("span"); sp.textContent = texto; tx.appendChild(st); tx.appendChild(sp);
     t.appendChild(ic); t.appendChild(tx);
     a.parentNode.insertBefore(t, a); a.remove();
+    if (error) { sonar(); marcarFaltantes(document); }
   }
   function todos() {
     Array.prototype.forEach.call(document.querySelectorAll(".alert[data-aviso]"), convertir);
@@ -488,4 +517,29 @@
       poner('Instalar app', function () { alert('Para instalar la aplicación:\n1. Toque el botón Compartir de Safari.\n2. Elija «Añadir a pantalla de inicio».'); });
     });
   }
+})();
+
+
+/* Confirmación antes de acciones destructivas: <button data-confirmar="¿Pregunta?" data-confirmar-si="Texto del botón">. Muestra una ventana y solo envía si se confirma. */
+(function () {
+  if (window.__orlConfirmar) return; window.__orlConfirmar = true;
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("button[data-confirmar]");
+    if (!b) return;
+    var form = b.form; if (!form) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var d = document.createElement("dialog"); d.className = "orl-dialogo"; d.setAttribute("data-modal", ""); d.setAttribute("aria-labelledby", "orl-conf-t");
+    var h = document.createElement("div"); h.className = "orl-dialogo-cab";
+    var t = document.createElement("h2"); t.id = "orl-conf-t"; t.className = "h5 m-0"; t.textContent = "Confirmar"; h.appendChild(t);
+    var c = document.createElement("div"); c.className = "orl-dialogo-cuerpo"; var p = document.createElement("p"); p.className = "mb-0"; p.textContent = b.getAttribute("data-confirmar"); c.appendChild(p);
+    var pie = document.createElement("div"); pie.className = "orl-dialogo-pie";
+    var no = document.createElement("button"); no.type = "button"; no.className = "btn btn-outline-secondary"; no.textContent = "Cancelar";
+    var si = document.createElement("button"); si.type = "button"; si.className = "btn btn-danger"; si.textContent = b.getAttribute("data-confirmar-si") || "Confirmar";
+    pie.appendChild(no); pie.appendChild(si); d.appendChild(h); d.appendChild(c); d.appendChild(pie); document.body.appendChild(d);
+    function cerrar() { d.close(); d.remove(); }
+    no.addEventListener("click", cerrar);
+    d.addEventListener("cancel", function () { setTimeout(function () { d.remove(); }, 0); });
+    si.addEventListener("click", function () { cerrar(); form.requestSubmit(b); });
+    d.showModal(); no.focus();
+  }, true);
 })();
