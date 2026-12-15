@@ -400,7 +400,10 @@
       var via = v && v.value.trim() ? " por vía " + v.value.trim().toLowerCase() : "";
       var cada = /^[\d.,\s]+$/.test(fr.value.trim()) ? "cada " + fr.value.trim() + " horas" : fr.value.trim().toLowerCase();
       var dur = nd > 0 ? " durante " + nd + (nd === 1 ? " día" : " días") : "";
-      ind.value = "Tomar " + dtxt + via + " " + cada + dur + ".";
+      var viaT = (v ? v.value : "").toUpperCase(), formaT = forma.toUpperCase(), verbo = "Tomar";
+      if (/INTRAMUSC|INTRAVEN|SUBCUT|INTRADERM|PARENTERAL|T[O\u00D3]PIC|CUT[A\u00C1]NE|TRANSD[E\u00C9]RM|RECTAL|VAGINAL|OFT[A\u00C1]LM|[O\u00D3]TIC|NASAL/.test(viaT) || /AMPOLLA|VIAL|JERINGA|INYECT|CREMA|UNG[U\u00DC]ENTO|POMADA|GEL|LOCI[O\u00D3]N|PARCHE|SUPOSITORIO|[O\u00D3]VULO|COLIRIO/.test(formaT)) verbo = "Aplicar";
+      if (/INHAL/.test(viaT) || /INHALA/.test(formaT)) verbo = "Inhalar";
+      ind.value = verbo + " " + dtxt + via + " " + cada + dur + ".";
     }
   }
   document.addEventListener("input", function (e) {

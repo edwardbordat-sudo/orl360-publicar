@@ -15,6 +15,15 @@
     activo = i;
     Array.prototype.forEach.call(lista.children, function (li, k) { li.classList.toggle('orl-cie-activo', k === i); li.setAttribute('aria-selected', k === i); });
   }
+  // Concentración(es) escritas en la descripción de un medicamento; ignora el tamaño del envase («FCO X 30ML», «X 20»).
+  function concentracionDe(d) {
+    if (!d) return '';
+    var t = String(d).toUpperCase().replace(/\b(FCO|FRASCO|CAJA|BLISTER|TUBO|SOBRE)\b.*$/, '').replace(/\bX\s*\d.*$/, '');
+    var re = /\d+(?:[.,]\d+)?\s*(?:MG|MCG|UG|G|UI|MEQ|%)(?:\s*\/\s*\d*(?:[.,]\d+)?\s*(?:ML|L|G|MG|DOSIS|H))?|\d+(?:[.,]\d+)?\s*ML\s*\/\s*\d+(?:[.,]\d+)?\s*ML/g;
+    var m = t.match(re); if (!m) return '';
+    var u = []; m.forEach(function (x) { x = x.replace(/\s+/g, ''); if (u.indexOf(x) < 0) u.push(x); });
+    return u.join(' + ');
+  }
   function elegir(h) {
     if (h.forma) {   // campo «Forma farmacéutica»: solo se escribe la forma, nunca un medicamento
       actual.value = h.forma; actual.dispatchEvent(new Event('input', { bubbles: true })); actual.dispatchEvent(new Event('change', { bubbles: true }));
@@ -36,6 +45,8 @@
     var cod = sel('cod'), desc = sel('desc');
     cod.value = h.codigo; desc.value = h.descripcion;
     var cambiados = [cod, desc];
+    // El maestro del CUM de la clínica no trae la concentración como columna: si falta, se toma de la descripción (p. ej. «75MG/3ML»).
+    if (!h.concentracion) h.concentracion = concentracionDe(h.descripcion);
     ['principio', 'concentracion'].forEach(function (k) { var e = h[k] ? sel(k) : null; if (e) { e.value = h[k]; cambiados.push(e); } });
     // vía: una sola opción se escribe sola; si hay varias (p. ej. intravenosa o intramuscular) se muestran al llegar al campo
     var ev = sel('via');

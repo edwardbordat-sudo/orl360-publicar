@@ -310,3 +310,59 @@
   Array.prototype.forEach.call(d.querySelectorAll('[data-cerrar-modal]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute('href').split('#')[1]; d.close(); }); });
   if (d.showModal && !d.open) d.showModal();
 }());
+
+
+// Texto clínico: lo escrito en MAYÚSCULAS se pasa a minúsculas (con inicial de oración) al salir del campo, y el navegador subraya los errores de escritura (spellcheck en español).
+(function () {
+  var campos = document.querySelectorAll('textarea[data-texto-clinico]');
+  if (!campos.length || campos[0].dataset.orlMin) return; campos[0].dataset.orlMin = '1';
+  function enMinusculas(t) {
+    var letras = t.replace(/[^A-Za-zÀ-ÿ]/g, ''); if (letras.length < 6) return t;
+    var mayus = letras.replace(/[^A-ZÁÉÍÓÚÑÜ]/g, '').length;
+    if (mayus / letras.length < 0.6) return t;   // ya está en minúsculas o mixto: no se toca
+    return t.toLowerCase().replace(/(^|[.!?]\s+|\n\s*[-•]?\s*)([a-záéíóúñ])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  Array.prototype.forEach.call(campos, function (t) {
+    t.addEventListener('blur', function () {
+      if (t.readOnly) return; var n = enMinusculas(t.value);
+      if (n !== t.value) { t.value = n; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  });
+}());
+
+
+// Propuesta de plan de manejo a partir del motivo de consulta y la enfermedad actual. Es una guía general (sin dosis): el profesional la revisa, la ajusta y decide.
+(function () {
+  var b = document.getElementById('plan-proponer');
+  if (!b || b.dataset.orlProp) return; b.dataset.orlProp = '1';
+  var FIN = 'Seguimiento: control según evolución; consultar antes si hay empeoramiento.';
+  var reglas = [
+    { k: /otitis externa|dolor al (tocar|jalar)|picaz[oó]n.*o[ií]do|oto?rrea/, p: 'Tratamiento farmacológico:\n- Gotas óticas tópicas (antibiótico ± corticoide), según criterio médico.\n- Analgésico si hay dolor.\nTratamiento no farmacológico:\n- Mantener el oído seco; no introducir objetos.\nÓrdenes y ayudas diagnósticas:\n- Cultivo de secreción si no mejora.\nRemisiones:\n- Control ORL si no hay mejoría en 48-72 h.' },
+    { k: /otitis|otalgia|dolor de o[ií]do|dolor de oido|o[ií]do tapado con dolor/, p: 'Tratamiento farmacológico:\n- Analgésico/antiinflamatorio para el dolor y la fiebre.\n- Antibiótico solo si se confirma otitis media aguda bacteriana, según criterio médico.\nTratamiento no farmacológico:\n- Evitar la entrada de agua al oído; calor local seco.\nÓrdenes y ayudas diagnósticas:\n- Audiometría/impedanciometría si hay hipoacusia o otitis recurrente.\nRemisiones:\n- Control ORL si persiste a las 72 h o hay secreción.' },
+    { k: /faringitis|amigdal|dolor de garganta|odinofagia|garganta/, p: 'Tratamiento farmacológico:\n- Analgésico/antiinflamatorio; antibiótico solo si hay criterios de infección bacteriana (p. ej. prueba rápida o cultivo positivo).\nTratamiento no farmacológico:\n- Hidratación, líquidos tibios, reposo de voz.\nÓrdenes y ayudas diagnósticas:\n- Prueba rápida/cultivo faríngeo si se sospecha estreptococo.\nRemisiones:\n- Valoración por ORL si son episodios recurrentes (criterios de amigdalectomía).' },
+    { k: /sinusitis|rinosinusitis|dolor facial|secreci[oó]n nasal espesa|cefalea frontal/, p: 'Tratamiento farmacológico:\n- Lavados nasales con solución salina; corticoide nasal.\n- Analgésico; antibiótico solo si hay criterios (síntomas > 10 días o empeoramiento), según criterio médico.\nTratamiento no farmacológico:\n- Hidratación, evitar irritantes.\nÓrdenes y ayudas diagnósticas:\n- TAC de senos paranasales si es recurrente o crónica; nasofibroscopía.\nRemisiones:\n- ORL si es crónica o con complicaciones.' },
+    { k: /rinitis|alergia|estornud|congesti[oó]n nasal|obstrucci[oó]n nasal|prurito nasal|goteo nasal/, p: 'Tratamiento farmacológico:\n- Corticoide nasal; antihistamínico oral según criterio médico.\nTratamiento no farmacológico:\n- Lavados nasales salinos; control ambiental (polvo, ácaros, mascotas).\nÓrdenes y ayudas diagnósticas:\n- Pruebas de alergia si es persistente; nasofibroscopía si hay obstrucción.\nRemisiones:\n- ORL/alergología si no responde al manejo.' },
+    { k: /epistaxis|sangrado nasal|sangra la nariz|sangrado por la nariz/, p: 'Tratamiento farmacológico:\n- Pomada/gel nasal humectante; valorar vasoconstrictor tópico o cauterización según hallazgos.\nTratamiento no farmacológico:\n- Compresión de las alas nasales 10-15 min, cabeza inclinada hacia adelante; evitar soplar o manipular la nariz.\nÓrdenes y ayudas diagnósticas:\n- Tensión arterial; hemograma y coagulación si es recurrente o abundante.\nRemisiones:\n- Urgencias/ORL si el sangrado no cede o es posterior.' },
+    { k: /v[eé]rtigo|mareo|vahido|inestabilidad/, p: 'Tratamiento farmacológico:\n- Sintomático (antiemético/supresor vestibular de corta duración) según criterio médico.\nTratamiento no farmacológico:\n- Maniobras de reposición si se confirma VPPB; ejercicios vestibulares; evitar conducir durante las crisis.\nÓrdenes y ayudas diagnósticas:\n- Audiometría; pruebas vestibulares; valorar neuroimagen si hay signos neurológicos.\nRemisiones:\n- ORL/otoneurología si es recurrente o persistente.' },
+    { k: /hipoacusia|sordera|p[eé]rdida auditiva|no oye|disminuci[oó]n de la audici[oó]n|oye mal/, p: 'Tratamiento farmacológico:\n- Según la causa; si es súbita, valorar corticoide de manera urgente.\nTratamiento no farmacológico:\n- Protección auditiva ante ruido.\nÓrdenes y ayudas diagnósticas:\n- Audiometría tonal y logoaudiometría; impedanciometría.\nRemisiones:\n- Evaluación de ayudas auditivas / ORL; urgente si la pérdida es súbita.' },
+    { k: /tinnitus|zumbido|pitido/, p: 'Tratamiento farmacológico:\n- Según causa; evitar ototoxicos.\nTratamiento no farmacológico:\n- Enriquecimiento sonoro, higiene del sueño, manejo del estrés.\nÓrdenes y ayudas diagnósticas:\n- Audiometría; valorar resonancia si es unilateral o pulsátil.\nRemisiones:\n- ORL/audiología.' },
+    { k: /cerumen|tap[oó]n|o[ií]do tapado/, p: 'Tratamiento farmacológico:\n- Ceruolítico tópico.\nTratamiento no farmacológico:\n- Lavado o extracción instrumental del tapón en consulta; no usar copitos.\nÓrdenes y ayudas diagnósticas:\n- Otoscopia posterior al lavado.\nRemisiones:\n- Control si persiste la hipoacusia.' },
+    { k: /disfon|ronquera|afon|voz ronca|cambio de voz/, p: 'Tratamiento farmacológico:\n- Según causa (reflujo, infección, alergia).\nTratamiento no farmacológico:\n- Reposo de voz, hidratación, evitar irritantes (cigarrillo).\nÓrdenes y ayudas diagnósticas:\n- Laringoscopia/nasofibroscopía si dura más de 3 semanas.\nRemisiones:\n- ORL/fonoaudiología.' },
+    { k: /ronquido|apnea|roncar/, p: 'Tratamiento farmacológico:\n- Tratar la obstrucción nasal si existe.\nTratamiento no farmacológico:\n- Higiene del sueño, control de peso, posición lateral.\nÓrdenes y ayudas diagnósticas:\n- Polisomnografía; nasofibroscopía.\nRemisiones:\n- Medicina del sueño / ORL.' },
+    { k: /cuerpo extra[nñ]o/, p: 'Tratamiento farmacológico:\n- Según hallazgos tras la extracción.\nTratamiento no farmacológico:\n- Extracción bajo visión directa en consulta.\nÓrdenes y ayudas diagnósticas:\n- Otoscopia/rinoscopia de control.\nRemisiones:\n- Urgencias/ORL si no se logra extraer o es una pila.' },
+    { k: /desviaci[oó]n septal|septum|tabique|cornetes|p[oó]lipos? nasal/, p: 'Tratamiento farmacológico:\n- Corticoide nasal y lavados salinos.\nTratamiento no farmacológico:\n- Medidas ambientales.\nÓrdenes y ayudas diagnósticas:\n- Nasofibroscopía; TAC de senos si se valora cirugía.\nRemisiones:\n- ORL para valoración quirúrgica si no hay mejoría.' }
+  ];
+  var nota = document.createElement('span'); nota.className = 'small text-muted ms-2'; b.parentNode.insertBefore(nota, b.nextSibling);
+  b.addEventListener('click', function () {
+    var plan = document.getElementById('Plan'); if (!plan || plan.readOnly) return;
+    var txt = ((document.getElementById('Motivo') || {}).value || '') + ' ' + ((document.getElementById('Enfermedad') || {}).value || '');
+    txt = txt.toLowerCase();
+    var r = reglas.filter(function (x) { return x.k.test(txt); })[0];
+    if (!txt.trim()) { nota.textContent = 'Escriba primero el motivo de consulta.'; return; }
+    if (!r) { nota.textContent = 'No hay una propuesta para este motivo: use «Cargar plantilla» o escriba el plan.'; return; }
+    var propuesta = r.p + '\n' + FIN;
+    if (plan.value.trim()) { if (!window.confirm('El plan ya tiene texto. ¿Agregar la propuesta al final?')) return; plan.value = plan.value.replace(/\s+$/, '') + '\n\n' + propuesta; } else plan.value = propuesta;
+    plan.dispatchEvent(new Event('input', { bubbles: true })); plan.dispatchEvent(new Event('change', { bubbles: true }));
+    nota.textContent = 'Propuesta general sin dosis: revísela y ajústela según su criterio clínico.'; plan.focus();
+  });
+}());
