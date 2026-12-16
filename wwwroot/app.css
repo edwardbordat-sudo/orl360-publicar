@@ -1305,3 +1305,9 @@ html.orl-contraste body .orl-auth-card .orl-login h1 { color:#000; }
 .orl-campo-cab .form-label { margin:0; }
 .orl-campo-cab .orl-plantilla-sel { max-width:100%; }
 textarea[data-autoalto] { resize:vertical; overflow-y:auto; min-height:5.5rem; }
+
+/* Menú «Más» de las filas: se muestra sobre la tabla (position:fixed lo calcula tema.js) y no se corta dentro del área con scroll */
+.orl-mas[open] > .orl-mas-menu { position:fixed; margin:0; display:flex; flex-direction:column; gap:.1rem; z-index:1050; }
+.orl-mas .orl-mas-menu a { display:block; border:0; background:transparent; white-space:nowrap; }
+.orl-mas .orl-mas-menu a:hover { background:linear-gradient(135deg,#0f6d72,#1b8a8f); color:#fff; }
+dialog.orl-dialogo.orl-dialogo-sm { width:min(28rem, 94vw); }

@@ -546,3 +546,20 @@
     d.showModal(); no.focus();
   }, true);
 })();
+
+/* Menú «Más» (details.orl-mas): se coloca con position:fixed junto al botón para que no lo recorte la tabla; se cierra al hacer clic fuera, al desplazar o al abrir otro. */
+(function () {
+  function colocar(d) {
+    var m = d.querySelector(".orl-mas-menu"), s = d.querySelector("summary"); if (!m || !s) return;
+    var r = s.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+    var izq = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
+    var abajo = r.bottom + 4, top = (abajo + h > window.innerHeight - 8 && r.top - h - 4 > 8) ? r.top - h - 4 : abajo;
+    m.style.left = izq + "px"; m.style.top = top + "px";
+  }
+  function cerrarTodos(salvo) { Array.prototype.forEach.call(document.querySelectorAll("details.orl-mas[open]"), function (d) { if (d !== salvo) d.removeAttribute("open"); }); }
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.matches && d.matches("details.orl-mas") && d.open) { cerrarTodos(d); colocar(d); } }, true);
+  document.addEventListener("click", function (e) { var d = e.target.closest && e.target.closest("details.orl-mas"); cerrarTodos(d); });
+  window.addEventListener("scroll", function () { cerrarTodos(null); }, true);
+  window.addEventListener("resize", function () { cerrarTodos(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarTodos(null); });
+})();
