@@ -366,3 +366,19 @@
     nota.textContent = 'Propuesta general sin dosis: revísela y ajústela según su criterio clínico.'; plan.focus();
   });
 }());
+
+
+// Cuadros de texto largos (análisis, plan, recomendaciones, seguimiento): crecen según el texto para verlo completo; se pueden seguir editando y ampliando a mano.
+(function () {
+  var campos = document.querySelectorAll('textarea[data-autoalto]');
+  if (!campos.length) return;
+  function ajustar(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, Math.max(window.innerHeight * 0.9, 300)) + 'px'; }
+  Array.prototype.forEach.call(campos, function (t) {
+    if (t.dataset.orlAuto) return; t.dataset.orlAuto = '1';
+    t.addEventListener('input', function () { ajustar(t); });
+    t.addEventListener('change', function () { ajustar(t); });
+    ajustar(t);
+  });
+  window.addEventListener('resize', function () { Array.prototype.forEach.call(campos, ajustar); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) Array.prototype.forEach.call(campos, ajustar); });
+}());

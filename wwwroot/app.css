@@ -1299,3 +1299,9 @@ html.orl-contraste .orl-hot.orl-zona-sel .orl-hot-pt, html.orl-contraste .orl-ho
 html body .orl-auth-card .orl-login h1, html body .orl-auth-card .orl-login h1.orl-banner { background:none; color:#0b2038; box-shadow:none; border:0; padding:0 0 .7rem; margin:.2rem 0 1rem; text-align:center; position:relative; font-size:clamp(1.6rem, 2.6vw, 2.1rem); }
 html body .orl-auth-card .orl-login h1::after { content:""; position:absolute; left:50%; bottom:0; width:3.2rem; height:4px; border-radius:2px; transform:translateX(-50%); background:var(--orl-turq-txt); }
 html.orl-contraste body .orl-auth-card .orl-login h1 { color:#000; }
+
+/* Campos largos de la atención: etiqueta, plantilla y ayuda en una misma fila, sin encimarse */
+.orl-campo-cab { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .75rem; margin-bottom:.3rem; }
+.orl-campo-cab .form-label { margin:0; }
+.orl-campo-cab .orl-plantilla-sel { max-width:100%; }
+textarea[data-autoalto] { resize:vertical; overflow-y:auto; min-height:5.5rem; }
