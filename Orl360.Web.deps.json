@@ -7,19 +7,21 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "Orl360.Web/0.9.102": {
+      "Orl360.Web/0.9.103": {
         "dependencies": {
+          "HtmlAgilityPack": "1.13.1",
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.AI": "0.9.102",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Catalogs": "0.9.102",
-          "Orl360.Database": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.Infrastructure": "0.9.102",
-          "Orl360.Licensing": "0.9.102",
-          "Orl360.MultiTenancy": "0.9.102",
-          "Orl360.Provisioning": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.AI": "0.9.103",
+          "Orl360.Application": "0.9.103",
+          "Orl360.Catalogs": "0.9.103",
+          "Orl360.Database": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.Infrastructure": "0.9.103",
+          "Orl360.Licensing": "0.9.103",
+          "Orl360.MultiTenancy": "0.9.103",
+          "Orl360.Provisioning": "0.9.103",
+          "Orl360.Shared": "0.9.103",
+          "QuestPDF": "2026.9.2"
         },
         "runtime": {
           "Orl360.Web.dll": {}
@@ -50,6 +52,14 @@
           "lib/netstandard2.0/dbup-sqlserver.dll": {
             "assemblyVersion": "7.2.0.0",
             "fileVersion": "7.2.0.0"
+          }
+        }
+      },
+      "HtmlAgilityPack/1.13.1": {
+        "runtime": {
+          "lib/net8.0/HtmlAgilityPack.dll": {
+            "assemblyVersion": "1.13.1.0",
+            "fileVersion": "1.13.1.0"
           }
         }
       },
@@ -367,6 +377,22 @@
           }
         }
       },
+      "QuestPDF/2026.9.2": {
+        "runtime": {
+          "lib/net10.0/QuestPDF.dll": {
+            "assemblyVersion": "2026.9.2.0",
+            "fileVersion": "2026.9.2.0"
+          }
+        },
+        "native": {
+          "runtimes/win-x64/native/questpdf_qpdf.dll": {
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/questpdf_skia.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
       "System.Configuration.ConfigurationManager/10.0.15": {
         "dependencies": {
           "System.Security.Cryptography.ProtectedData": "10.0.15"
@@ -394,118 +420,118 @@
           }
         }
       },
-      "Orl360.AI/0.9.102": {
+      "Orl360.AI/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Application": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.AI.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Application/0.9.102": {
+      "Orl360.Application/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Domain": "0.9.103",
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.Application.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Catalogs/0.9.102": {
+      "Orl360.Catalogs/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Application": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.Catalogs.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Database/0.9.102": {
+      "Orl360.Database/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16"
         },
         "runtime": {
           "Orl360.Database.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Domain/0.9.102": {
+      "Orl360.Domain/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.Domain.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Infrastructure/0.9.102": {
+      "Orl360.Infrastructure/0.9.103": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient": "8.0.0",
           "Microsoft.Extensions.Identity.Core": "11.0.1",
           "Microsoft.Extensions.Options": "11.0.1",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.MultiTenancy": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Application": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.MultiTenancy": "0.9.103",
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.Infrastructure.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Licensing/0.9.102": {
+      "Orl360.Licensing/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Application": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.Licensing.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.MultiTenancy/0.9.102": {
+      "Orl360.MultiTenancy/0.9.103": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.Data.SqlClient": "8.0.0",
-          "Orl360.Shared": "0.9.102"
+          "Orl360.Shared": "0.9.103"
         },
         "runtime": {
           "Orl360.MultiTenancy.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Provisioning/0.9.102": {
+      "Orl360.Provisioning/0.9.103": {
         "dependencies": {
           "Dapper": "2.1.100",
           "Microsoft.Bcl.Cryptography": "10.0.16",
@@ -513,35 +539,35 @@
           "Microsoft.Extensions.Identity.Core": "11.0.1",
           "Microsoft.Extensions.Logging.Abstractions": "11.0.1",
           "Microsoft.Extensions.Options": "11.0.1",
-          "Orl360.Application": "0.9.102",
-          "Orl360.Database": "0.9.102",
-          "Orl360.Domain": "0.9.102",
-          "Orl360.MultiTenancy": "0.9.102",
-          "Orl360.Shared": "0.9.102",
+          "Orl360.Application": "0.9.103",
+          "Orl360.Database": "0.9.103",
+          "Orl360.Domain": "0.9.103",
+          "Orl360.MultiTenancy": "0.9.103",
+          "Orl360.Shared": "0.9.103",
           "dbup-sqlserver": "7.2.0"
         },
         "runtime": {
           "Orl360.Provisioning.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       },
-      "Orl360.Shared/0.9.102": {
+      "Orl360.Shared/0.9.103": {
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16"
         },
         "runtime": {
           "Orl360.Shared.dll": {
-            "assemblyVersion": "0.9.102.0",
-            "fileVersion": "0.9.102.0"
+            "assemblyVersion": "0.9.103.0",
+            "fileVersion": "0.9.103.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "Orl360.Web/0.9.102": {
+    "Orl360.Web/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -566,6 +592,13 @@
       "sha512": "sha512-1xhdu2ZoQEi2nNrirBfkkfn+AbHWQvy8CGilb+5dIjghFJrsMKFM17DiI5Nz+ofWg9N1lqz5WorujzuGvc/+fQ==",
       "path": "dbup-sqlserver/7.2.0",
       "hashPath": "dbup-sqlserver.7.2.0.nupkg.sha512"
+    },
+    "HtmlAgilityPack/1.13.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wkKKu0oltLJQRBf862+O0yqBAvo+RVisLXFFTlThWCuw1gjATkna1ZKQBcwHUyJUUZhkPUvyxFJcyqXSAvNkag==",
+      "path": "htmlagilitypack/1.13.1",
+      "hashPath": "htmlagilitypack.1.13.1.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Cryptography.Internal/11.0.1": {
       "type": "package",
@@ -714,6 +747,13 @@
       "path": "microsoft.sqlserver.server/1.0.0",
       "hashPath": "microsoft.sqlserver.server.1.0.0.nupkg.sha512"
     },
+    "QuestPDF/2026.9.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Nc7nvV/CmL/lonuw1mTQbiETfU7EZoM2kZ9YRgdbC5VivVjxsMHPJ18g4t5FMx/jUGh6XpJXFfW1rFWvAYOeTg==",
+      "path": "questpdf/2026.9.2",
+      "hashPath": "questpdf.2026.9.2.nupkg.sha512"
+    },
     "System.Configuration.ConfigurationManager/10.0.15": {
       "type": "package",
       "serviceable": true,
@@ -735,52 +775,52 @@
       "path": "system.security.cryptography.protecteddata/10.0.15",
       "hashPath": "system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
     },
-    "Orl360.AI/0.9.102": {
+    "Orl360.AI/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Application/0.9.102": {
+    "Orl360.Application/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Catalogs/0.9.102": {
+    "Orl360.Catalogs/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Database/0.9.102": {
+    "Orl360.Database/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Domain/0.9.102": {
+    "Orl360.Domain/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Infrastructure/0.9.102": {
+    "Orl360.Infrastructure/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Licensing/0.9.102": {
+    "Orl360.Licensing/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.MultiTenancy/0.9.102": {
+    "Orl360.MultiTenancy/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Provisioning/0.9.102": {
+    "Orl360.Provisioning/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Orl360.Shared/0.9.102": {
+    "Orl360.Shared/0.9.103": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
