@@ -40,7 +40,6 @@ h1:focus { outline: none; }
 @media print {
   .orl-toolbar, .orl-cita-acc,
   .orl-at-index, .orl-actionbar,
-  .orl-auth-hero,
   .orl-top, .orl-nav, .orl-shell-top, .orl-side, .orl-bottom, .orl-skip, .no-imprimir, .orl-footer { display:none !important; }
   html, html.orl-texto-grande { font-size:100%; }
   body { background:#fff; font-size:11pt; }
@@ -106,34 +105,24 @@ html.orl-contraste .text-muted { color:#222 !important; }
 .orl-bottom a .orl-ico { width:1.5rem; height:1.5rem; }
 
 /* Pantallas de acceso: panel de marca + formulario */
-.orl-auth { display:flex; min-height:100vh; background:#fff; }
-.orl-auth-hero { flex:1 1 52%; position:relative; overflow:hidden; color:#fff; background:linear-gradient(135deg,#0f3a5a 0%,#16476D 45%,#168B91 100%); display:flex; align-items:center; }
-.orl-auth-hero::before, .orl-auth-hero::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
-.orl-auth-hero::before { width:34rem; height:34rem; right:-12rem; top:-10rem; }
-.orl-auth-hero::after { width:22rem; height:22rem; left:-8rem; bottom:-9rem; }
-.orl-auth-hero-in { position:relative; z-index:1; padding:3rem clamp(2rem,6vw,5rem); max-width:44rem; }
-.orl-auth-brand { display:flex; align-items:center; gap:.9rem; font-size:1.5rem; font-weight:700; margin-bottom:3rem; }
-.orl-auth-brand small { display:block; font-size:.85rem; font-weight:400; opacity:.85; }
-.orl-logo-lg { width:3.2rem; height:3.2rem; font-size:1.5rem; background:#fff; color:var(--orl-accent); }
-.orl-auth-claim { font-size:clamp(1.9rem,3.2vw,2.8rem); font-weight:700; line-height:1.15; margin-bottom:1.75rem; }
-.orl-auth-points { list-style:none; padding:0; margin:0 0 2rem; display:grid; gap:1rem; }
-.orl-auth-points li { display:flex; align-items:center; gap:.9rem; font-size:1.05rem; }
-.orl-auth-points .orl-ico { width:2.6rem; height:2.6rem; padding:.55rem; border-radius:.7rem; background:rgba(255,255,255,.16); }
-.orl-auth-art { width:100%; max-width:30rem; height:auto; opacity:.95; }
-.orl-auth-panel { flex:1 1 48%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:2rem 1.5rem; background:#fff; }
-.orl-auth-panel > * { width:100%; max-width:26rem; }
-.orl-auth-empresa { font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--orl-turq-txt); font-weight:700; margin-bottom:.25rem; }
-.orl-auth-panel .orl-login { margin:0; padding:0; max-width:none; border:none; background:transparent; }
-.orl-auth-panel .orl-login h1 { font-weight:700; color:var(--orl-accent); }
-.orl-auth-panel .btn-lg { min-height:3.25rem; font-weight:600; }
-.orl-auth-foot { margin-top:2rem; font-size:.8rem; color:#4a5966; text-align:center; }
-.orl-auth-mobile-brand { display:none; align-items:center; gap:.6rem; font-weight:700; color:var(--orl-accent); font-size:1.25rem; margin-bottom:1.5rem; }
-@media (max-width: 991.98px) {
-  .orl-auth-hero { display:none; }
-  .orl-auth-mobile-brand { display:flex; }
-  .orl-auth-panel { justify-content:flex-start; padding-top:3rem; }
-}
-html.orl-contraste .orl-auth-hero { background:#000; }
+.orl-auth { min-height:100vh; display:flex; background:#5f7d97; }
+.orl-auth-fondo { background-color:#5f7d97; background-image:var(--orl-fondo); background-size:cover; background-position:center; background-repeat:no-repeat; }
+.orl-logo-lg { width:3.2rem; height:3.2rem; font-size:1.5rem; background:#0b2038; color:#fff; }
+.orl-auth-panel { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:2rem 1.25rem; }
+.orl-auth-card { width:100%; max-width:26rem; padding:1.4rem 1.6rem 1.7rem; border-radius:1.2rem; background:rgba(244,249,252,.93); border:1px solid rgba(255,255,255,.8); box-shadow:0 18px 50px rgba(8,30,52,.35); backdrop-filter:blur(6px); }
+.orl-auth-brand-top { display:flex; align-items:center; justify-content:center; gap:.7rem; font-size:1.6rem; font-weight:800; color:#0b2038; margin-bottom:.6rem; }
+.orl-auth-empresa { text-align:center; margin:0 0 1rem; }
+.orl-auth-empresa span { display:inline-block; background:var(--orl-turq-txt); color:#fff; font-weight:700; font-size:1rem; padding:.3rem 1.4rem; border-radius:999px; }
+.orl-auth-claim { text-align:center; color:#2c4a63; font-weight:600; margin:0 0 .9rem; }
+.orl-auth-card .orl-login { margin:0; padding:0; max-width:none; border:none; background:transparent; box-shadow:none; }
+.orl-auth-card .orl-login h1 { font-weight:800; color:#0b2038; text-align:center; }
+.orl-auth-card .btn-lg { min-height:3.25rem; font-weight:700; }
+.orl-auth-points { list-style:none; padding:0; margin:1.2rem 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem .6rem; max-width:44rem; }
+.orl-auth-points li { background:rgba(11,32,56,.55); color:#fff; border-radius:999px; padding:.2rem .8rem; font-size:.85rem; }
+.orl-auth-foot { margin-top:1.2rem; font-size:.8rem; color:#fff; text-align:center; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+@media (max-width: 575.98px) { .orl-auth-panel { justify-content:flex-start; padding-top:1.5rem; } .orl-auth-card { padding:1.1rem 1.1rem 1.3rem; } .orl-auth-points { display:none; } }
+html.orl-contraste .orl-auth { background:#000; background-image:none; }
+html.orl-contraste .orl-auth-card { background:#fff; border:2px solid #000; backdrop-filter:none; }
 
 /* Pantalla de atención */
 .orl-at-head { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; background:#fff; border:1px solid var(--orl-line); border-left:6px solid var(--orl-turq); border-radius:.6rem; padding:1rem 1.25rem; margin-bottom:1rem; position:sticky; top:3.6rem; z-index:50; }
@@ -305,8 +294,6 @@ html.orl-contraste .orl-dashboard-head { background:#fff; border-color:#000; }
   .orl-consulta-grid > .orl-at-main { min-width:0; }
   .orl-consulta-tools { position:static; grid-column:1 / -1; }
   .orl-consulta-tools ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.35rem; }
-  .orl-auth-hero { background:linear-gradient(155deg,#102c46,#16476d 55%,#0f6d72); }
-  .orl-auth-panel { background:var(--orl-surface); }
   .orl-auth-panel .orl-login h1 { font-size:clamp(1.75rem, 4vw, 2.45rem); }
   .orl-work :is(a, button, input, select, textarea):focus-visible,
   .orl-auth :is(a, button, input):focus-visible { outline:2px solid var(--orl-turq-txt); outline-offset:2px; }
@@ -1268,16 +1255,40 @@ input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='
 .orl-me-sub { font-size: 1rem; font-weight: 700; color: var(--me-noche); margin: 1rem 0 .5rem; }
 .orl-me[data-modo="control"] .orl-me-primera, .orl-me[data-modo="primera"] .orl-me-control { display: none; }
 
-.orl-me-mapa { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
-@media (max-width: 700px) { .orl-me-mapa { grid-template-columns: 1fr; } .orl-me-svgcol { max-width: 13rem; margin: 0 auto; } }
-.orl-svg { width: 100%; height: auto; display: block; }
-.orl-svg .orl-base { fill: var(--me-panel); stroke: var(--me-pizarra); stroke-width: 2; }
-.orl-svg .orl-zona { cursor: pointer; }
-.orl-svg .orl-zona > :not(text) { fill: #fff; stroke: var(--me-petroleo); stroke-width: 2; transition: fill .15s; }
-.orl-svg .orl-zona:hover > :not(text) { fill: #cfe6f2; }
-.orl-svg .orl-zona text { font-size: 9px; font-weight: 700; fill: var(--me-noche); pointer-events: none; }
-.orl-svg .orl-zona-sel > :not(text) { fill: var(--me-petroleo); }
-.orl-svg .orl-zona-sel text { fill: #fff; }
+.orl-me-mapa { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 800px) { .orl-me-mapa { grid-template-columns: 1fr; } }
+.orl-3d { background: linear-gradient(160deg, #eef6fb, #dbeaf4); border: 1px solid var(--me-pizarra); border-radius: .9rem; padding: .7rem .8rem .8rem; }
+.orl-3d-cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.orl-3d-tit { display: inline-flex; align-items: center; gap: .4rem; font-weight: 800; color: var(--me-noche); }
+.orl-3d-tit svg { width: 1.25rem; height: 1.25rem; color: var(--me-petroleo); }
+.orl-3d-sexo { display: inline-flex; border: 1px solid var(--me-petroleo); border-radius: 999px; overflow: hidden; }
+.orl-3d-sx { border: 0; background: #fff; color: var(--me-petroleo); font-weight: 700; font-size: .85rem; padding: .25rem .8rem; cursor: pointer; }
+.orl-3d-sx[aria-pressed="true"] { background: var(--me-petroleo); color: #fff; }
+.orl-3d-sx:disabled:not([aria-pressed="true"]) { opacity: .45; cursor: not-allowed; }
+.orl-3d-escena { overflow: hidden; border-radius: .7rem; }
+.orl-3d-zoom { transition: transform .25s ease; will-change: transform; }
+.orl-3d-fig { position: relative; width: 100%; max-width: 34rem; margin: 0 auto; }
+.orl-3d-fig[hidden] { display: none; }
+.orl-3d-fig img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.orl-hot { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; width: 1.6rem; height: 1.6rem; cursor: pointer; }
+.orl-hot-pt { position: absolute; inset: .35rem; border-radius: 50%; background: #fff; border: 3px solid var(--me-petroleo); box-shadow: 0 0 0 3px rgba(255,255,255,.7); transition: background .15s, transform .15s; }
+.orl-hot:hover .orl-hot-pt, .orl-hot:focus-visible .orl-hot-pt { transform: scale(1.25); background: #cfe6f2; }
+.orl-hot:focus-visible { outline: 3px solid #0b3a53; outline-offset: 2px; border-radius: 50%; }
+.orl-hot-lab { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #fff; color: var(--me-noche); font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--me-pizarra); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.orl-hot-lab::after { content: ""; position: absolute; top: 50%; height: 2px; width: 1.6rem; background: var(--me-petroleo); }
+.orl-hot-der .orl-hot-lab { left: calc(100% + 1.8rem); }
+.orl-hot-der .orl-hot-lab::after { right: 100%; }
+.orl-hot-izq .orl-hot-lab { right: calc(100% + 1.8rem); }
+.orl-hot-izq .orl-hot-lab::after { left: 100%; }
+.orl-hot.orl-zona-sel .orl-hot-pt { background: var(--me-petroleo); }
+.orl-hot.orl-zona-sel .orl-hot-lab { background: var(--me-petroleo); color: #fff; border-color: var(--me-petroleo); }
+.orl-3d-barra { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.orl-3d-bt { display: inline-flex; align-items: center; gap: .35rem; background: #fff; border: 1px solid var(--me-pizarra); border-radius: 999px; padding: .3rem .8rem; font-size: .85rem; font-weight: 700; color: var(--me-noche); cursor: pointer; }
+.orl-3d-bt svg { width: 1.1rem; height: 1.1rem; }
+.orl-3d-bt:hover { background: #cfe6f2; }
+.orl-sint { background: #fff; border: 1px solid var(--me-pizarra); border-radius: .9rem; padding: .9rem 1rem; }
+.orl-sint-tit { display: flex; align-items: center; gap: .45rem; font-size: 1.05rem; font-weight: 800; color: var(--me-noche); margin: 0 0 .6rem; }
+.orl-sint-tit svg { width: 1.25rem; height: 1.25rem; color: var(--me-petroleo); }
 .orl-me-nota { font-size: .75rem; color: #46607a; margin: .3rem 0 0; text-align: center; }
 .orl-me-fs { border: 0; padding: 0; margin: 0 0 .5rem; min-width: 0; }
 .orl-me-fs > legend { font-size: .9rem; font-weight: 700; color: var(--me-noche); margin-bottom: .3rem; float: none; width: auto; padding: 0; }
@@ -1294,9 +1305,10 @@ input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='
 .orl-guardado-error { color: #b3261e; font-weight: 700; }
 html.orl-contraste .orl-pill span { border-color: #000; }
 html.orl-contraste .orl-pill input:checked + span { background: #000; color: #fff; border-color: #000; }
-html.orl-contraste .orl-svg .orl-zona > :not(text) { stroke: #000; }
-html.orl-contraste .orl-svg .orl-zona-sel > :not(text) { fill: #000; }
-@media (prefers-reduced-motion: reduce) { .orl-svg .orl-zona > :not(text) { transition: none; } }
+html.orl-contraste .orl-hot-pt { border-color: #000; }
+html.orl-contraste .orl-hot-lab { border-color: #000; }
+html.orl-contraste .orl-hot.orl-zona-sel .orl-hot-pt, html.orl-contraste .orl-hot.orl-zona-sel .orl-hot-lab { background: #000; border-color: #000; }
+@media (prefers-reduced-motion: reduce) { .orl-3d-zoom, .orl-hot-pt { transition: none; } }
 @media print { .orl-me-modos, .orl-me-primera, .orl-me-control, .orl-me-ref, #borrador-reintentar { display: none !important; } }
 
 /* ───────── «Organizar con IA» en Enfermedad actual ───────── */

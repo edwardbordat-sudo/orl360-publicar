@@ -15,8 +15,9 @@
 
   function $(id) { return document.getElementById(id); }
   function radios(nombre) { return Array.prototype.slice.call(raiz.querySelectorAll('input[name="' + nombre + '"]')); }
-  function valorRadio(nombre) { var r = radios(nombre).filter(function (x) { return x.checked; })[0]; return r ? r.value : ''; }
-  function marcarRadio(nombre, v) { radios(nombre).forEach(function (x) { x.checked = x.value === v; }); }
+  function lista(nombre) { var c = raiz.querySelector('select[name="' + nombre + '"]'); return c; }   // zona y lado son listas desplegables; el resto, botones de opción
+  function valorRadio(nombre) { var l = lista(nombre); if (l) return l.value; var r = radios(nombre).filter(function (x) { return x.checked; })[0]; return r ? r.value : ''; }
+  function marcarRadio(nombre, v) { var l = lista(nombre); if (l) { l.value = v; return; } radios(nombre).forEach(function (x) { x.checked = x.value === v; }); }
   function admiteLado(z) { return z === 'oido' || z === 'nariz' || z === 'cuello'; }
   function nombreLugar(s) { return NOMBRE[s.zona] + (s.lado ? ' ' + LADO[s.lado] : ''); }
 
@@ -48,7 +49,7 @@
     if (!admiteLado(zona)) marcarRadio('SLado', '');
   }
   function elegirZona(z, lado) { zona = z; marcarRadio('SZona', z); if (lado && admiteLado(z)) marcarRadio('SLado', lado); resaltar(); error(''); }
-  radios('SZona').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) elegirZona(r.value); }); });
+  var selZona = lista('SZona'); if (selZona) selZona.addEventListener('change', function () { elegirZona(selZona.value); });
   Array.prototype.forEach.call(raiz.querySelectorAll('.orl-zona'), function (g) {
     g.addEventListener('click', function () { if (editable) elegirZona(g.dataset.zona, g.dataset.lado || ''); });
   });
@@ -91,7 +92,7 @@
     $('orl-s-agregar').textContent = 'Guardar cambios'; $('orl-s-cancelar').hidden = false; $('SInicio').focus();
   }
   $('orl-s-agregar').addEventListener('click', function () {
-    if (!zona) { error('Elija una zona del esquema o de los botones antes de agregar el síntoma.'); return; }
+    if (!zona) { error('Elija una zona en la figura o en la lista «Zona» antes de agregar el síntoma.'); return; }
     var s = { zona: zona, lado: admiteLado(zona) ? valorRadio('SLado') : '', inicio: $('SInicio').value.trim(), refiere: $('SRefiere').value.trim() };
     if (editando >= 0) estado.sintomas[editando] = s;
     else { if (estado.sintomas.length >= 12) { error('Puede registrar hasta 12 síntomas.'); return; } estado.sintomas.push(s); }
@@ -138,6 +139,30 @@
     aplicarModo(); marcarRadio('EvEstado', estado.evolucion.estado); $('EvNota').value = estado.evolucion.nota;
     if (sel && estado.evolucion.refId) { var op = Array.prototype.filter.call(sel.options, function (o) { return +o.value === estado.evolucion.refId; })[0]; if (op) sel.value = op.value; }
     mostrarRef(); pintar();
+  }
+
+  // ---- figura (hombre/mujer según el paciente) y zoom
+  var tres = $('orl-3d'), zoomEl = $('orl-3d-zoom'), nivel = 1;
+  function figura(f) {
+    if (!tres) return; tres.dataset.fig = f;
+    Array.prototype.forEach.call(tres.querySelectorAll('.orl-3d-fig'), function (x) { x.hidden = x.dataset.fig !== f; });
+    Array.prototype.forEach.call(tres.querySelectorAll('.orl-3d-sx'), function (b) { b.setAttribute('aria-pressed', b.dataset.fig === f ? 'true' : 'false'); });
+    aplicarZoom();
+  }
+  function aplicarZoom() {
+    if (!zoomEl) return;
+    var fig = tres.querySelector('.orl-3d-fig:not([hidden])'), hot = fig && zona ? fig.querySelector('.orl-zona[data-zona="' + zona + '"]') : null;
+    zoomEl.style.transformOrigin = hot ? hot.style.left + ' ' + hot.style.top : '50% 40%';
+    zoomEl.style.transform = nivel === 1 ? '' : 'scale(' + nivel + ')';
+    tres.classList.toggle('orl-3d-zoomed', nivel > 1);
+  }
+  if (tres) {
+    Array.prototype.forEach.call(tres.querySelectorAll('.orl-3d-sx'), function (b) { b.addEventListener('click', function () { if (!b.disabled) figura(b.dataset.fig); }); });
+    $('orl-3d-mas').addEventListener('click', function () { nivel = Math.min(2.4, Math.round((nivel + 0.4) * 10) / 10); aplicarZoom(); });
+    $('orl-3d-menos').addEventListener('click', function () { nivel = Math.max(1, Math.round((nivel - 0.4) * 10) / 10); aplicarZoom(); });
+    $('orl-3d-reset').addEventListener('click', function () { nivel = 1; aplicarZoom(); });
+    if (selZona) selZona.addEventListener('change', aplicarZoom);
+    Array.prototype.forEach.call(tres.querySelectorAll('.orl-zona'), function (g) { g.addEventListener('click', aplicarZoom); });
   }
 
   leer(); sincronizarUi(); resaltar();
