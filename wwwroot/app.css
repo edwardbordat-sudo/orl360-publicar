@@ -1313,7 +1313,7 @@ textarea[data-autoalto] { resize:vertical; overflow-y:auto; min-height:5.5rem; }
 dialog.orl-dialogo.orl-dialogo-sm { width:min(28rem, 94vw); }
 
 /* Pantalla de ingreso oscura (fondo con bustos ORL): tarjeta de vidrio a la izquierda, sin tocar el modo de alto contraste */
-@media (min-width: 992px) { .orl-auth-card { width:26rem; } }
+@media (min-width: 992px) { .orl-auth-card { width:28rem; } }
 @media (max-width: 991.98px) { .orl-auth-fondo { background-position:72% center; } }
 html:not(.orl-contraste) body .orl-auth-card { background:rgba(5,24,34,.66); border:1px solid rgba(45,212,191,.45); box-shadow:0 0 0 1px rgba(45,212,191,.12), 0 0 36px rgba(20,184,166,.22), 0 22px 60px rgba(0,0,0,.55); backdrop-filter:blur(10px) saturate(1.2); color:#e8f6f6; }
 html:not(.orl-contraste) body .orl-auth-brand-top { color:#fff; }
