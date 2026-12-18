@@ -563,3 +563,36 @@
   window.addEventListener("resize", function () { cerrarTodos(null); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarTodos(null); });
 })();
+
+/* Tipos de cita por especialidad: <select data-filtra-tipos="#Tipo"> (profesionales con data-esp) deja en el select de tipos solo los de su especialidad
+   (los tipos sin especialidad sirven para todos). El servidor lo vuelve a validar. */
+(function () {
+  function aplicar(prof) {
+    var t = document.querySelector(prof.getAttribute("data-filtra-tipos")); if (!t) return;
+    var o = prof.options[prof.selectedIndex], esp = o ? (o.getAttribute("data-esp") || "").trim().toLowerCase() : "", elegido = null;
+    Array.prototype.forEach.call(t.options, function (op) {
+      var e = (op.getAttribute("data-esp") || "").trim().toLowerCase(), ok = !e || e === esp;
+      op.hidden = !ok; op.disabled = !ok;
+      if (ok && !elegido) elegido = op;
+    });
+    var actual = t.options[t.selectedIndex];
+    if (actual && actual.disabled && elegido) t.value = elegido.value;
+  }
+  function init() { Array.prototype.forEach.call(document.querySelectorAll("select[data-filtra-tipos]"), function (p) { aplicar(p); p.addEventListener("change", function () { aplicar(p); }); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  document.addEventListener("enhancedload", init);
+})();
+
+/* Fecha y hora actuales por defecto: input[data-ahora="fecha"] y input[data-ahora="hora"] (hora redondeada hacia arriba a 5 min) se llenan con el reloj del equipo si están vacíos. */
+(function () {
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function init() {
+    var d = new Date(), m = Math.ceil(d.getMinutes() / 5) * 5; if (m === 60) { d.setHours(d.getHours() + 1); m = 0; }
+    Array.prototype.forEach.call(document.querySelectorAll("input[data-ahora]"), function (i) {
+      if (i.value) return;
+      i.value = i.getAttribute("data-ahora") === "fecha" ? d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) : p2(d.getHours()) + ":" + p2(m);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  document.addEventListener("enhancedload", init);
+})();

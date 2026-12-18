@@ -958,7 +958,8 @@ html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px s
   .orl-cita, .orl-fila-item { transition: transform .2s ease, box-shadow .2s ease; }
   .orl-cita:hover, .orl-fila-item:hover { transform: translateX(3px); box-shadow: 0 4px 12px rgba(11,34,56,.12); }
 }
-@keyframes orl-kpi-entra { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+/* Sin opacity:0 al inicio: si el navegador pausa la animación (pestaña en segundo plano, navegación mejorada) el contenido nunca queda invisible. */
+@keyframes orl-kpi-entra { from { transform:translateY(10px) scale(.98); } to { opacity:1; transform:none; } }
 @keyframes orl-kpi-alerta { 0%, 100% { box-shadow:0 0 0 0 rgba(200,62,69,0); } 50% { box-shadow:0 0 0 6px rgba(200,62,69,.16); } }
 @media print { .orl-kpi, .orl-kpi::after { animation:none !important; } }
 
