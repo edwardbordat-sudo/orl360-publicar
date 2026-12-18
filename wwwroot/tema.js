@@ -448,6 +448,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     var a = t.closest("[data-abrir]"); if (a) { var d = document.querySelector(a.getAttribute("data-abrir")); if (d && d.showModal) { e.preventDefault(); abrir(d); } return; }
+    var sg = t.closest("[data-siguiente]"); if (sg) { var dsg = sg.closest("dialog"), nx = document.querySelector(sg.getAttribute("data-siguiente")); if (dsg) dsg.close(); if (nx && nx.showModal) abrir(nx); return; }
     var c = t.closest("[data-cerrar]"); if (c) { var dd = c.closest("dialog"); if (dd) cerrar(dd); return; }
     if (t.tagName === "DIALOG" && t.hasAttribute("data-modal")) { var r = t.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrar(t); }
   });
@@ -595,4 +596,12 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   document.addEventListener("enhancedload", init);
+})();
+
+/* Cancelar cita: al elegir «Crear un motivo nuevo…» se muestran código (consecutivo, solo lectura) y nombre. */
+(function () {
+  document.addEventListener("change", function (e) {
+    var sel = e.target && e.target.closest && e.target.closest("select[data-motivo-sel]"); if (!sel) return;
+    var box = sel.parentElement.querySelector("[data-motivo-nuevo]"); if (box) box.hidden = sel.value !== "nuevo";
+  });
 })();

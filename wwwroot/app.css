@@ -1335,3 +1335,25 @@ html:not(.orl-contraste) body .orl-auth-card .text-muted, html:not(.orl-contrast
 /* Impresión de la historia y sus anexos de una vez: cada documento arranca en hoja nueva */
 .orl-paquete-sep { margin-top:1rem; }
 @media print { .orl-paquete-sep { break-before:page; page-break-before:always; margin-top:0; } }
+
+/* Escuchar la consulta (dictado) */
+.orl-dic { border:1px solid var(--orl-borde, #b9c7d6); border-radius:.6rem; background:var(--orl-campo, #fff); padding:.2rem .9rem; }
+.orl-dic-sum { cursor:pointer; font-weight:600; padding:.55rem 0; }
+.orl-dic-cuerpo { padding-bottom:.8rem; }
+.orl-dic-roles { border:0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; }
+.orl-dic-roles legend { float:none; width:auto; font-size:1rem; }
+.orl-dic-rol { display:inline-flex; align-items:center; gap:.4rem; font-weight:600; }
+.orl-dic-lista { max-height:14rem; overflow:auto; margin:.6rem 0; display:flex; flex-direction:column; gap:.35rem; }
+.orl-dic-linea { display:flex; gap:.5rem; align-items:flex-start; padding:.35rem .5rem; border-radius:.5rem; border-left:4px solid #0f766e; background:rgba(15,118,110,.08); }
+.orl-dic-medico { border-left-color:#1d4ed8; background:rgba(29,78,216,.08); }
+.orl-dic-etq { flex:0 0 auto; border:0; border-radius:2rem; padding:.1rem .6rem; font-size:.8rem; font-weight:700; color:#fff; background:#0f766e; cursor:pointer; }
+.orl-dic-medico .orl-dic-etq { background:#1d4ed8; }
+.orl-dic-txt { flex:1 1 auto; outline:none; min-height:1.4rem; }
+.orl-dic-interino { opacity:.65; font-style:italic; border-left-color:#94a3b8; background:transparent; }
+
+/* Ventanas con contenido directo (sin un único <form> envolvente): llevan su propio margen interior; el pie de botones usa .orl-dialogo-pie */
+dialog.orl-dialogo:not(:has(> form:only-child)) { padding:1.3rem 1.5rem 1.4rem; }
+dialog.orl-dialogo:not(:has(> form:only-child)) > form { padding:0; }
+dialog.orl-dialogo:not(:has(> form:only-child)) > h2, dialog.orl-dialogo:not(:has(> form:only-child)) > h3 { margin:0 0 .5rem; color:var(--orl-primario-oscuro, #0b3a52); }
+dialog.orl-dialogo.orl-dialogo-md { width:min(36rem, 94vw); }
+dialog.orl-dialogo .orl-dialogo-acc { justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid #e1e8ef; }
