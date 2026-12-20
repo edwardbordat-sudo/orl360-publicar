@@ -1380,3 +1380,4 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 .orl-dic-alt-paciente { background:#0f766e; }
 .orl-dic-alt-medico { background:#1d4ed8; }
 .orl-dic-alt-ico { font-size:1.6rem; line-height:1; }
+.orl-dic-voz { border:1px dashed var(--orl-borde, #b9c7d6); border-radius:.6rem; padding:.5rem .7rem; }

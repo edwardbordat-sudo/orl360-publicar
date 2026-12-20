@@ -23,6 +23,86 @@
     if (rb) { rb.checked = true; pintaAlt(); }
   });
   Array.prototype.forEach.call(root.querySelectorAll("input[name=orl-dic-rol]"), function (r) { r.addEventListener("change", pintaAlt); });
+
+  /* ── Identificación de voces por tono (local) ──────────────────────────────────────────────
+     Se mide la frecuencia fundamental de la voz con el micrófono (autocorrelación). Solo se guardan números (Hz) en memoria; el audio no se graba ni se envía.
+     Se calibra la voz del médico (y, si se puede, la del paciente) y cada frase se asigna a la voz más cercana. Es aproximado. */
+  var autoChk = document.getElementById("orl-dic-auto"), calMed = document.getElementById("orl-dic-cal-med"), calPac = document.getElementById("orl-dic-cal-pac"), calEst = document.getElementById("orl-dic-cal-estado");
+  var voz = { ctx: null, an: null, stream: null, buf: null, timer: null, muestras: [], calib: { medico: null, paciente: null }, calibrando: null, desde: 0 };
+  function mediana(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[Math.floor(b.length / 2)] : null; }
+  function f0(buf, sr) {
+    var n = buf.length, rms = 0, i, lag;
+    for (i = 0; i < n; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / n);
+    if (rms < 0.012) return 0;
+    var minLag = Math.floor(sr / 400), maxLag = Math.min(Math.floor(sr / 70), n >> 1), corr = new Array(maxLag + 2).fill(0), max = 0;
+    for (lag = minLag; lag <= maxLag; lag++) {   // autocorrelación normalizada por la energía de ambos tramos
+      var c = 0, e1 = 0, e2 = 0, m = n - lag;
+      for (i = 0; i < m; i++) { c += buf[i] * buf[i + lag]; e1 += buf[i] * buf[i]; e2 += buf[i + lag] * buf[i + lag]; }
+      var v = c / (Math.sqrt(e1 * e2) + 1e-12); corr[lag] = v; if (v > max) max = v;
+    }
+    if (max < 0.6) return 0;
+    for (lag = minLag + 1; lag < maxLag; lag++)   // primer máximo local fuerte (evita elegir el subarmónico, una octava abajo)
+      if (corr[lag] >= 0.9 * max && corr[lag] >= corr[lag - 1] && corr[lag] >= corr[lag + 1]) return sr / lag;
+    return 0;
+  }
+  function vozInicia() {
+    if (voz.stream || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(!!voz.stream);
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }).then(function (st) {
+      var AC = window.AudioContext || window.webkitAudioContext; voz.ctx = new AC(); voz.stream = st;
+      voz.an = voz.ctx.createAnalyser(); voz.an.fftSize = 2048; voz.ctx.createMediaStreamSource(st).connect(voz.an); voz.buf = new Float32Array(voz.an.fftSize);
+      voz.timer = setInterval(function () {
+        voz.an.getFloatTimeDomainData(voz.buf); var f = f0(voz.buf, voz.ctx.sampleRate), t = performance.now();
+        if (f) voz.muestras.push({ t: t, f: f });
+        while (voz.muestras.length && t - voz.muestras[0].t > 60000) voz.muestras.shift();
+        vivo(t);
+      }, 60);
+      return true;
+    }).catch(function () { calEst.textContent = "No se pudo usar el micrófono para medir el tono."; return false; });
+  }
+  function vozDetiene() {
+    if (voz.timer) clearInterval(voz.timer); voz.timer = null;
+    if (voz.stream) voz.stream.getTracks().forEach(function (t) { t.stop(); }); voz.stream = null;
+    if (voz.ctx) { try { voz.ctx.close(); } catch (x) { /* nada */ } } voz.ctx = null; voz.muestras = [];
+  }
+  function calibrado() { return !!(voz.calib.medico || voz.calib.paciente); }
+  function clasifica(f) {
+    var m = voz.calib.medico, p = voz.calib.paciente; if (!f) return null;
+    if (m && p) return Math.abs(Math.log(f / m)) <= Math.abs(Math.log(f / p)) ? "medico" : "paciente";
+    if (m) return Math.abs(Math.log(f / m)) < 0.15 ? "medico" : "paciente";
+    if (p) return Math.abs(Math.log(f / p)) < 0.15 ? "paciente" : "medico";
+    return null;
+  }
+  function ponRol(r) { var rb = root.querySelector("input[name=orl-dic-rol][value=" + r + "]"); if (rb && !rb.checked) { rb.checked = true; pintaAlt(); } }
+  function vivo(t) {   // indicador en vivo: la voz de los últimos 1,2 s mueve el selector
+    if (voz.calibrando) { if (t - voz.desde > 4000) terminaCalibracion(); return; }
+    if (!autoChk || !autoChk.checked || !calibrado()) return;
+    var f = mediana(voz.muestras.filter(function (x) { return t - x.t < 1200; }).map(function (x) { return x.f; })), n = voz.muestras.filter(function (x) { return t - x.t < 1200; }).length;
+    if (n >= 5) { var r = clasifica(f); if (r) ponRol(r); }
+  }
+  var ultimoFin = 0;
+  function rolDeFrase() {   // voz de la frase recién terminada (desde la anterior hasta ahora)
+    var t = performance.now(), ini = Math.max(ultimoFin, t - 15000);
+    var fs = voz.muestras.filter(function (x) { return x.t > ini; }).map(function (x) { return x.f; }); ultimoFin = t;
+    if (autoChk && autoChk.checked && calibrado() && fs.length >= 5) return clasifica(mediana(fs));
+    return null;
+  }
+  function calibra(quien) {
+    vozInicia().then(function (okMic) {
+      if (!okMic) return; voz.calibrando = quien; voz.desde = performance.now(); voz.muestras = [];
+      calEst.textContent = "Calibrando la voz del " + (quien === "medico" ? "médico" : "paciente") + ": hable durante 4 segundos…";
+    });
+  }
+  function terminaCalibracion() {
+    var q = voz.calibrando; voz.calibrando = null;
+    var fs = voz.muestras.map(function (x) { return x.f; });
+    if (fs.length < 15) { calEst.textContent = "No se oyó suficiente voz: acérquese al micrófono y repita."; }
+    else { voz.calib[q] = mediana(fs); }
+    var partes = []; if (voz.calib.medico) partes.push("médico ≈ " + Math.round(voz.calib.medico) + " Hz"); if (voz.calib.paciente) partes.push("paciente ≈ " + Math.round(voz.calib.paciente) + " Hz");
+    if (partes.length) calEst.textContent = "Voces calibradas: " + partes.join(" · ") + ".";
+    if (!escuchando && !voz.calibrando) vozDetiene();
+  }
+  if (calMed) calMed.addEventListener("click", function () { calibra("medico"); });
+  if (calPac) calPac.addEventListener("click", function () { calibra("paciente"); });
   function rol() { var r = root.querySelector("input[name=orl-dic-rol]:checked"); return r ? r.value : "paciente"; }
   function hayTexto() { return lineas.some(function (l) { return l.texto.trim(); }); }
   function pinta() {
@@ -52,7 +132,7 @@
       var parcial = "";
       for (var i = e.resultIndex; i < e.results.length; i++) {
         var r = e.results[i], t = r[0].transcript.trim();
-        if (r.isFinal) { if (t) lineas.push({ rol: rol(), texto: t.charAt(0).toUpperCase() + t.slice(1) }); } else parcial += " " + t;
+        if (r.isFinal) { if (t) lineas.push({ rol: rolDeFrase() || rol(), texto: t.charAt(0).toUpperCase() + t.slice(1) }); } else parcial += " " + t;
       }
       interino = parcial.trim() ? parcial.trim() + "…" : null; pinta();
     };
@@ -62,10 +142,12 @@
       else msg("Error del reconocimiento de voz: " + e.error);
     };
     rec.onend = function () { interino = null; if (escuchando) { try { rec.start(); } catch (x) { /* ya iniciado */ } } else { pinta(); botones(); } };
+    if (autoChk && autoChk.checked) vozInicia();
+    ultimoFin = performance.now();
     try { rec.start(); escuchando = true; msg("Escuchando… hable cerca del micrófono."); } catch (x) { msg("No se pudo iniciar el micrófono."); }
     botones();
   }
-  function detiene() { escuchando = false; if (rec) rec.stop(); msg("Escucha detenida."); botones(); }
+  function detiene() { escuchando = false; if (rec) rec.stop(); if (!voz.calibrando) vozDetiene(); msg("Escucha detenida."); botones(); }
   function botones() { ini.textContent = escuchando ? "Detener escucha" : "Iniciar escucha"; ini.classList.toggle("btn-danger", escuchando); ini.classList.toggle("btn-primary", !escuchando); ok.disabled = escuchando; }
   if (!SR) { ok.disabled = true; ini.disabled = true; msg("Este navegador no permite la transcripción por voz. Use Chrome o Edge."); return; }
   ok.addEventListener("change", function () { ini.disabled = !ok.checked; });
@@ -73,5 +155,5 @@
   bTodo.addEventListener("click", function () { agrega(false); });
   bPac.addEventListener("click", function () { agrega(true); });
   limpiar.addEventListener("click", function () { lineas = []; interino = null; pinta(); msg(""); });
-  window.addEventListener("pagehide", function () { escuchando = false; if (rec) { try { rec.abort(); } catch (x) { /* nada */ } } });
+  window.addEventListener("pagehide", function () { escuchando = false; vozDetiene(); if (rec) { try { rec.abort(); } catch (x) { /* nada */ } } });
 })();
