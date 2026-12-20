@@ -605,3 +605,37 @@
     var box = sel.parentElement.querySelector("[data-motivo-nuevo]"); if (box) box.hidden = sel.value !== "nuevo";
   });
 })();
+
+/* Finalizar atención: mensaje central «Validando datos obligatorios…» y, si faltan datos, lista de chequeo emergente. */
+(function () {
+  var ver = null, desde = 0;
+  function quitarValidando() {
+    if (!ver) return; var v = ver; ver = null;
+    var espera = Math.max(0, 800 - (Date.now() - desde));
+    setTimeout(function () { try { v.close(); } catch (x) { } v.remove(); abrirAuto(); }, espera);
+  }
+  document.addEventListener("submit", function (e) {
+    var b = e.submitter; if (!b || b.name !== "Accion" || b.value !== "finalizar" || e.defaultPrevented) return;
+    if (ver) return;
+    ver = document.createElement("dialog"); ver.className = "orl-modal orl-validando"; ver.setAttribute("role", "status"); ver.setAttribute("aria-live", "polite");
+    ver.innerHTML = '<div class="orl-validando-spin" aria-hidden="true"></div><p class="h5 mb-0">Validando datos obligatorios…</p>';
+    ver.addEventListener("cancel", function (ev) { ev.preventDefault(); });
+    document.body.appendChild(ver); desde = Date.now();
+    if (ver.showModal) ver.showModal(); else ver.setAttribute("open", "");
+    setTimeout(quitarValidando, 20000);
+  });
+  function abrirAuto() {
+    var d = document.querySelector("dialog[data-autoabrir]:not([data-abierto])"); if (!d || ver) return;
+    d.setAttribute("data-abierto", "1");
+    function ir() { if (window.orlMostrarSeccion) window.orlMostrarSeccion(d.dataset.primera); var s = document.getElementById(d.dataset.primera); if (s) s.scrollIntoView({ block: "start" }); }
+    d.addEventListener("close", ir);
+    Array.prototype.forEach.call(d.querySelectorAll("[data-cerrar-modal]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute("href").split("#")[1]; d.close(); }); });
+    if (d.showModal && !d.open) d.showModal();
+  }
+  function alCargar() { if (ver) quitarValidando(); else abrirAuto(); }
+  document.addEventListener("DOMContentLoaded", alCargar);
+  document.addEventListener("enhancedload", alCargar);
+  function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", alCargar); else setTimeout(enganchar, 300); }
+  enganchar();
+  if (document.readyState !== "loading") alCargar();
+})();

@@ -301,17 +301,6 @@
   actualizar();
 }());
 
-// «Falta para finalizar»: ventana emergente; al cerrarla se lleva a la primera sección que falta.
-(function () {
-  var d = document.getElementById('orl-faltan');
-  if (!d || d.dataset.orlInit) return; d.dataset.orlInit = '1';
-  function ir() { if (window.orlMostrarSeccion) window.orlMostrarSeccion(d.dataset.primera); var s = document.getElementById(d.dataset.primera); if (s) s.scrollIntoView({ block: 'start' }); }
-  d.addEventListener('close', ir);
-  Array.prototype.forEach.call(d.querySelectorAll('[data-cerrar-modal]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute('href').split('#')[1]; d.close(); }); });
-  if (d.showModal && !d.open) d.showModal();
-}());
-
-
 // Texto clínico: lo escrito en MAYÚSCULAS se pasa a minúsculas (con inicial de oración) al salir del campo, y el navegador subraya los errores de escritura (spellcheck en español).
 (function () {
   var campos = document.querySelectorAll('textarea[data-texto-clinico]');

@@ -948,7 +948,6 @@ html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px s
   html:not(.orl-sin-anim) .orl-kpis .orl-kpi:nth-child(4) { animation-delay: .23s; }
   html:not(.orl-sin-anim) .orl-kpis .orl-kpi:nth-child(5) { animation-delay: .30s; }
   html:not(.orl-sin-anim) .orl-kpis .orl-kpi:nth-child(n+6) { animation-delay: .37s; }
-  html:not(.orl-sin-anim) .orl-dashboard-actions, html:not(.orl-sin-anim) .orl-dash-grid > .orl-card { animation: orl-kpi-entra .6s cubic-bezier(.2,.7,.2,1) .25s backwards; }
   .orl-kpi-link::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform:translateX(-120%); }
   .orl-kpi-link:hover::after { transform:translateX(120%); transition:transform .7s ease; }
   .orl-kpi-link .orl-kpi-ico { transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
@@ -1357,3 +1356,21 @@ dialog.orl-dialogo:not(:has(> form:only-child)) > form { padding:0; }
 dialog.orl-dialogo:not(:has(> form:only-child)) > h2, dialog.orl-dialogo:not(:has(> form:only-child)) > h3 { margin:0 0 .5rem; color:var(--orl-primario-oscuro, #0b3a52); }
 dialog.orl-dialogo.orl-dialogo-md { width:min(36rem, 94vw); }
 dialog.orl-dialogo .orl-dialogo-acc { justify-content:flex-end; margin-top:1.1rem; padding-top:1rem; border-top:1px solid #e1e8ef; }
+
+dialog.orl-validando { text-align:center; border:0; padding:1.75rem 2.5rem; min-width:16rem; }
+.orl-validando-spin { width:2.5rem; height:2.5rem; margin:0 auto 1rem; border:4px solid #cfe0ee; border-top-color:#0b5c8f; border-radius:50%; animation:orl-giro .8s linear infinite; }
+@keyframes orl-giro { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orl-validando-spin { animation-duration:2.5s; } }
+ul.orl-chequeo { list-style:none; padding:0; margin:0 0 1rem; }
+ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .6rem; border-radius:.4rem; background:#fdf1ef; margin:.3rem 0; }
+.orl-chequeo-x { color:#b42318; font-weight:700; font-size:1.2rem; }
+
+.orl-at-index a.orl-sec-pend { border-left:.35rem solid #d97706; background:#fff6e5; }
+.orl-at-index a.orl-sec-ok { border-left:.35rem solid #15803d; background:#e9f7ee; }
+.orl-sec-marca { margin-left:auto; font-weight:700; }
+.orl-sec-pend .orl-sec-marca { color:#b45309; }
+.orl-sec-ok .orl-sec-marca { color:#15803d; }
+.orl-leyenda { display:flex; flex-wrap:wrap; gap:.35rem; }
+.orl-chip { display:inline-block; padding:.1rem .5rem; border-radius:1rem; font-size:.75rem; font-weight:600; }
+.orl-chip-pend { background:#fff6e5; color:#b45309; border:1px solid #d97706; }
+.orl-chip-ok { background:#e9f7ee; color:#15803d; border:1px solid #15803d; }
