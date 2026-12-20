@@ -12,6 +12,17 @@
   var etiqueta = { paciente: "Paciente", medico: "Médico" };
   var lineas = [], rec = null, escuchando = false, interino = null;
   function msg(t) { estado.textContent = t || ""; }
+  var alt = document.getElementById("orl-dic-alt");
+  function pintaAlt() {
+    if (!alt) return; var r = rol();
+    alt.className = "orl-dic-alt orl-dic-alt-" + r;
+    alt.querySelector(".orl-dic-alt-txt").textContent = r === "paciente" ? "Habla el paciente · toque para pasar al médico" : "Habla el médico · toque para pasar al paciente";
+  }
+  if (alt) alt.addEventListener("click", function () {
+    var objetivo = rol() === "paciente" ? "medico" : "paciente", rb = root.querySelector("input[name=orl-dic-rol][value=" + objetivo + "]");
+    if (rb) { rb.checked = true; pintaAlt(); }
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("input[name=orl-dic-rol]"), function (r) { r.addEventListener("change", pintaAlt); });
   function rol() { var r = root.querySelector("input[name=orl-dic-rol]:checked"); return r ? r.value : "paciente"; }
   function hayTexto() { return lineas.some(function (l) { return l.texto.trim(); }); }
   function pinta() {
