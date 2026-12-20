@@ -1391,3 +1391,9 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 .orl-orden .orl-asa { position:absolute; left:.35rem; top:.55rem; z-index:2; cursor:grab; color:#5a7a8c; font-size:1.2rem; line-height:1; padding:.15rem .3rem; user-select:none; }
 .orl-orden .orl-card { padding-left:2.2rem; }
 .orl-orden-arrastrando { opacity:.45; }
+.orl-popup-pacientes { width:min(34rem, 94vw); max-height:88vh; overflow:auto; }
+.orl-popup-pacientes .orl-pac-resultados { max-height:50vh; overflow:auto; }
+.orl-llam { display:inline-block; font-size:.78rem; font-weight:700; padding:.15rem .5rem; border-radius:999px; border:1px solid transparent; }
+.orl-llam-1 { background:#d9f2ee; color:#0b5d52; border-color:#9ad6cc; }
+.orl-llam-2 { background:#fff0c9; color:#7a5200; border-color:#f0cf7a; }
+.orl-llam-3 { background:#c62828; color:#fff; border-color:#8e1b1b; }
