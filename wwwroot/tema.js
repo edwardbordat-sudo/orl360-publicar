@@ -652,3 +652,22 @@
   document.addEventListener("DOMContentLoaded", irAlRol);
   window.addEventListener("load", function () { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancedload", irAlRol); });
 })();
+
+// Reordenar secciones con el ratón: sólo se puede arrastrar desde el asa ⠿ (así los campos de texto siguen seleccionables)
+(function () {
+  document.addEventListener('mousedown', function (e) {
+    var asa = e.target.closest && e.target.closest('.orl-asa');
+    var caja = asa && asa.closest('.orl-orden');
+    if (caja) caja.setAttribute('draggable', 'true');
+  });
+  document.addEventListener('dragstart', function (e) {
+    var caja = e.target.closest && e.target.closest('.orl-orden');
+    if (caja && e.dataTransfer) { e.dataTransfer.setData('text/plain', caja.getAttribute('data-seccion') || ''); e.dataTransfer.effectAllowed = 'move'; }
+  });
+  document.addEventListener('dragend', function () {
+    document.querySelectorAll('.orl-orden[draggable]').forEach(function (c) { c.removeAttribute('draggable'); });
+  });
+  document.addEventListener('mouseup', function () {
+    document.querySelectorAll('.orl-orden[draggable]').forEach(function (c) { c.removeAttribute('draggable'); });
+  });
+})();
