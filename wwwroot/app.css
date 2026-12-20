@@ -1381,3 +1381,7 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 .orl-dic-alt-medico { background:#1d4ed8; }
 .orl-dic-alt-ico { font-size:1.6rem; line-height:1; }
 .orl-dic-voz { border:1px dashed var(--orl-borde, #b9c7d6); border-radius:.6rem; padding:.5rem .7rem; }
+
+/* Ventana emergente de resultado (páginas interactivas de administración) */
+.orl-popup-fondo { position:fixed; inset:0; z-index:1080; display:flex; align-items:center; justify-content:center; background:rgba(10,30,50,.55); padding:1rem; }
+.orl-popup { background:#fff; color:#0f172a; border-radius:.75rem; padding:1.25rem 1.5rem; max-width:min(34rem, 94vw); box-shadow:0 1rem 3rem rgba(0,0,0,.35); }
