@@ -64,6 +64,19 @@
     if (voz.stream) voz.stream.getTracks().forEach(function (t) { t.stop(); }); voz.stream = null;
     if (voz.ctx) { try { voz.ctx.close(); } catch (x) { /* nada */ } } voz.ctx = null; voz.muestras = [];
   }
+  // La voz del médico se guarda en su cuenta (solo un número, el tono medio en Hz): la reconoce desde cualquier equipo. La del paciente se calibra en cada atención.
+  var tokenIn = root.closest("form") && root.closest("form").querySelector("input[name=__RequestVerificationToken]"), urlTono = new URL("dictado/voz-medico", document.baseURI).href;
+  function guardaTono(hz) {
+    if (!tokenIn) return;
+    fetch(urlTono + (hz ? "?hz=" + hz.toFixed(1) : ""), { method: "POST", credentials: "same-origin", headers: { "RequestVerificationToken": tokenIn.value } })
+      .then(function (r) { if (!r.ok) calEst.textContent += " (no se pudo guardar en su cuenta)"; }).catch(function () { calEst.textContent += " (no se pudo guardar en su cuenta)"; });
+  }
+  var gm = parseFloat(root.getAttribute("data-tono-medico")); if (gm > 60 && gm < 450) voz.calib.medico = gm;
+  function resumenCalib() {
+    var partes = []; if (voz.calib.medico) partes.push("médico ≈ " + Math.round(voz.calib.medico) + " Hz (guardada en su cuenta)"); if (voz.calib.paciente) partes.push("paciente ≈ " + Math.round(voz.calib.paciente) + " Hz");
+    return partes.length ? "Voces calibradas: " + partes.join(" · ") + "." : "";
+  }
+  if (calEst && voz.calib.medico) calEst.textContent = resumenCalib() + " Calibre al paciente para mayor precisión.";
   function calibrado() { return !!(voz.calib.medico || voz.calib.paciente); }
   function clasifica(f) {
     var m = voz.calib.medico, p = voz.calib.paciente; if (!f) return null;
@@ -96,11 +109,12 @@
     var q = voz.calibrando; voz.calibrando = null;
     var fs = voz.muestras.map(function (x) { return x.f; });
     if (fs.length < 15) { calEst.textContent = "No se oyó suficiente voz: acérquese al micrófono y repita."; }
-    else { voz.calib[q] = mediana(fs); }
-    var partes = []; if (voz.calib.medico) partes.push("médico ≈ " + Math.round(voz.calib.medico) + " Hz"); if (voz.calib.paciente) partes.push("paciente ≈ " + Math.round(voz.calib.paciente) + " Hz");
-    if (partes.length) calEst.textContent = "Voces calibradas: " + partes.join(" · ") + ".";
+    else { voz.calib[q] = mediana(fs); if (q === "medico") guardaTono(voz.calib.medico); }
+    if (voz.calib.medico || voz.calib.paciente) calEst.textContent = resumenCalib();
     if (!escuchando && !voz.calibrando) vozDetiene();
   }
+  var olvida = document.getElementById("orl-dic-olvidar");
+  if (olvida) olvida.addEventListener("click", function () { voz.calib.medico = null; guardaTono(null); calEst.textContent = "Se borró la calibración del médico de su cuenta."; });
   if (calMed) calMed.addEventListener("click", function () { calibra("medico"); });
   if (calPac) calPac.addEventListener("click", function () { calibra("paciente"); });
   function rol() { var r = root.querySelector("input[name=orl-dic-rol]:checked"); return r ? r.value : "paciente"; }

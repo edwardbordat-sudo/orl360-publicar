@@ -639,3 +639,16 @@
   enganchar();
   if (document.readyState !== "loading") alCargar();
 })();
+
+/* Tras guardar los permisos de un rol, la página se queda en ese rol (abierto y a la vista). */
+(function () {
+  "use strict";
+  function irAlRol() {
+    var d = document.querySelector("details[data-recien='1']");
+    if (!d) return;
+    d.open = true;
+    setTimeout(function () { d.scrollIntoView({ block: "start" }); }, 0);
+  }
+  document.addEventListener("DOMContentLoaded", irAlRol);
+  window.addEventListener("load", function () { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancedload", irAlRol); });
+})();
