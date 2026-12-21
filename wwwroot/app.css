@@ -1411,3 +1411,8 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 .orl-todos-det > summary::-webkit-details-marker { display:none; }
 .orl-todos-det .orl-todos-btn::before { content:"Reducir ▴"; }
 .orl-todos-det:not([open]) .orl-todos-btn::before { content:"Mostrar ▾"; }
+
+/* Secciones plegables con cabecera de lista (Atenciones): cerradas, sin línea ni espacio sobrante */
+details.orl-plegable > summary.orl-lista-cab { min-height:2.4rem; }
+details.orl-plegable:not([open]) > summary.orl-lista-cab { border-bottom:0; margin-bottom:0; padding-bottom:0; }
+details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; }

@@ -671,3 +671,17 @@
     document.querySelectorAll('.orl-orden[draggable]').forEach(function (c) { c.removeAttribute('draggable'); });
   });
 })();
+
+/* Botón que muestra u oculta un <details>: [data-alternar-det="#id"] con data-txt-abierto / data-txt-cerrado. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-alternar-det]"); if (!b) return;
+  var d = document.querySelector(b.getAttribute("data-alternar-det")); if (!d) return;
+  d.open = !d.open;
+  b.textContent = d.open ? b.getAttribute("data-txt-abierto") : b.getAttribute("data-txt-cerrado");
+  if (d.open) d.scrollIntoView({ block: "nearest" });
+});
+document.addEventListener("toggle", function (e) {
+  var d = e.target; if (!d || !d.id) return;
+  var b = document.querySelector('[data-alternar-det="#' + d.id + '"]'); if (!b) return;
+  b.textContent = d.open ? b.getAttribute("data-txt-abierto") : b.getAttribute("data-txt-cerrado");
+}, true);
