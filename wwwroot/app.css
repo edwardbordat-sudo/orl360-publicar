@@ -1397,3 +1397,17 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 .orl-llam-1 { background:#d9f2ee; color:#0b5d52; border-color:#9ad6cc; }
 .orl-llam-2 { background:#fff0c9; color:#7a5200; border-color:#f0cf7a; }
 .orl-llam-3 { background:#c62828; color:#fff; border-color:#8e1b1b; }
+/* Mi agenda: una fila de color pastel por estado de la cita */
+.table > tbody > tr.orl-ma-pendiente > * { --bs-table-bg:#e3eefb; }
+.table > tbody > tr.orl-ma-sala > * { --bs-table-bg:#fff4cf; }
+.table > tbody > tr.orl-ma-llamado > * { --bs-table-bg:#ffe3c2; }
+.table > tbody > tr.orl-ma-atencion > * { --bs-table-bg:#e8dcf7; }
+.table > tbody > tr.orl-ma-atendida > * { --bs-table-bg:#dcf3e2; }
+.table > tbody > tr.orl-ma-incumplida > * { --bs-table-bg:#fbdede; }
+.table > tbody > tr.orl-ma-libre > * { --bs-table-bg:#f3f6f9; }
+.table > tbody > tr.orl-ma-nodisp > * { --bs-table-bg:#e9ecef; }
+#nuevo-paciente { max-height:92vh; overflow:auto; }
+.orl-todos-det > summary { list-style:none; cursor:pointer; display:flex; align-items:center; margin-bottom:.5rem; }
+.orl-todos-det > summary::-webkit-details-marker { display:none; }
+.orl-todos-det .orl-todos-btn::before { content:"Reducir ▴"; }
+.orl-todos-det:not([open]) .orl-todos-btn::before { content:"Mostrar ▾"; }
