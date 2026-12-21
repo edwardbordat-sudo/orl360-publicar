@@ -1450,3 +1450,8 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 /* Estrella de novedades: roja y rellena solo mientras haya una versión sin ver; al consultarla vuelve a su color natural */
 [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#d92d4b; stroke:#d92d4b; }
 html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#fff; stroke:#fff; }
+
+/* Secciones de Atenciones: verde claro suave (misma familia del banner y del ingreso) */
+details.orl-sec-verde { background:linear-gradient(135deg,#e3f3ee 0%,#d3ece6 100%); border:1px solid #b6dcd3; }
+details.orl-sec-verde > summary.orl-lista-cab { border-bottom-color:#a9d2c8; }
+html.orl-contraste details.orl-sec-verde { background:#fff; border:2px solid #000; }
