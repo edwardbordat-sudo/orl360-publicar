@@ -1438,10 +1438,6 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 @media (prefers-reduced-motion: reduce) { .orl-campana-suena svg { animation:none; } }
 @media (max-width: 640px) { .orl-campana-panel, .orl-campana-ancho { position:fixed; left:.5rem; right:.5rem; top:4.2rem; width:auto; max-width:none; } }
 
-/* Botón «Nuevo paciente» sobre la cabecera verde: verde brillante con texto blanco */
-.orl-page-head .btn.orl-btn-nuevo { background:linear-gradient(145deg,#43c48a,#188a5b); border:1px solid #bff0d9; color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-.orl-page-head .btn.orl-btn-nuevo:hover, .orl-page-head .btn.orl-btn-nuevo:focus-visible { background:linear-gradient(145deg,#4fd297,#1f9a68); color:#fff; }
-html.orl-contraste .orl-page-head .btn.orl-btn-nuevo { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
 
 /* Aviso «Cerrando sesión…» */
 .orl-saliendo { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; background:rgba(11,34,56,.72); }
