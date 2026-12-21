@@ -1439,13 +1439,22 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 @media (max-width: 640px) { .orl-campana-panel, .orl-campana-ancho { position:fixed; left:.5rem; right:.5rem; top:4.2rem; width:auto; max-width:none; } }
 
 
-/* Aviso «Cerrando sesión…» */
-.orl-saliendo { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; background:rgba(11,34,56,.72); }
-.orl-saliendo-caja { display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:1.6rem 2.2rem; background:#fff; color:#0b2038; border-radius:1rem; box-shadow:0 12px 36px rgba(0,0,0,.35); text-align:center; }
+/* Aviso «Cerrando sesión…»: fondo verde con degradado animado y destellos suaves */
+.orl-saliendo { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  background:linear-gradient(120deg,#0b2238,#0f4a5c,#0f6d72,#188a5b,#0f6d72,#0f4a5c); background-size:300% 300%; animation:orl-fondo-sale 6s ease infinite; }
+.orl-saliendo::before, .orl-saliendo::after { content:""; position:absolute; width:46vmax; height:46vmax; border-radius:50%; background:radial-gradient(circle, rgba(167,243,208,.38), rgba(167,243,208,0) 65%); animation:orl-flota 7s ease-in-out infinite; }
+.orl-saliendo::before { left:-14vmax; top:-14vmax; }
+.orl-saliendo::after { right:-14vmax; bottom:-14vmax; animation-delay:-3.5s; }
+.orl-saliendo-caja { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:1.6rem 2.4rem; background:rgba(255,255,255,.96); color:#0b2038; border-radius:1rem; box-shadow:0 12px 36px rgba(0,0,0,.35); text-align:center; animation:orl-sube .5s ease both; }
 .orl-saliendo-caja strong { font-size:1.3rem; }
+.orl-saliendo-nombre { font-size:1.25rem; font-weight:800; color:var(--orl-primario, #0f6d72); }
+.orl-saliendo-nombre:empty { display:none; }
 .orl-saliendo-giro { width:2.2rem; height:2.2rem; border:4px solid #cfe3e1; border-top-color:var(--orl-accent, #0f6d72); border-radius:50%; animation:orl-giro .8s linear infinite; }
 @keyframes orl-giro { to { transform:rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .orl-saliendo-giro { animation:none; } }
+@keyframes orl-fondo-sale { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes orl-flota { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(6vmax,5vmax) scale(1.15); } }
+@keyframes orl-sube { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .orl-saliendo, .orl-saliendo::before, .orl-saliendo::after, .orl-saliendo-caja, .orl-saliendo-giro { animation:none; } }
 
 /* Estrella de novedades: roja y rellena solo mientras haya una versión sin ver; al consultarla vuelve a su color natural */
 [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#d92d4b; stroke:#d92d4b; }
@@ -1457,3 +1466,9 @@ details.orl-sec-verde > summary.orl-lista-cab { background:var(--orl-primario, #
 details.orl-sec-verde > summary.orl-lista-cab h2, details.orl-sec-verde > summary.orl-lista-cab::before { color:#fff; }
 details.orl-sec-verde > summary.orl-lista-cab .orl-contador { background:#fff; color:var(--orl-primario, #0f6d72); }
 html.orl-contraste details.orl-sec-verde > summary.orl-lista-cab { background:#000; background-image:none; }
+
+/* Botones de la barra de título (banner verde): todos con el mismo diseño de cristal en pastilla; al pasar el mouse se llenan de blanco */
+.orl-page-head .btn, .orl-banner .btn { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1.1rem; border-radius:999px; font-weight:600; color:#fff !important; background:rgba(255,255,255,.14) !important; border:1.5px solid rgba(255,255,255,.7) !important; box-shadow:0 2px 8px rgba(0,0,0,.18); transition:background .15s, color .15s, transform .15s; }
+.orl-page-head .btn:hover, .orl-page-head .btn:focus-visible, .orl-banner .btn:hover, .orl-banner .btn:focus-visible { background:#fff !important; color:var(--orl-primario, #0f6d72) !important; }
+.orl-page-head .btn.orl-btn-volver:hover, .orl-page-head .btn.orl-btn-volver:focus-visible { transform:translateX(-2px); }
+html.orl-contraste .orl-page-head .btn, html.orl-contraste .orl-banner .btn { background:#fff !important; color:#000 !important; border:2px solid #000 !important; box-shadow:none; }

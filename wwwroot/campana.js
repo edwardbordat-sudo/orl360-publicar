@@ -78,7 +78,8 @@ document.addEventListener("submit", function (e) {
   if (document.getElementById("orl-saliendo")) { e.preventDefault(); return; }
   e.preventDefault();                                                                  // el cierre real se envía tras 3 segundos de aviso
   var d = document.createElement("div"); d.id = "orl-saliendo"; d.className = "orl-saliendo"; d.setAttribute("role", "status"); d.setAttribute("aria-live", "polite");
-  d.innerHTML = '<div class="orl-saliendo-caja"><span class="orl-saliendo-giro" aria-hidden="true"></span><strong>Cerrando sesión…</strong><span>Guardando su salida de forma segura. Hasta pronto.</span></div>';
+  d.innerHTML = '<div class="orl-saliendo-caja"><span class="orl-saliendo-giro" aria-hidden="true"></span><strong>Cerrando sesión…</strong><span>Guardando su salida de forma segura. Hasta pronto,</span><span class="orl-saliendo-nombre"></span></div>';
+  d.querySelector(".orl-saliendo-nombre").textContent = (f.getAttribute("data-usuario") || "").trim();
   document.body.appendChild(d);
   setTimeout(function () { f.submit(); }, 3000);
 });
