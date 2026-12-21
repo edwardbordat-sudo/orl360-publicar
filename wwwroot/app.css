@@ -1416,3 +1416,24 @@ ul.orl-chequeo li { display:flex; gap:.6rem; align-items:center; padding:.4rem .
 details.orl-plegable > summary.orl-lista-cab { min-height:2.4rem; }
 details.orl-plegable:not([open]) > summary.orl-lista-cab { border-bottom:0; margin-bottom:0; padding-bottom:0; }
 details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; }
+
+/* Campanitas de la barra superior: notificaciones y novedades */
+.orl-campana { position:relative; }
+.orl-campana-btn { position:relative; padding-inline:.6rem; }
+.orl-campana-n { position:absolute; top:-.35rem; right:-.35rem; min-width:1.15rem; height:1.15rem; padding:0 .3rem; border-radius:999px; background:#c62f4b; color:#fff; font-size:.7rem; font-weight:700; line-height:1.15rem; text-align:center; }
+.orl-campana-punto { min-width:.7rem; width:.7rem; height:.7rem; padding:0; top:-.2rem; right:-.2rem; }
+.orl-campana-panel { position:absolute; right:0; top:110%; width:22rem; max-width:92vw; max-height:70vh; overflow:auto; background:#fff; color:var(--orl-ink, #1b2a3a); border:1px solid var(--orl-line); border-radius:.6rem; box-shadow:0 8px 24px rgba(0,0,0,.18); z-index:300; }
+.orl-campana-ancho { width:26rem; }
+.orl-campana-cab { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.55rem .8rem; border-bottom:1px solid var(--orl-line); position:sticky; top:0; background:#fff; }
+.orl-campana-lista { list-style:none; margin:0; padding:0; }
+.orl-campana-lista > li { padding:.55rem .8rem; border-bottom:1px solid var(--orl-line); }
+.orl-campana-lista > li:last-child { border-bottom:0; }
+.orl-campana-lista a { display:flex; flex-direction:column; gap:.1rem; color:inherit; text-decoration:none; }
+.orl-campana-lista a:hover strong { text-decoration:underline; }
+.orl-campana-vacia { color:#5b6b7b; text-align:center; }
+.orl-notif-nueva { background:#e7f4f3; border-left:4px solid var(--orl-accent); }
+.orl-nov-cambios { margin:.3rem 0 0; padding-left:1.1rem; font-size:.9rem; }
+@keyframes orl-suena { 0%,100% { transform:rotate(0); } 20% { transform:rotate(-14deg); } 40% { transform:rotate(12deg); } 60% { transform:rotate(-8deg); } 80% { transform:rotate(5deg); } }
+.orl-campana-suena svg { animation:orl-suena .8s ease 2; transform-origin:50% 10%; }
+@media (prefers-reduced-motion: reduce) { .orl-campana-suena svg { animation:none; } }
+@media (max-width: 640px) { .orl-campana-panel, .orl-campana-ancho { position:fixed; left:.5rem; right:.5rem; top:4.2rem; width:auto; max-width:none; } }
