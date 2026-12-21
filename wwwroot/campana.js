@@ -10,12 +10,27 @@
     if (s < 86400) return "hace " + Math.floor(s / 3600) + " h";
     return d.toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
   }
-  var timer = null, ultimoConteo = null;
+  var timer = null, ultimoConteo = null, audio = null;
+  /* Sonido corto de dos notas generado en el navegador (sin archivos). Los navegadores solo lo permiten después de que la persona haya hecho clic o tocado la página. */
+  function sonar() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      audio = audio || new AC(); if (audio.state === "suspended") audio.resume();
+      [[880, 0], [1175, 0.18]].forEach(function (nota) {
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + nota[1];
+        o.type = "sine"; o.frequency.value = nota[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.5);
+      });
+    } catch (e) { /* sin audio disponible */ }
+  }
+  document.addEventListener("click", function () { if (!audio) { try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); } catch (e) {} } }, { once: true });
   function raiz() { return document.querySelector("[data-notif]"); }
   function pintarConteo(n) {
     var b = document.querySelector("[data-notif-n]"); if (!b) return;
     b.textContent = n > 99 ? "99+" : String(n); b.hidden = n <= 0;
-    if (ultimoConteo !== null && n > ultimoConteo) { var btn = document.querySelector("[data-notif-btn]"); if (btn) { btn.classList.remove("orl-campana-suena"); void btn.offsetWidth; btn.classList.add("orl-campana-suena"); } }
+    var btn = document.querySelector("[data-notif-btn]"); if (btn) btn.classList.toggle("orl-campana-activa", n > 0);
+    if (ultimoConteo !== null && n > ultimoConteo) { if (btn) { btn.classList.remove("orl-campana-suena"); void btn.offsetWidth; btn.classList.add("orl-campana-suena"); } sonar(); }
     ultimoConteo = n;
   }
   async function cargar(conLista) {

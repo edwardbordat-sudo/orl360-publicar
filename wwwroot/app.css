@@ -1420,7 +1420,7 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 /* Campanitas de la barra superior: notificaciones y novedades */
 .orl-campana { position:relative; }
 .orl-campana-btn { position:relative; padding-inline:.6rem; }
-.orl-campana-n { position:absolute; top:-.35rem; right:-.35rem; min-width:1.15rem; height:1.15rem; padding:0 .3rem; border-radius:999px; background:#c62f4b; color:#fff; font-size:.7rem; font-weight:700; line-height:1.15rem; text-align:center; }
+.orl-campana-n { position:absolute; top:-.4rem; right:-.4rem; min-width:1.2rem; height:1.2rem; padding:0 .3rem; border-radius:999px; background:#fff; border:2px solid #188a5b; color:#0e7a4b; font-size:.7rem; font-weight:700; line-height:1.15rem; text-align:center; }
 .orl-campana-punto { min-width:.7rem; width:.7rem; height:.7rem; padding:0; top:-.2rem; right:-.2rem; }
 .orl-campana-panel { position:absolute; right:0; top:110%; width:22rem; max-width:92vw; max-height:70vh; overflow:auto; background:#fff; color:var(--orl-ink, #1b2a3a); border:1px solid var(--orl-line); border-radius:.6rem; box-shadow:0 8px 24px rgba(0,0,0,.18); z-index:300; }
 .orl-campana-ancho { width:26rem; }
@@ -1456,19 +1456,12 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 @keyframes orl-sube { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .orl-saliendo, .orl-saliendo::before, .orl-saliendo::after, .orl-saliendo-caja, .orl-saliendo-giro { animation:none; } }
 
-/* Estrella de novedades: roja y rellena solo mientras haya una versión sin ver; al consultarla vuelve a su color natural */
-[data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#d92d4b; stroke:#d92d4b; }
-html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#fff; stroke:#fff; }
-
-/* Secciones de Atenciones: la barra del título lleva el color de los botones (verde petróleo) con texto blanco */
-details.orl-sec-verde { overflow:hidden; }
-details.orl-sec-verde > summary.orl-lista-cab { background:var(--orl-primario, #0f6d72); background-image:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); color:#fff; border-bottom:0; border-radius:.6rem; padding:.55rem .9rem; margin-bottom:.6rem; }
-details.orl-sec-verde > summary.orl-lista-cab h2, details.orl-sec-verde > summary.orl-lista-cab::before { color:#fff; }
-details.orl-sec-verde > summary.orl-lista-cab .orl-contador { background:#fff; color:var(--orl-primario, #0f6d72); }
-html.orl-contraste details.orl-sec-verde > summary.orl-lista-cab { background:#000; background-image:none; }
-
-/* Botones de la barra de título (banner verde): todos con el mismo diseño de cristal en pastilla; al pasar el mouse se llenan de blanco */
-.orl-page-head .btn, .orl-banner .btn { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1.1rem; border-radius:999px; font-weight:600; color:#fff !important; background:rgba(255,255,255,.14) !important; border:1.5px solid rgba(255,255,255,.7) !important; box-shadow:0 2px 8px rgba(0,0,0,.18); transition:background .15s, color .15s, transform .15s; }
-.orl-page-head .btn:hover, .orl-page-head .btn:focus-visible, .orl-banner .btn:hover, .orl-banner .btn:focus-visible { background:#fff !important; color:var(--orl-primario, #0f6d72) !important; }
-.orl-page-head .btn.orl-btn-volver:hover, .orl-page-head .btn.orl-btn-volver:focus-visible { transform:translateX(-2px); }
-html.orl-contraste .orl-page-head .btn, html.orl-contraste .orl-banner .btn { background:#fff !important; color:#000 !important; border:2px solid #000 !important; box-shadow:none; }
+/* Campanas con avisos: fondo verde vibrante, latido luminoso e icono que se mueve. Sin avisos quedan en su color natural. */
+.orl-campana-btn.orl-campana-activa, [data-nov-btn]:has([data-nov-n]:not([hidden])) { background:linear-gradient(145deg,#43c48a,#188a5b) !important; border-color:#188a5b !important; color:#fff !important; animation:orl-latido 1.8s ease-out infinite; }
+.orl-campana-btn.orl-campana-activa svg { animation:orl-timbre 3.2s ease-in-out infinite; transform-origin:50% 10%; }
+[data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#fff; stroke:#fff; animation:orl-brilla 2.2s ease-in-out infinite; }
+@keyframes orl-timbre { 0%,30%,100% { transform:rotate(0); } 4% { transform:rotate(-16deg); } 8% { transform:rotate(14deg); } 12% { transform:rotate(-10deg); } 16% { transform:rotate(8deg); } 20% { transform:rotate(-4deg); } 24% { transform:rotate(2deg); } }
+@keyframes orl-latido { 0% { box-shadow:0 0 0 0 rgba(67,196,138,.7); } 70% { box-shadow:0 0 0 .7rem rgba(67,196,138,0); } 100% { box-shadow:0 0 0 0 rgba(67,196,138,0); } }
+@keyframes orl-brilla { 0%,100% { transform:scale(1) rotate(0); } 50% { transform:scale(1.18) rotate(18deg); } }
+html.orl-contraste .orl-campana-btn.orl-campana-activa, html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) { background:#000 !important; border-color:#000 !important; }
+@media (prefers-reduced-motion: reduce) { .orl-campana-btn.orl-campana-activa, .orl-campana-btn.orl-campana-activa svg, [data-nov-btn]:has([data-nov-n]:not([hidden])), [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { animation:none; } }
