@@ -1451,7 +1451,9 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#d92d4b; stroke:#d92d4b; }
 html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#fff; stroke:#fff; }
 
-/* Secciones de Atenciones: verde claro suave (misma familia del banner y del ingreso) */
-details.orl-sec-verde { background:linear-gradient(135deg,#e3f3ee 0%,#d3ece6 100%); border:1px solid #b6dcd3; }
-details.orl-sec-verde > summary.orl-lista-cab { border-bottom-color:#a9d2c8; }
-html.orl-contraste details.orl-sec-verde { background:#fff; border:2px solid #000; }
+/* Secciones de Atenciones: la barra del título lleva el color de los botones (verde petróleo) con texto blanco */
+details.orl-sec-verde { overflow:hidden; }
+details.orl-sec-verde > summary.orl-lista-cab { background:var(--orl-primario, #0f6d72); background-image:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); color:#fff; border-bottom:0; border-radius:.6rem; padding:.55rem .9rem; margin-bottom:.6rem; }
+details.orl-sec-verde > summary.orl-lista-cab h2, details.orl-sec-verde > summary.orl-lista-cab::before { color:#fff; }
+details.orl-sec-verde > summary.orl-lista-cab .orl-contador { background:#fff; color:var(--orl-primario, #0f6d72); }
+html.orl-contraste details.orl-sec-verde > summary.orl-lista-cab { background:#000; background-image:none; }
