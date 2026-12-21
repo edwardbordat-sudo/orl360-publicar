@@ -1447,6 +1447,6 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 @keyframes orl-giro { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .orl-saliendo-giro { animation:none; } }
 
-/* Estrella de novedades: rellena en rojo */
-[data-nov-btn] svg { fill:#d92d4b; stroke:#d92d4b; }
-html.orl-contraste [data-nov-btn] svg { fill:#fff; stroke:#fff; }
+/* Estrella de novedades: roja y rellena solo mientras haya una versión sin ver; al consultarla vuelve a su color natural */
+[data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#d92d4b; stroke:#d92d4b; }
+html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { fill:#fff; stroke:#fff; }
