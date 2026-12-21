@@ -71,3 +71,13 @@
   enganchar();
   if (document.readyState !== "loading") iniciar();
 })();
+
+/* Cierre de sesión: mientras se cierra, un aviso a pantalla completa («Cerrando sesión…») hasta que llega la pantalla de ingreso con el mensaje de salida. */
+document.addEventListener("submit", function (e) {
+  var f = e.target; if (!f || !f.hasAttribute || !f.hasAttribute("data-saliendo") || e.defaultPrevented) return;
+  if (document.getElementById("orl-saliendo")) return;
+  var d = document.createElement("div"); d.id = "orl-saliendo"; d.className = "orl-saliendo"; d.setAttribute("role", "status"); d.setAttribute("aria-live", "polite");
+  d.innerHTML = '<div class="orl-saliendo-caja"><span class="orl-saliendo-giro" aria-hidden="true"></span><strong>Cerrando sesión…</strong><span>Guardando su salida de forma segura. Hasta pronto.</span></div>';
+  document.body.appendChild(d);
+});
+window.addEventListener("pageshow", function () { var d = document.getElementById("orl-saliendo"); if (d) d.remove(); });
