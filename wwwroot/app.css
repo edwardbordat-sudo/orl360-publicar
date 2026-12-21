@@ -1465,3 +1465,12 @@ details.orl-plegable > summary.orl-lista-cab .orl-contador { margin-left:.1rem; 
 @keyframes orl-brilla { 0%,100% { transform:scale(1) rotate(0); } 50% { transform:scale(1.18) rotate(18deg); } }
 html.orl-contraste .orl-campana-btn.orl-campana-activa, html.orl-contraste [data-nov-btn]:has([data-nov-n]:not([hidden])) { background:#000 !important; border-color:#000 !important; }
 @media (prefers-reduced-motion: reduce) { .orl-campana-btn.orl-campana-activa, .orl-campana-btn.orl-campana-activa svg, [data-nov-btn]:has([data-nov-n]:not([hidden])), [data-nov-btn]:has([data-nov-n]:not([hidden])) svg { animation:none; } }
+
+/* Aviso emergente de notificación: entra en remolino al centro y vuela en espiral hasta la campanita */
+.orl-notif-toast { position:fixed; z-index:2500; left:calc(50% - 11rem); top:26vh; width:22rem; max-width:92vw; display:flex; align-items:center; gap:.8rem; padding:.9rem 1.1rem; border-radius:1rem; text-decoration:none; color:#fff !important;
+  background:linear-gradient(145deg,#2fae78,#0f6d72); border:2px solid rgba(255,255,255,.8); box-shadow:0 14px 40px rgba(0,0,0,.4), 0 0 0 .5rem rgba(67,196,138,.25); }
+.orl-notif-toast-ico { display:inline-flex; align-items:center; justify-content:center; width:2.8rem; height:2.8rem; flex:none; border-radius:50%; background:rgba(255,255,255,.2); }
+.orl-notif-toast-txt { display:flex; flex-direction:column; min-width:0; }
+.orl-notif-toast-txt strong { font-size:1.05rem; }
+.orl-notif-toast-txt > span { font-size:.92rem; opacity:.95; overflow-wrap:anywhere; }
+html.orl-contraste .orl-notif-toast { background:#000; border-color:#fff; }
