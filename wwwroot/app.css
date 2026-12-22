@@ -1474,3 +1474,26 @@ html.orl-contraste .orl-campana-btn.orl-campana-activa, html.orl-contraste [data
 .orl-notif-toast-txt strong { font-size:1.05rem; }
 .orl-notif-toast-txt > span { font-size:.92rem; opacity:.95; overflow-wrap:anywhere; }
 html.orl-contraste .orl-notif-toast { background:#000; border-color:#fff; }
+
+/* «Volver al inicio» sobre el fondo claro (fuera del banner): misma pastilla con flecha, en verde petróleo */
+.btn.orl-btn-volver { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1.1rem; border-radius:999px; font-weight:600; color:var(--orl-primario, #0f6d72); background:#fff; border:1.5px solid var(--orl-primario, #0f6d72); box-shadow:0 2px 8px rgba(0,0,0,.12); transition:background .15s, color .15s, transform .15s; }
+.btn.orl-btn-volver:hover, .btn.orl-btn-volver:focus-visible { background:var(--orl-primario, #0f6d72); color:#fff; transform:translateX(-2px); }
+html.orl-contraste .btn.orl-btn-volver { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+
+/* Ingreso por especialidad: fondo degradado propio, bloque de presentación a la izquierda y la tarjeta al centro */
+.orl-auth-tema { position:relative; overflow:hidden; background:linear-gradient(135deg,var(--esp-a),var(--esp-b) 55%,var(--esp-c)); }
+.orl-auth-tema::before, .orl-auth-tema::after { content:""; position:absolute; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0) 65%); }
+.orl-auth-tema::before { width:46vmax; height:46vmax; right:-12vmax; top:-14vmax; animation:orl-flota 9s ease-in-out infinite; }
+.orl-auth-tema::after { width:38vmax; height:38vmax; left:-10vmax; bottom:-16vmax; animation:orl-flota 11s ease-in-out infinite reverse; }
+.orl-auth-tema > * { position:relative; z-index:1; }
+.orl-auth-hero { flex:1 1 0; display:none; flex-direction:column; justify-content:center; gap:1.1rem; padding:3rem 3rem 3rem 4rem; color:#fff; }
+.orl-auth-hero-marca { margin:0; font-size:clamp(2.2rem,4vw,3.6rem); font-weight:800; letter-spacing:.02em; line-height:1; }
+.orl-auth-hero-marca span { color:#fff; } .orl-auth-hero-marca small { display:block; margin-top:.3rem; font-size:.9rem; letter-spacing:.55em; font-weight:600; opacity:.85; }
+.orl-auth-hero-tit { margin:1.2rem 0 0; font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; line-height:1.15; color:#fff; }
+.orl-auth-hero-tit em { display:block; font-style:normal; color:var(--esp-c); filter:brightness(1.6) saturate(1.1); }
+.orl-auth-hero-frase { margin:0; max-width:26rem; font-size:1.1rem; font-style:italic; opacity:.92; }
+.orl-auth-hero-ico { list-style:none; display:flex; gap:.9rem; padding:0; margin:1rem 0 0; }
+.orl-auth-hero-ico li { display:inline-flex; align-items:center; justify-content:center; width:3.6rem; height:3.6rem; border-radius:50%; border:1.5px solid rgba(255,255,255,.65); background:rgba(255,255,255,.12); box-shadow:0 0 18px rgba(255,255,255,.18); }
+@media (min-width: 992px) { .orl-auth-tema .orl-auth-hero { display:flex; flex:0 1 38rem; } .orl-auth-tema .orl-auth-panel { flex:1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .orl-auth-tema::before, .orl-auth-tema::after { animation:none; } }
+html.orl-contraste .orl-auth-tema { background:#000; } html.orl-contraste .orl-auth-tema::before, html.orl-contraste .orl-auth-tema::after { display:none; }
