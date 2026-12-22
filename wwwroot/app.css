@@ -1497,3 +1497,16 @@ html.orl-contraste .btn.orl-btn-volver { background:#fff; color:#000; border:2px
 @media (min-width: 992px) { .orl-auth-tema .orl-auth-hero { display:flex; flex:0 1 38rem; } .orl-auth-tema .orl-auth-panel { flex:1 1 0; } }
 @media (prefers-reduced-motion: reduce) { .orl-auth-tema::before, .orl-auth-tema::after { animation:none; } }
 html.orl-contraste .orl-auth-tema { background:#000; } html.orl-contraste .orl-auth-tema::before, html.orl-contraste .orl-auth-tema::after { display:none; }
+
+/* ===== Botones: un solo diseño en toda la aplicación (pastilla, mismo peso, mismos tamaños y colores por variante) ===== */
+.btn:not(.btn-link):not(.btn-close):not(.orl-campana-btn) { --bs-btn-border-width:1.5px; --bs-btn-border-radius:999px; border-radius:999px; font-weight:600; letter-spacing:.005em; padding:.5rem 1.15rem; line-height:1.35; }
+.btn-sm:not(.btn-link) { padding:.32rem .9rem; font-size:.85rem; }
+.btn-lg:not(.btn-link) { padding:.7rem 1.6rem; font-size:1.05rem; }
+.btn-group > .btn:not(:first-child) { border-top-left-radius:0; border-bottom-left-radius:0; }
+.btn-group > .btn:not(:last-child) { border-top-right-radius:0; border-bottom-right-radius:0; }
+.btn-primary, .btn-success { --bs-btn-bg:var(--orl-primario); --bs-btn-border-color:var(--orl-primario); --bs-btn-color:#fff; --bs-btn-hover-bg:var(--orl-primario-hover, #0b5659); --bs-btn-hover-border-color:var(--orl-primario-hover, #0b5659); --bs-btn-hover-color:#fff; --bs-btn-active-bg:var(--orl-primario-hover, #0b5659); --bs-btn-active-border-color:var(--orl-primario-hover, #0b5659); --bs-btn-active-color:#fff; --bs-btn-disabled-bg:var(--orl-primario); --bs-btn-disabled-border-color:var(--orl-primario); }
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-light { --bs-btn-bg:#fff; --bs-btn-color:var(--orl-primario); --bs-btn-border-color:var(--orl-primario); --bs-btn-hover-bg:var(--orl-primario); --bs-btn-hover-color:#fff; --bs-btn-hover-border-color:var(--orl-primario); --bs-btn-active-bg:var(--orl-primario); --bs-btn-active-color:#fff; --bs-btn-active-border-color:var(--orl-primario); --bs-btn-disabled-color:var(--orl-primario); --bs-btn-disabled-border-color:var(--orl-primario); --bs-btn-disabled-bg:#fff; }
+.btn-danger { --bs-btn-bg:var(--orl-peligro); --bs-btn-border-color:var(--orl-peligro); --bs-btn-color:#fff; --bs-btn-hover-bg:#8f1d1d; --bs-btn-hover-border-color:#8f1d1d; --bs-btn-hover-color:#fff; }
+.btn-outline-danger { --bs-btn-bg:#fff; --bs-btn-color:var(--orl-peligro); --bs-btn-border-color:var(--orl-peligro); --bs-btn-hover-bg:var(--orl-peligro); --bs-btn-hover-color:#fff; --bs-btn-hover-border-color:var(--orl-peligro); }
+.btn-warning { --bs-btn-bg:#f2b13a; --bs-btn-border-color:#f2b13a; --bs-btn-color:#2b1d00; --bs-btn-hover-bg:#d99a1f; --bs-btn-hover-border-color:#d99a1f; --bs-btn-hover-color:#2b1d00; }
+html.orl-contraste .btn:not(.btn-link) { border-width:2px; }
