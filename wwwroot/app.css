@@ -1510,3 +1510,18 @@ html.orl-contraste .orl-auth-tema { background:#000; } html.orl-contraste .orl-a
 .btn-outline-danger { --bs-btn-bg:#fff; --bs-btn-color:var(--orl-peligro); --bs-btn-border-color:var(--orl-peligro); --bs-btn-hover-bg:var(--orl-peligro); --bs-btn-hover-color:#fff; --bs-btn-hover-border-color:var(--orl-peligro); }
 .btn-warning { --bs-btn-bg:#f2b13a; --bs-btn-border-color:#f2b13a; --bs-btn-color:#2b1d00; --bs-btn-hover-bg:#d99a1f; --bs-btn-hover-border-color:#d99a1f; --bs-btn-hover-color:#2b1d00; }
 html.orl-contraste .btn:not(.btn-link) { border-width:2px; }
+
+/* ---- Manual del usuario ---- */
+.orl-manual-grid { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; align-items: start; }
+.orl-manual-toc { position: sticky; top: .75rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .75rem; border: 1px solid var(--bs-border-color, #c3d6dc); border-radius: .5rem; background: #fff; }
+.orl-manual-toc a { display: block; padding: .3rem .5rem; border-radius: .35rem; text-decoration: none; color: inherit; }
+.orl-manual-toc a:hover, .orl-manual-toc a.activo { background: #e6f0f3; color: #0f4a5c; font-weight: 600; }
+.orl-manual-cap { padding: 1rem 0 1.5rem; border-bottom: 1px solid #dfe8eb; scroll-margin-top: 1rem; }
+.orl-manual-fig { margin: 0 0 1rem; }
+.orl-manual-fig svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.orl-manual-pasos { padding-left: 1.2rem; }
+.orl-manual-pasos li { margin-bottom: .4rem; }
+.orl-manual-pasos label { cursor: pointer; }
+.orl-manual-pasos input:checked + span { color: #6b7c85; text-decoration: line-through; }
+@media (max-width: 900px) { .orl-manual-grid { grid-template-columns: 1fr; } .orl-manual-toc { position: static; max-height: none; } }
+@media print { .orl-manual-toc, .orl-manual .btn, header, nav, .orl-sidebar { display: none !important; } .orl-manual-grid { display: block; } .orl-manual-cap { break-inside: avoid; } }
