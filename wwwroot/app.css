@@ -1588,3 +1588,34 @@ html body .orl-at-head .orl-at-estado { gap:.3rem .6rem; }
 html body .orl-at-head .orl-estado { font-size:.82rem; padding:.15rem .6rem; }
 html body .orl-at-head .orl-at-tiempo { margin:.1rem 0 0; color:#4a5966; display:flex; flex-wrap:wrap; gap:.1rem .5rem; }
 html body .orl-at-head .orl-at-tiempo strong { color:#1f3347; }
+
+/* ---- Login: efecto cristal con brillo azul (como la maqueta) ---- */
+html:not(.orl-contraste) body .orl-auth-card {
+  border-radius:1.9rem; border:1.5px solid rgba(120,215,255,.85);
+  background:linear-gradient(160deg, rgba(40,130,230,.42) 0%, rgba(10,60,150,.50) 55%, rgba(8,40,110,.55) 100%);
+  box-shadow:0 0 0 1px rgba(150,225,255,.25), 0 0 22px rgba(70,190,255,.55), 0 0 70px rgba(40,150,255,.40), inset 0 0 26px rgba(120,210,255,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter:blur(14px) saturate(1.35); -webkit-backdrop-filter:blur(14px) saturate(1.35);
+  animation:orl-brillo 5s ease-in-out infinite alternate;
+}
+@keyframes orl-brillo {
+  from { box-shadow:0 0 0 1px rgba(150,225,255,.25), 0 0 18px rgba(70,190,255,.45), 0 0 56px rgba(40,150,255,.32), inset 0 0 22px rgba(120,210,255,.18), inset 0 1px 0 rgba(255,255,255,.35); }
+  to   { box-shadow:0 0 0 1px rgba(150,225,255,.35), 0 0 30px rgba(90,205,255,.70), 0 0 90px rgba(40,150,255,.50), inset 0 0 32px rgba(120,210,255,.28), inset 0 1px 0 rgba(255,255,255,.4); }
+}
+@media (prefers-reduced-motion: reduce) { html:not(.orl-contraste) body .orl-auth-card { animation:none; } }
+html:not(.orl-contraste) body .orl-auth-card .form-control { background:rgba(255,255,255,.07); border:1.5px solid rgba(160,215,255,.7); border-radius:.8rem; }
+html:not(.orl-contraste) body .orl-auth-card .btn-primary { background:linear-gradient(180deg,#2B96FF,#0A7AF0); border:0; border-radius:.8rem; box-shadow:0 4px 16px rgba(30,140,255,.55); }
+html:not(.orl-contraste) body .orl-auth-card .btn-primary:hover { background:linear-gradient(180deg,#4AA8FF,#1E88F5); }
+
+/* Luz que recorre el borde del recuadro de ingreso */
+@property --orl-ang { syntax:"<angle>"; initial-value:0deg; inherits:false; }
+html:not(.orl-contraste) body .orl-auth-card { position:relative; }
+html:not(.orl-contraste) body .orl-auth-card::before {
+  content:""; position:absolute; inset:-2px; border-radius:inherit; padding:3px; pointer-events:none;
+  background:conic-gradient(from var(--orl-ang), rgba(120,215,255,0) 0deg, rgba(120,215,255,0) 215deg, rgba(120,215,255,.9) 290deg, #fff 345deg, rgba(120,215,255,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 6px rgba(140,220,255,.95)) drop-shadow(0 0 14px rgba(70,190,255,.8));
+  animation:orl-giro-luz 4.5s linear infinite;
+}
+@keyframes orl-giro-luz { to { --orl-ang:360deg; } }
+@media (prefers-reduced-motion: reduce) { html:not(.orl-contraste) body .orl-auth-card::before { animation:none; } }
