@@ -982,7 +982,7 @@ html.orl-contraste .orl-pac-etiqueta { background:#fff; color:#000; border:2px s
 .orl-tv-p-turno { opacity:.75; }
 .orl-tv-barra { display:flex; align-items:center; gap:1.5vw; }
 .orl-tv-btn { font-size:1.6vw; padding:.9vw 1.8vw; border-radius:1vw; border:0; background:#1fb59c; color:#04251f; font-weight:700; cursor:pointer; }
-.orl-tv-btn:hover { background:#2ad0b5; }
+.orl-tv-btn:hover { background:#3AA0FF; }
 .orl-tv-estado { opacity:.75; font-size:1.3vw; }
 .orl-tv-sonando .orl-tv-estado { opacity:.5; }
 @media (max-width: 800px) { .orl-tv { font-size:3.4vw; } .orl-tv-nombre { font-size:13vw; } .orl-tv-rotulo { font-size:5vw; } .orl-tv-turno { font-size:6vw; } .orl-tv-previos li { font-size:4.5vw; } .orl-tv-btn { font-size:4vw; padding:2vw 4vw; } .orl-tv-estado, .orl-tv-reloj, .orl-tv-marca small { font-size:3vw; } .orl-tv-marca { font-size:5vw; } .orl-tv-marca .orl-logo { width:9vw; height:9vw; font-size:5vw; } }
@@ -1315,21 +1315,21 @@ dialog.orl-dialogo.orl-dialogo-sm { width:min(28rem, 94vw); }
 /* Pantalla de ingreso oscura (fondo con bustos ORL): tarjeta de vidrio a la izquierda, sin tocar el modo de alto contraste */
 @media (min-width: 992px) { .orl-auth-card { width:28rem; } }
 @media (max-width: 991.98px) { .orl-auth-fondo { background-position:72% center; } }
-html:not(.orl-contraste) body .orl-auth-card { background:rgba(5,24,34,.66); border:1px solid rgba(45,212,191,.45); box-shadow:0 0 0 1px rgba(45,212,191,.12), 0 0 36px rgba(20,184,166,.22), 0 22px 60px rgba(0,0,0,.55); backdrop-filter:blur(10px) saturate(1.2); color:#e8f6f6; }
+html:not(.orl-contraste) body .orl-auth-card { background:rgba(5,24,34,.66); border:1px solid rgba(58,160,255,.45); box-shadow:0 0 0 1px rgba(58,160,255,.12), 0 0 36px rgba(20,184,166,.22), 0 22px 60px rgba(0,0,0,.55); backdrop-filter:blur(10px) saturate(1.2); color:#e8f6f6; }
 html:not(.orl-contraste) body .orl-auth-brand-top { color:#fff; }
-html:not(.orl-contraste) body .orl-auth-card .orl-logo-lg { background:linear-gradient(135deg,#14b8a6,#0070E0); }
-html:not(.orl-contraste) body .orl-auth-empresa span { background:transparent; color:#7ee7da; border:1px solid rgba(45,212,191,.55); letter-spacing:.06em; }
-html:not(.orl-contraste) body .orl-auth-claim { color:#b9d6dc; }
+html:not(.orl-contraste) body .orl-auth-card .orl-logo-lg { background:linear-gradient(135deg,#3AA0FF,#0058B4); }
+html:not(.orl-contraste) body .orl-auth-empresa span { background:transparent; color:#8CCBFF; border:1px solid rgba(58,160,255,.55); letter-spacing:.06em; }
+html:not(.orl-contraste) body .orl-auth-claim { color:#B9CDE6; }
 html:not(.orl-contraste) body .orl-auth-card .orl-login h1, html:not(.orl-contraste) body .orl-auth-card .orl-login h1.orl-banner { color:#fff; }
 html:not(.orl-contraste) body .orl-auth-card label, html:not(.orl-contraste) body .orl-auth-card .form-label, html:not(.orl-contraste) body .orl-auth-card .form-check-label { color:#e8f6f6; font-weight:600; }
 html:not(.orl-contraste) body .orl-auth-card .form-control { background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(190,225,230,.55); }
-html:not(.orl-contraste) body .orl-auth-card .form-control::placeholder { color:#8fb0b8; }
-html:not(.orl-contraste) body .orl-auth-card .form-control:focus { background:rgba(255,255,255,.1); border-color:#2dd4bf; box-shadow:0 0 0 3px rgba(45,212,191,.3); color:#fff; }
+html:not(.orl-contraste) body .orl-auth-card .form-control::placeholder { color:#8FA8CC; }
+html:not(.orl-contraste) body .orl-auth-card .form-control:focus { background:rgba(255,255,255,.1); border-color:#3AA0FF; box-shadow:0 0 0 3px rgba(58,160,255,.3); color:#fff; }
 html:not(.orl-contraste) body .orl-auth-card .btn-outline-secondary, html:not(.orl-contraste) body .orl-auth-card .btn-outline-primary { color:#e8f6f6; border-color:rgba(190,225,230,.55); background:transparent; }
-html:not(.orl-contraste) body .orl-auth-card .btn-primary { background:#0fb5a8; border-color:#0fb5a8; color:#fff; }
-html:not(.orl-contraste) body .orl-auth-card .btn-primary:hover { background:#14c9bb; border-color:#14c9bb; }
-html:not(.orl-contraste) body .orl-auth-card a, html:not(.orl-contraste) body .orl-auth-card .btn-link { color:#7ee7da; }
-html:not(.orl-contraste) body .orl-auth-card .text-muted, html:not(.orl-contraste) body .orl-auth-card .small { color:#a9c6cc !important; }
+html:not(.orl-contraste) body .orl-auth-card .btn-primary { background:#0A7AF0; border-color:#0A7AF0; color:#fff; }
+html:not(.orl-contraste) body .orl-auth-card .btn-primary:hover { background:#2B90FF; border-color:#2B90FF; }
+html:not(.orl-contraste) body .orl-auth-card a, html:not(.orl-contraste) body .orl-auth-card .btn-link { color:#8CCBFF; }
+html:not(.orl-contraste) body .orl-auth-card .text-muted, html:not(.orl-contraste) body .orl-auth-card .small { color:#A9BFDC !important; }
 
 /* Impresión de la historia y sus anexos de una vez: cada documento arranca en hoja nueva */
 .orl-paquete-sep { margin-top:1rem; }
