@@ -1629,3 +1629,14 @@ html body .orl-shell-top .orl-logo-oficial-top, html body .orl-top .orl-logo-ofi
 
 /* El fondo de pantalla ancha ya trae el logo grande a la izquierda: el del recuadro solo se ve en pantallas angostas */
 @media (min-width: 992px) { html body .orl-auth-fondo .orl-auth-brand-top, html body .orl-auth-fondo .orl-auth-points { display:none; } }
+
+/* Escuchar la consulta: opciones en una sola línea (se acomodan en varias solo si la pantalla es angosta) */
+.orl-dic-linea { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .9rem; border:1px dashed var(--orl-borde, #b9c7d6); border-radius:.6rem; padding:.45rem .7rem; }
+.orl-dic-linea .orl-dic-roles { margin:0; flex-wrap:nowrap; align-items:center; gap:.3rem .9rem; }
+.orl-dic-linea .orl-dic-leg { font-size:.9rem; font-weight:700; margin:0 .2rem 0 0; width:auto; float:none; padding:0; white-space:nowrap; }
+.orl-dic-linea .orl-dic-sep { width:1px; align-self:stretch; background:#cfd8e1; }
+.orl-dic-linea .orl-dic-auto { margin:0; display:inline-flex; align-items:center; gap:.4rem; padding-left:0; }
+.orl-dic-linea .orl-dic-auto .form-check-input { float:none; margin:0; }
+.orl-dic-linea .btn { white-space:nowrap; }
+@media (max-width:1100px) { .orl-dic-linea .orl-dic-roles { flex-wrap:wrap; } .orl-dic-linea .orl-dic-sep { display:none; } }
+.orl-dic-info > summary { cursor:pointer; color:var(--orl-accent); font-weight:600; }
