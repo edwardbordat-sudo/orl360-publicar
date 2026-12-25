@@ -1626,3 +1626,6 @@ html body .orl-auth-brand-top { margin-bottom:.9rem; }
 html body .orl-auth-brand-top .orl-logo-oficial { width:min(15rem,78%); filter:drop-shadow(0 2px 10px rgba(0,30,90,.45)); }
 html body .orl-shell-top .orl-logo-oficial-top, html body .orl-top .orl-logo-oficial-top { height:2.6rem; width:auto; max-width:9.5rem; flex:none; }
 @media (max-width:575.98px) { html body .orl-shell-top .orl-logo-oficial-top { height:2.1rem; max-width:7.5rem; } }
+
+/* El fondo de pantalla ancha ya trae el logo grande a la izquierda: el del recuadro solo se ve en pantallas angostas */
+@media (min-width: 992px) { html body .orl-auth-fondo .orl-auth-brand-top, html body .orl-auth-fondo .orl-auth-points { display:none; } }
