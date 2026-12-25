@@ -1525,3 +1525,11 @@ html.orl-contraste .btn:not(.btn-link) { border-width:2px; }
 .orl-manual-pasos input:checked + span { color: #6b7c85; text-decoration: line-through; }
 @media (max-width: 900px) { .orl-manual-grid { grid-template-columns: 1fr; } .orl-manual-toc { position: static; max-height: none; } }
 @media print { .orl-manual-toc, .orl-manual .btn, header, nav, .orl-sidebar { display: none !important; } .orl-manual-grid { display: block; } .orl-manual-cap { break-inside: avoid; } }
+
+/* Solicitudes sin horario (inicio): cuatro bloques (fecha, paciente, estado, acción); el botón no se encoge ni se recorta */
+.orl-dash-grid .orl-cita.orl-cita-sol { grid-template-columns:4.5rem minmax(0,1fr) auto auto; }
+.orl-cita-sol .orl-cita-acc .btn { white-space:nowrap; flex-shrink:0; }
+@media (max-width: 767.98px) {
+  .orl-dash-grid .orl-cita.orl-cita-sol { grid-template-columns:3.75rem minmax(0,1fr); }
+  .orl-dash-grid .orl-cita.orl-cita-sol > :nth-child(3), .orl-dash-grid .orl-cita.orl-cita-sol > :nth-child(4) { grid-column:2; justify-self:start; }
+}
