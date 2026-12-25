@@ -371,3 +371,16 @@
   window.addEventListener('resize', function () { Array.prototype.forEach.call(campos, ajustar); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) Array.prototype.forEach.call(campos, ajustar); });
 }());
+
+// Duración de la consulta en curso: se actualiza cada 30 s sin recargar la página
+(function () {
+  var el = document.getElementById('orl-duracion');
+  if (!el || el.getAttribute('data-fija') === '1') return;
+  var ini = Date.parse(el.getAttribute('data-inicio'));
+  if (isNaN(ini)) return;
+  function pintar() {
+    var m = Math.max(0, Math.floor((Date.now() - ini) / 60000));
+    el.textContent = m >= 60 ? Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2) + ' min' : m + ' min';
+  }
+  pintar(); setInterval(pintar, 30000);
+})();

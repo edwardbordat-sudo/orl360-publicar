@@ -2,7 +2,7 @@
 (function () {
   var tv = document.getElementById('tv'); if (!tv) return;
   var nombreEl = document.getElementById('tv-nombre'), turnoEl = document.getElementById('tv-turno'), consEl = document.getElementById('tv-consultorio'), previosEl = document.getElementById('tv-previos'), rotuloEl = document.getElementById('tv-rotulo');
-  var btn = document.getElementById('tv-activar'), estado = document.getElementById('tv-estado'), reloj = document.getElementById('tv-reloj');
+  var btn = document.getElementById('tv-activar'), llamadasEl = document.getElementById('tv-llamadas'), estado = document.getElementById('tv-estado'), reloj = document.getElementById('tv-reloj');
   var url = tv.dataset.datos, vistos = null, sonido = false, ctx = null, cola = [], hablando = false;
 
   function tictac() { var d = new Date(); reloj.textContent = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) + ' · ' + d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }); }
@@ -40,6 +40,7 @@
     nombreEl.textContent = c.nombre; turnoEl.textContent = 'Turno ' + c.turno + (enc ? ' · en atención' : '');
     if (rotuloEl) rotuloEl.textContent = enc ? 'Ya está en consultorio' : 'Llamando a';
     if (consEl) { consEl.textContent = c.consultorio ? 'Consultorio: ' + c.consultorio : ''; consEl.hidden = !c.consultorio; }
+    if (llamadasEl) { llamadasEl.textContent = 'Llamado ' + (c.llamadas || 1); llamadasEl.hidden = enc || !(c.llamadas > 0); }
   }
   function siguiente() {
     if (hablando || cola.length === 0) return; hablando = true;
@@ -62,15 +63,19 @@
       nuevos.forEach(function (c) { vistos[c.clave] = 1; cola.push(c); });
       if (nuevos.length) { pintar(lista); siguiente(); }
       else if (lista.length > 0 && !hablando && cola.length === 0) { mostrar(lista[0]); pintar(lista); }   // sin llamados nuevos: refleja el cambio de estado (p. ej. ya inició la atención)
-      else if (lista.length === 0) { nombreEl.textContent = '—'; turnoEl.textContent = 'Espere su llamado, por favor'; if (consEl) consEl.hidden = true; }
+      else if (lista.length === 0) { nombreEl.textContent = '—'; turnoEl.textContent = 'Espere su llamado, por favor'; if (consEl) consEl.hidden = true; if (llamadasEl) llamadasEl.hidden = true; }
     } catch (e) { /* se reintenta en el próximo ciclo */ }
   }
-  btn.addEventListener('click', function () {
-    sonido = true; pitar();
+  // Sonido y pantalla completa: el navegador solo los permite tras un gesto de la persona. Se intenta de inmediato (sirve si ya hubo un gesto en esta pestaña);
+  // si no, un aviso a toda la pantalla pide tocarla o pulsar cualquier tecla UNA vez, y desaparece.
+  function activar() {
+    if (sonido) return; sonido = true; pitar();
     try { if (window.speechSynthesis) { speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) { }
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () { });
-    btn.hidden = true; estado.textContent = 'Sonido activo. La pantalla nombrará a cada paciente que sea llamado.'; tv.classList.add('orl-tv-sonando');
-  });
+    btn.hidden = true; tv.classList.add('orl-tv-sonando');
+  }
+  ['click', 'touchend', 'keydown'].forEach(function (ev) { document.addEventListener(ev, activar, { once: false, passive: true }); });
+  if (navigator.userActivation && navigator.userActivation.hasBeenActive) activar(); else btn.hidden = false;
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () { /* carga de voces */ };
   refrescar(); setInterval(refrescar, 4000);
   if (window.signalR) {

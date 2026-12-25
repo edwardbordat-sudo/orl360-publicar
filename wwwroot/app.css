@@ -1205,10 +1205,10 @@ input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='
 .orl-pill-igual input:checked + span { background: #5b6b7b; border-color: #5b6b7b; }
 
 .orl-me-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-.orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
 .orl-me-hoy { min-width: 0; order: 1; }
 .orl-me-ref { min-width: 0; order: 2; background: #fff; border: 2px dashed var(--me-pizarra); border-radius: .75rem; padding: .75rem 1rem; }
-.orl-me[data-modo="control"] .orl-me-ref { order: 0; }
+.orl-me[data-modo="control"] .orl-me-ref { order: 2; }
 .orl-me[data-modo="primera"] .orl-me-ref { display: none; }
 @media (max-width: 900px) { .orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: 1fr; } .orl-me[data-modo="control"] .orl-me-ref { order: 2; } }
 .orl-me-ref > summary { cursor: pointer; font-weight: 700; color: var(--me-noche); }
@@ -1533,3 +1533,58 @@ html.orl-contraste .btn:not(.btn-link) { border-width:2px; }
   .orl-dash-grid .orl-cita.orl-cita-sol { grid-template-columns:3.75rem minmax(0,1fr); }
   .orl-dash-grid .orl-cita.orl-cita-sol > :nth-child(3), .orl-dash-grid .orl-cita.orl-cita-sol > :nth-child(4) { grid-column:2; justify-self:start; }
 }
+
+/* Pantalla de TV: sin botones; un aviso a toda la pantalla pide un toque para activar sonido y pantalla completa; contador de llamados */
+.orl-tv-barra, .orl-tv-salir { display:none !important; }
+.orl-tv-inicio { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; text-align:center; background:rgba(2,16,40,.82); color:#fff; cursor:pointer; }
+.orl-tv-inicio[hidden] { display:none; }
+.orl-tv-inicio p { font-size:3vw; font-weight:700; margin:0; }
+.orl-tv-inicio small { font-size:2vw; font-weight:400; opacity:.85; }
+.orl-tv-llamadas { margin:.6vw 0 0; font-size:2.4vw; font-weight:700; color:#8CCBFF; letter-spacing:.08em; text-transform:uppercase; }
+.orl-tv-llamadas[hidden] { display:none; }
+
+/* ---- Menú de secciones de la atención: lista simple, estado con un círculo, sección actual resaltada ---- */
+html body #consulta-secciones { padding:.9rem .6rem .7rem; }
+html body #consulta-secciones .orl-side-h { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:#5b6b7c; margin:0 .4rem .5rem; }
+html body #consulta-secciones .orl-leyenda { margin:0 .4rem .7rem; gap:.3rem .6rem; font-size:.75rem; color:#5b6b7c; }
+html body #consulta-secciones .orl-leyenda .orl-chip { background:none; border:0; padding:0; font-weight:500; color:inherit; display:inline-flex; align-items:center; gap:.3rem; }
+html body #consulta-secciones .orl-leyenda .orl-chip::before { content:""; width:.65rem; height:.65rem; border-radius:50%; display:inline-block; }
+html body #consulta-secciones .orl-leyenda .orl-chip-pend::before { border:2px solid #d97706; }
+html body #consulta-secciones .orl-leyenda .orl-chip-ok::before { background:#15803d; }
+html body #consulta-secciones ol { display:flex; flex-direction:column; gap:.1rem; margin:0; padding:0; list-style:none; }
+html body #consulta-secciones ol li { margin:0; }
+html body #consulta-secciones a, html body #consulta-secciones a.orl-sec-pend, html body #consulta-secciones a.orl-sec-ok {
+  display:flex; align-items:center; gap:.5rem; width:100%; min-height:2.6rem; padding:.45rem .7rem; border:0; border-radius:.6rem; background:transparent; box-shadow:none;
+  color:#1f3347; font-size:.95rem; font-weight:500; line-height:1.25; text-decoration:none; overflow-wrap:anywhere; }
+html body #consulta-secciones a:hover { background:#eef4fb; }
+html body #consulta-secciones a[aria-current="location"] { background:#e2efff; color:#0A3F8F; font-weight:700; box-shadow:inset 3px 0 #0070E0; }
+html body #consulta-secciones a[aria-current="location"]::before { content:none; }
+html body #consulta-secciones .orl-sec-txt { flex:1; }
+html body #consulta-secciones .orl-sec-marca { margin-left:auto; flex:none; width:1.25rem; height:1.25rem; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; line-height:1; }
+html body #consulta-secciones .orl-sec-pend .orl-sec-marca { border:2px solid #d97706; color:#d97706; font-size:.55rem; }
+html body #consulta-secciones .orl-sec-ok .orl-sec-marca { background:#15803d; color:#fff; }
+html body #consulta-secciones .orl-sec-n { margin-left:auto; min-width:1.25rem; height:1.25rem; padding:0 .3rem; border-radius:999px; background:#0070E0; color:#fff; font-size:.7rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+/* Herramientas: filas simples con icono, sin recuadros */
+html body .orl-consulta-tools .orl-at-tools a { border:0; background:transparent; border-radius:.6rem; margin:0; padding:.5rem .7rem; font-weight:600; color:#0A3F8F; }
+html body .orl-consulta-tools .orl-at-tools a:hover { background:#eef4fb; }
+html body .orl-consulta-tools .orl-tools-nota { margin:0 .4rem .5rem; }
+/* Adjuntos de la atención */
+.orl-adj-lista { list-style:none; padding:0; margin:0 0 1rem; display:flex; flex-direction:column; gap:.35rem; }
+.orl-adj-lista li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; padding:.4rem .6rem; border:1px solid #dbe5ef; border-radius:.5rem; background:#fff; }
+.orl-adj-tipo { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#0A3F8F; background:#e2efff; border-radius:999px; padding:.05rem .55rem; }
+
+/* ---- Encabezado de la atención compacto: una línea con volver + nombre, una línea de datos, estado a la derecha ---- */
+html body .orl-at-head { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"who estado" "alerta alerta"; gap:.25rem 1rem; padding:.5rem 1rem; align-items:center; }
+html body .orl-at-head .orl-at-linea1 { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+html body .orl-at-head .orl-at-volver a { display:inline-flex; align-items:center; min-height:2rem; padding:.15rem .8rem; border:1px solid #9db3c7; border-radius:999px; font-size:.85rem; font-weight:600; text-decoration:none; color:#0A3F8F; background:#fff; white-space:nowrap; }
+html body .orl-at-head .orl-at-volver a:hover { background:#eef4fb; }
+html body .orl-at-head .orl-at-nombre { font-size:1.35rem; margin:0; line-height:1.2; display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
+html body .orl-at-head .orl-at-doc { font-size:.8rem; font-weight:600; background:#eef3f8; color:#3b4f63; padding:.1rem .5rem; border-radius:.4rem; }
+html body .orl-at-head .orl-at-meta { margin:.15rem 0 0; color:#4a5966; display:flex; flex-wrap:wrap; gap:.1rem .5rem; }
+html body .orl-at-head .orl-at-meta strong { color:#1f3347; }
+html body .orl-at-head .orl-alerta-alergia, html body .orl-at-head .orl-alerta-pend { padding:.2rem .7rem; font-size:.9rem; border-radius:999px; }
+html body .orl-at-head .orl-consulta-guardado { margin:0; font-size:.82rem; }
+html body .orl-at-head .orl-at-estado { gap:.3rem .6rem; }
+html body .orl-at-head .orl-estado { font-size:.82rem; padding:.15rem .6rem; }
+html body .orl-at-head .orl-at-tiempo { margin:.1rem 0 0; color:#4a5966; display:flex; flex-wrap:wrap; gap:.1rem .5rem; }
+html body .orl-at-head .orl-at-tiempo strong { color:#1f3347; }
