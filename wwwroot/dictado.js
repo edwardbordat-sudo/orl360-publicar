@@ -6,12 +6,12 @@
   var root = document.getElementById("orl-dic"); if (!root) return;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var ok = document.getElementById("orl-dic-ok"), ini = document.getElementById("orl-dic-ini"), estado = document.getElementById("orl-dic-estado"),
-      lista = document.getElementById("orl-dic-lista"), bTodo = document.getElementById("orl-dic-agregar"), bPac = document.getElementById("orl-dic-agregar-pac"),
+      lista = document.getElementById("orl-dic-lista"), bPac = document.getElementById("orl-dic-agregar-pac"),
       limpiar = document.getElementById("orl-dic-limpiar"), enf = document.getElementById("Enfermedad");
   var nombres = { paciente: root.getAttribute("data-paciente") || "", medico: root.getAttribute("data-medico") || "" };
   var etiqueta = { paciente: "Paciente", medico: "Médico" };
   var lineas = [], rec = null, escuchando = false, interino = null;
-  function msg(t) { estado.textContent = t || ""; }
+  function msg(t) { estado.textContent = t || ""; ventMsg.textContent = t || ""; }
   var alt = document.getElementById("orl-dic-alt");
   function pintaAlt() {
     if (!alt) return; var r = rol();
@@ -33,11 +33,35 @@
   }).sort(function (a, b) { return a.orden - b.orden; });
   function acomoda() {
     var abierto = det.open;
-    piezas.forEach(function (p) { if (abierto) p.sitio.parentNode.insertBefore(p.el, p.sitio.nextSibling); else barra.insertBefore(p.el, p.orden < 8 ? ver : null); });
+    piezas.forEach(function (p) { if (abierto) p.sitio.parentNode.insertBefore(p.el, p.sitio.nextSibling); else barra.appendChild(p.el); });
     barra.hidden = abierto;
   }
   det.addEventListener("toggle", acomoda); acomoda();
-  ver.addEventListener("click", function () { det.open = true; });
+
+  /* Ventana flotante con la transcripción: va directo en <body> para que siga a la vista al cambiar de sección. */
+  var vent = document.getElementById("orl-dic-ventana"), cab = document.getElementById("orl-dic-ventana-cab"), fin = document.getElementById("orl-dic-ventana-fin"),
+      vacio = document.getElementById("orl-dic-vacio"), ventMsg = document.getElementById("orl-dic-ventana-msg");
+  document.body.appendChild(vent);
+  function abreVentana() { vent.hidden = false; dentro(); lista.scrollTop = lista.scrollHeight; }
+  function cierraVentana() { vent.hidden = true; if (ver.getClientRects().length) ver.focus(); }
+  function dentro(x, y) {   // la ventana nunca queda fuera de la pantalla
+    if (x === undefined) { if (!vent.style.left) return; x = parseFloat(vent.style.left); y = parseFloat(vent.style.top); }
+    vent.style.left = Math.max(0, Math.min(x, window.innerWidth - vent.offsetWidth)) + "px"; vent.style.top = Math.max(0, Math.min(y, window.innerHeight - vent.offsetHeight)) + "px";
+    vent.style.right = vent.style.bottom = "auto";
+  }
+  ver.addEventListener("click", function () { if (vent.hidden) abreVentana(); else cierraVentana(); });
+  document.getElementById("orl-dic-ventana-x").addEventListener("click", cierraVentana);
+  vent.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); cierraVentana(); } });
+  window.addEventListener("resize", function () { if (!vent.hidden) dentro(); });
+  cab.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button")) return;
+    var c = vent.getBoundingClientRect(), dx = e.clientX - c.left, dy = e.clientY - c.top;
+    cab.setPointerCapture(e.pointerId); e.preventDefault();
+    function mueve(m) { dentro(m.clientX - dx, m.clientY - dy); }
+    function suelta() { cab.removeEventListener("pointermove", mueve); cab.removeEventListener("pointerup", suelta); cab.removeEventListener("pointercancel", suelta); }
+    cab.addEventListener("pointermove", mueve); cab.addEventListener("pointerup", suelta); cab.addEventListener("pointercancel", suelta);
+  });
+  fin.addEventListener("click", function () { if (escuchando) detiene(); else inicia(); });
 
   /* ── Identificación de voces por tono (local) ──────────────────────────────────────────────
      Se mide la frecuencia fundamental de la voz con el micrófono (autocorrelación). Solo se guardan números (Hz) en memoria; el audio no se graba ni se envía.
@@ -134,30 +158,36 @@
   if (calMed) calMed.addEventListener("click", function () { calibra("medico"); });
   if (calPac) calPac.addEventListener("click", function () { calibra("paciente"); });
   function rol() { var r = root.querySelector("input[name=orl-dic-rol]:checked"); return r ? r.value : "paciente"; }
-  function hayTexto() { return lineas.some(function (l) { return l.texto.trim(); }); }
+  // Cada renglón conserva su elemento: así se puede corregir una frase mientras siguen llegando otras.
+  function renglon(l) {
+    var f = document.createElement("div"), b = document.createElement("button"), t = document.createElement("span");
+    b.type = "button"; b.title = "Cambiar quién habló"; b.className = "orl-dic-etq";
+    function rotula() { f.className = "orl-dic-linea orl-dic-" + l.rol; b.textContent = etiqueta[l.rol]; }
+    b.addEventListener("click", function () { l.rol = l.rol === "paciente" ? "medico" : "paciente"; rotula(); refresca(); });
+    t.className = "orl-dic-txt"; t.contentEditable = "true"; t.textContent = l.texto;
+    t.addEventListener("input", function () { l.texto = t.textContent; refresca(); });
+    rotula(); f.appendChild(b); f.appendChild(t); return f;
+  }
+  var parcialEl = document.createElement("div"); parcialEl.className = "orl-dic-linea orl-dic-interino";
   function pinta() {
-    lista.textContent = "";
-    lineas.forEach(function (l, i) {
-      var f = document.createElement("div"); f.className = "orl-dic-linea orl-dic-" + l.rol;
-      var b = document.createElement("button"); b.type = "button"; b.className = "orl-dic-etq"; b.textContent = etiqueta[l.rol]; b.title = "Cambiar quién habló";
-      b.addEventListener("click", function () { l.rol = l.rol === "paciente" ? "medico" : "paciente"; pinta(); });
-      var t = document.createElement("span"); t.className = "orl-dic-txt"; t.contentEditable = "true"; t.textContent = l.texto;
-      t.addEventListener("input", function () { l.texto = t.textContent; refresca(); });
-      f.appendChild(b); f.appendChild(t); lista.appendChild(f);
-    });
-    if (interino) { var p = document.createElement("div"); p.className = "orl-dic-linea orl-dic-interino"; p.textContent = interino; lista.appendChild(p); }
-    lista.scrollTop = lista.scrollHeight; refresca();
+    if (!lineas.length) lista.textContent = "";
+    if (parcialEl.parentNode) parcialEl.remove();
+    lineas.forEach(function (l) { if (!l.el) { l.el = renglon(l); lista.appendChild(l.el); } });
+    if (interino) { parcialEl.textContent = interino; lista.appendChild(parcialEl); }
+    vacio.hidden = !!(lineas.length || interino);
+    if (!lista.contains(document.activeElement)) lista.scrollTop = lista.scrollHeight;
+    refresca();
   }
   function refresca() {
-    ver.hidden = !lineas.length; ver.textContent = "Ver transcripción (" + lineas.length + ")";
-    var h = hayTexto() && !!enf && !enf.readOnly; bTodo.disabled = !h; bPac.disabled = !(h && lineas.some(function (l) { return l.rol === "paciente" && l.texto.trim(); }));
+    ver.hidden = !lineas.length && !escuchando; ver.textContent = "Ver transcripción (" + lineas.length + ")";
+    bPac.disabled = !enf || enf.readOnly || !pendientes().length;
   }
-  function agrega(soloPaciente) {
-    var txt = lineas.filter(function (l) { return l.texto.trim() && (!soloPaciente || l.rol === "paciente"); })
-      .map(function (l) { return soloPaciente ? l.texto.trim() : etiqueta[l.rol] + ": " + l.texto.trim(); }).join("\n");
-    if (!txt) return;
-    enf.value = (enf.value.trim() ? enf.value.replace(/\s+$/, "") + "\n" : "") + txt;
-    enf.dispatchEvent(new Event("input", { bubbles: true })); msg("Agregado al relato; puede editarlo.");
+  // «Enfermedad actual» lleva solo lo que refiere el paciente: lo dicho por el médico queda en la ventana y nunca se copia. Cada frase se agrega una sola vez.
+  function pendientes() { return lineas.filter(function (l) { return l.rol === "paciente" && !l.agregada && l.texto.trim(); }); }
+  function agrega() {
+    var nuevas = pendientes(); if (!nuevas.length) return;
+    enf.value = (enf.value.trim() ? enf.value.replace(/\s+$/, "") + "\n" : "") + nuevas.map(function (l) { l.agregada = true; return l.texto.trim(); }).join("\n");
+    enf.dispatchEvent(new Event("input", { bubbles: true })); msg("Agregado a «Enfermedad actual»; puede editarlo."); refresca();
   }
   function inicia() {
     rec = new SR(); rec.lang = "es-CO"; rec.continuous = true; rec.interimResults = true;
@@ -177,16 +207,16 @@
     rec.onend = function () { interino = null; if (escuchando) { try { rec.start(); } catch (x) { /* ya iniciado */ } } else { pinta(); botones(); } };
     if (autoChk && autoChk.checked) vozInicia();
     ultimoFin = performance.now();
-    try { rec.start(); escuchando = true; msg("Escuchando… hable cerca del micrófono."); } catch (x) { msg("No se pudo iniciar el micrófono."); }
+    try { rec.start(); escuchando = true; abreVentana(); msg("Escuchando… hable cerca del micrófono."); } catch (x) { msg("No se pudo iniciar el micrófono."); }
     botones();
   }
   function detiene() { escuchando = false; if (rec) rec.stop(); if (!voz.calibrando) vozDetiene(); msg("Escucha detenida."); botones(); }
-  function botones() { ini.textContent = escuchando ? "Detener escucha" : "Iniciar escucha"; ini.classList.toggle("btn-danger", escuchando); ini.classList.toggle("btn-primary", !escuchando); ok.disabled = escuchando; }
+  function botones() { ini.textContent = escuchando ? "Detener escucha" : "Iniciar escucha"; ini.classList.toggle("btn-danger", escuchando); ini.classList.toggle("btn-primary", !escuchando); ok.disabled = escuchando;
+    fin.textContent = ini.textContent; fin.className = ini.className; vent.classList.toggle("orl-dic-oyendo", escuchando); refresca(); }
   if (!SR) { ok.disabled = true; ini.disabled = true; msg("Este navegador no permite la transcripción por voz. Use Chrome o Edge."); return; }
   ok.addEventListener("change", function () { ini.disabled = !ok.checked; });
   ini.addEventListener("click", function () { if (escuchando) detiene(); else inicia(); });
-  bTodo.addEventListener("click", function () { agrega(false); });
-  bPac.addEventListener("click", function () { agrega(true); });
+  bPac.addEventListener("click", agrega);
   limpiar.addEventListener("click", function () { lineas = []; interino = null; pinta(); msg(""); });
   window.addEventListener("pagehide", function () { escuchando = false; vozDetiene(); if (rec) { try { rec.abort(); } catch (x) { /* nada */ } } });
 })();
