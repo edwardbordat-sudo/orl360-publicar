@@ -1,5 +1,5 @@
 // Autoguardado de la atención: al salir de cada campo (y 2,5 s después de dejar de escribir) se guarda en el servidor lo que pase las validaciones.
-// Si un diagnóstico no es válido (formato, catálogo, sexo/edad del paciente) se AVISA junto al campo; lo escrito NUNCA se borra de la pantalla.
+// Si un diagnóstico no es válido (formato, catálogo, sexo/edad del paciente) se AVISA junto al campo; lo escrito no se borra, salvo el diagnóstico que no aplica al sexo o la edad del paciente.
 // También queda un respaldo del borrador (para recuperar el trabajo tras un cierre inesperado del navegador).
 (function () {
   var form = document.getElementById('atencion-form');
@@ -20,10 +20,18 @@
     });
     return o;
   }
-  function avisos(lista) {
-    [1, 2, 3].forEach(function (k) {
-      var el = document.getElementById('dx-aviso-' + k); if (!el) return;
+  function avisos(lista, enviado) {
+    Array.prototype.forEach.call(form.querySelectorAll('.orl-dx-aviso'), function (el) {
+      var k = parseInt(el.id.replace('dx-aviso-', ''), 10), cod = document.getElementById('Dx' + k + 'Cod');
       var m = (lista || []).filter(function (a) { return a.grupo === k; })[0];
+      if (!m && el.dataset.quitado && cod && !cod.value.trim()) return;   // el renglón se vació porque no aplica: el motivo sigue a la vista hasta escribir otro código
+      delete el.dataset.quitado;
+      if (m && m.noAplica) {
+        if (cod.value !== enviado['Dx' + k + 'Cod']) return;   // mientras se guardaba ya escribió otro código
+        var desc = document.getElementById('Dx' + k + 'Desc'), tipo = document.getElementById('Dx' + k + 'Tipo');
+        cod.value = ''; if (desc) desc.value = ''; if (tipo) tipo.value = 'ImpresionDiagnostica';
+        el.dataset.quitado = '1'; cod.dispatchEvent(new Event('input', { bubbles: true }));   // recalcula el principal y programa el guardado del borrador
+      }
       el.textContent = m ? m.mensaje : ''; el.hidden = !m;
     });
   }
@@ -36,7 +44,7 @@
     try {
       var r = await fetch(url + '?v=' + (version + 1), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: json });
       if (r.ok) {
-        var d = await r.json(); version++; ultimo = json; avisos(d.avisos); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores); bien();
+        var d = await r.json(); version++; ultimo = json; avisos(d.avisos, JSON.parse(json)); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores); bien();
         var n = (d.avisos || []).length;
         if (estado) estado.textContent = (n || d.signosRechazados ? 'Guardado ' : 'Guardado automáticamente ') + new Date().toLocaleTimeString() + (n ? ' · ' + n + ' diagnóstico(s) sin guardar: revise el aviso' : '') + (d.signosRechazados ? ' · signos vitales fuera de rango sin guardar' : '');
       } else fallo('No se pudo guardar (' + r.status + '). Lo escrito sigue aquí; use «Reintentar guardado» o «Guardar».');
@@ -95,11 +103,32 @@
     enlaces.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     var nombre = enlaces[i] ? enlaces[i].textContent.trim() : '';
     Array.prototype.forEach.call(document.querySelectorAll('.js-seccion-actual strong'), function (e) { if (e.textContent !== nombre) e.textContent = nombre; });
+    navegar(i);
+  }
+  // «Atrás» y «Siguiente» recorren las secciones en el orden del menú; en la primera se inhabilita «Atrás» y en la última «Siguiente».
+  function nombreDe(a) { var c = a.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.orl-sec-marca, .visually-hidden, .orl-sec-n'), function (x) { x.remove(); }); return c.textContent.trim(); }
+  function navegar(i) {
+    [['orl-sec-atras', i - 1], ['orl-sec-siguiente', i + 1]].forEach(function (x) {
+      var b = document.getElementById(x[0]), a = enlaces[x[1]]; if (!b) return;
+      b.disabled = !a; b.title = a ? 'Ir a: ' + nombreDe(a) : '';
+    });
+  }
+  function mover(d) {
+    var i = enlaces.findIndex(function (a) { return a.getAttribute('aria-current') === 'location'; }) + d;
+    if (enlaces[i]) enlaces[i].click();
   }
   // Una sección a la vez (mejora progresiva: sin JavaScript se ven todas). Todas siguen dentro del mismo formulario.
   var formUna = document.getElementById('atencion-form');
   var una = !!formUna && secciones.every(function (s) { return s; });
-  if (una) formUna.classList.add('orl-una');
+  if (una) {
+    formUna.classList.add('orl-una');
+    var nav = document.getElementById('orl-sec-nav');
+    if (nav) {
+      nav.hidden = false;
+      document.getElementById('orl-sec-atras').addEventListener('click', function () { mover(-1); });
+      document.getElementById('orl-sec-siguiente').addEventListener('click', function () { mover(1); });
+    }
+  }
   function mostrar(i) {
     if (!una || i < 0) return;
     secciones.forEach(function (s, k) { s.hidden = k !== i; });
@@ -279,19 +308,27 @@
   var b = document.getElementById('dx-agregar');
   if (!b || b.dataset.orlInit) return; b.dataset.orlInit = '1';
   function actualizar() { b.hidden = !document.querySelector('[data-dx-fila][hidden]'); }
-  // El primer diagnóstico con código es el principal; los demás son relacionados.
+  // Principal: el que marque el médico; mientras no marque ninguno (o si el marcado queda vacío), el primero con código. Los demás son relacionados.
+  function filas() {
+    return Array.prototype.map.call(document.querySelectorAll('[data-dx-fila]'), function (f) {
+      var c = f.querySelector('input[data-cie10="cod"]');
+      return { radio: f.querySelector('input[name="DxPrincipal"]'), rol: f.querySelector('[data-dx-rol]'), lleno: !!c && c.value.trim() !== '' };
+    }).filter(function (x) { return x.radio && x.rol; });
+  }
+  function primeraLlena(fs) { return fs.filter(function (x) { return x.lleno; })[0] || fs[0]; }
+  var elegido = false;
   function roles() {
-    var primero = null;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-dx-fila]'), function (f) {
-      var c = f.querySelector('input[data-cie10="cod"]'), r = f.querySelector('[data-dx-rol]'); if (!r) return;
-      var lleno = c && c.value.trim() !== ''; if (lleno && primero === null) primero = f;
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-dx-fila]'), function (f) {
-      var r = f.querySelector('[data-dx-rol]'); if (!r) return;
-      var es = primero ? f === primero : f.getAttribute('data-dx-fila') === '1';
-      r.textContent = es ? 'Principal' : 'Relacionado'; r.classList.toggle('orl-dx-rol-principal', es);
+    var fs = filas(), marcada = fs.filter(function (x) { return x.radio.checked; })[0];
+    if (!marcada || !marcada.lleno) elegido = false;
+    var principal = elegido ? marcada : primeraLlena(fs);
+    fs.forEach(function (x) {
+      var es = x === principal; x.radio.checked = es; x.radio.disabled = !x.lleno && !es;   // un renglón vacío no puede ser el principal
+      x.rol.textContent = es ? 'Principal' : 'Relacionado'; x.rol.parentNode.classList.toggle('orl-dx-rol-principal', es);
     });
   }
+  (function () { var fs = filas(), m = fs.filter(function (x) { return x.radio.checked; })[0]; elegido = !!m && m !== primeraLlena(fs); roles(); })();
+  document.addEventListener('change', function (e) { if (e.target && e.target.name === 'DxPrincipal') { elegido = true; roles(); } }, true);   // antes de que el formulario guarde
+  document.getElementById('atencion-form').addEventListener('orl-restaurado', function () { elegido = true; roles(); });
   document.addEventListener('input', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
   document.addEventListener('change', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
   b.addEventListener('click', function () {

@@ -1667,3 +1667,16 @@ html body .orl-dic-barra .btn, html body .orl-dic-barra .orl-dic-alt { min-heigh
 html:not(.orl-contraste) body .orl-side a.active, html:not(.orl-contraste) body .orl-side a[aria-current="page"] {
   background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)) var(--orl-primario); color:#fff; font-weight:700; }
 html:not(.orl-contraste) body .orl-side a.active:hover, html:not(.orl-contraste) body .orl-side a[aria-current="page"]:hover { background:var(--orl-primario-hover); color:#fff; }
+
+/* Diagnósticos: elegir cuál es el principal */
+.orl-dx-elegir { display:inline-flex; align-items:center; gap:.45rem; cursor:pointer; min-height:2.5rem; }
+.orl-dx-elegir input { width:1.05rem; height:1.05rem; margin:0; accent-color:#0070E0; cursor:pointer; }
+.orl-dx-rol-principal.orl-dx-elegir input { accent-color:#0B2238; }
+.orl-dx-elegir:has(input:disabled) { opacity:.55; cursor:default; }
+.orl-dx-elegir:has(input:focus-visible) { outline:3px solid var(--orl-texto, #0B2238); outline-offset:2px; }
+
+/* Revisión por sistemas y examen físico: grupos plegables */
+.orl-hg-grupo { border:1px solid var(--orl-borde, #b9c7d6); border-radius:.7rem; padding:.2rem 1rem; margin-top:.9rem; }
+.orl-hg-grupo[open] { padding-bottom:.9rem; }
+.orl-hg-grupo > summary { cursor:pointer; padding:.6rem 0; }
+.orl-hg-grupo > summary .orl-me-sub { display:inline; margin:0 .6rem 0 .3rem; }

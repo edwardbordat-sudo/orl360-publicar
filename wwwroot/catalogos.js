@@ -116,6 +116,7 @@
         var r = await fetch(base + 'cie10/buscar?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
         if (!r.ok) return;
         var lista = await r.json(), ex = lista.filter(function (x) { return norm(x.codigo) === norm(q); })[0];
+        if (cod.value.trim() !== q) return;   // cambió o se vació mientras respondía el servidor
         if (ex) { cod.value = norm(ex.codigo); desc.value = ex.descripcion; ponerAviso(''); }
         else { desc.value = ''; ponerAviso('El c\u00F3digo \u00AB' + q + '\u00BB no est\u00E1 en el cat\u00E1logo CIE-10. Elija uno de la lista o use el buscador.'); }
         desc.dispatchEvent(new Event('change', { bubbles: true }));
