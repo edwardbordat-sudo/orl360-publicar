@@ -1650,3 +1650,8 @@ html body .orl-shell-top .orl-logo-oficial-top, html body .orl-top .orl-logo-ofi
 .orl-cargando-card { margin-top:1rem; }
 @keyframes orl-brillo-carga { from { background-position:200% 0; } to { background-position:-200% 0; } }
 @media (prefers-reduced-motion: reduce) { .orl-cargando-fila { animation:none; } }
+
+/* Menú lateral: la opción elegida usa el mismo azul de los botones principales */
+html:not(.orl-contraste) body .orl-side a.active, html:not(.orl-contraste) body .orl-side a[aria-current="page"] {
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)) var(--orl-primario); color:#fff; font-weight:700; }
+html:not(.orl-contraste) body .orl-side a.active:hover, html:not(.orl-contraste) body .orl-side a[aria-current="page"]:hover { background:var(--orl-primario-hover); color:#fff; }
