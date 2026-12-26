@@ -16,13 +16,28 @@
   function pintaAlt() {
     if (!alt) return; var r = rol();
     alt.className = "orl-dic-alt orl-dic-alt-" + r;
-    alt.querySelector(".orl-dic-alt-txt").textContent = r === "paciente" ? "Habla el paciente · toque para pasar al médico" : "Habla el médico · toque para pasar al paciente";
+    alt.querySelector(".orl-dic-alt-txt").textContent = r === "paciente" ? "Habla el paciente" : "Habla el médico";
+    alt.querySelector(".orl-dic-alt-pista").textContent = r === "paciente" ? " · toque para pasar al médico" : " · toque para pasar al paciente";
   }
   if (alt) alt.addEventListener("click", function () {
     var objetivo = rol() === "paciente" ? "medico" : "paciente", rb = root.querySelector("input[name=orl-dic-rol][value=" + objetivo + "]");
     if (rb) { rb.checked = true; pintaAlt(); }
   });
   Array.prototype.forEach.call(root.querySelectorAll("input[name=orl-dic-rol]"), function (r) { r.addEventListener("change", pintaAlt); });
+
+  /* Plegado: las opciones pasan a la barra del encabezado; desplegado: vuelven a su sitio. Se mueven los mismos elementos, así conservan su estado. */
+  var det = document.getElementById("orl-dic-det"), barra = document.getElementById("orl-dic-barra"), ver = document.getElementById("orl-dic-ver");
+  var piezas = Array.prototype.map.call(root.querySelectorAll("[data-barra]"), function (el) {
+    var sitio = document.createComment("opción"); el.parentNode.insertBefore(sitio, el);
+    return { el: el, sitio: sitio, orden: +el.getAttribute("data-barra") };
+  }).sort(function (a, b) { return a.orden - b.orden; });
+  function acomoda() {
+    var abierto = det.open;
+    piezas.forEach(function (p) { if (abierto) p.sitio.parentNode.insertBefore(p.el, p.sitio.nextSibling); else barra.insertBefore(p.el, p.orden < 8 ? ver : null); });
+    barra.hidden = abierto;
+  }
+  det.addEventListener("toggle", acomoda); acomoda();
+  ver.addEventListener("click", function () { det.open = true; });
 
   /* ── Identificación de voces por tono (local) ──────────────────────────────────────────────
      Se mide la frecuencia fundamental de la voz con el micrófono (autocorrelación). Solo se guardan números (Hz) en memoria; el audio no se graba ni se envía.
@@ -100,6 +115,7 @@
     return null;
   }
   function calibra(quien) {
+    calEst.classList.add("orl-dic-activo");   // en la barra plegada el estado de calibración solo se muestra cuando se usa
     vozInicia().then(function (okMic) {
       if (!okMic) return; voz.calibrando = quien; voz.desde = performance.now(); voz.muestras = [];
       calEst.textContent = "Calibrando la voz del " + (quien === "medico" ? "médico" : "paciente") + ": hable durante 4 segundos…";
@@ -132,7 +148,10 @@
     if (interino) { var p = document.createElement("div"); p.className = "orl-dic-linea orl-dic-interino"; p.textContent = interino; lista.appendChild(p); }
     lista.scrollTop = lista.scrollHeight; refresca();
   }
-  function refresca() { var h = hayTexto() && !!enf && !enf.readOnly; bTodo.disabled = !h; bPac.disabled = !(h && lineas.some(function (l) { return l.rol === "paciente" && l.texto.trim(); })); }
+  function refresca() {
+    ver.hidden = !lineas.length; ver.textContent = "Ver transcripción (" + lineas.length + ")";
+    var h = hayTexto() && !!enf && !enf.readOnly; bTodo.disabled = !h; bPac.disabled = !(h && lineas.some(function (l) { return l.rol === "paciente" && l.texto.trim(); }));
+  }
   function agrega(soloPaciente) {
     var txt = lineas.filter(function (l) { return l.texto.trim() && (!soloPaciente || l.rol === "paciente"); })
       .map(function (l) { return soloPaciente ? l.texto.trim() : etiqueta[l.rol] + ": " + l.texto.trim(); }).join("\n");
