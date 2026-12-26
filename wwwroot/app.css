@@ -1696,3 +1696,38 @@ html:not(.orl-contraste) body .orl-side a.active:hover, html:not(.orl-contraste)
 .orl-hg-grupo[open] { padding-bottom:.9rem; }
 .orl-hg-grupo > summary { cursor:pointer; padding:.6rem 0; }
 .orl-hg-grupo > summary .orl-me-sub { display:inline; margin:0 .6rem 0 .3rem; }
+
+/* Ingreso del administrador (dirección principal): misma maqueta, con el recuadro proporcional al fondo */
+@media (min-width: 992px) { html body .orl-auth-admin .orl-auth-card { width:max(360px, 29.5vw); max-width:none; min-height:62vh; padding:1.4rem 2.6vw; display:flex; flex-direction:column; justify-content:center; }
+  html body .orl-auth-admin .orl-auth-adm-ico { width:clamp(72px, 11vh, 118px); height:auto; }
+  html body .orl-auth-admin .orl-auth-card .orl-login h1.h3, html body .orl-auth-admin .orl-auth-card .orl-login h1 { font-size:clamp(24px, 2.15vw, 44px); white-space:nowrap; }
+  html body .orl-auth-admin .orl-auth-linea-marca span { font-size:clamp(15px, 1.4vw, 26px); }
+  html body .orl-auth-admin .orl-login .orl-auth-campo .form-control { min-height:clamp(44px, 6.4vh, 68px); font-size:clamp(15px, 1.15vw, 21px); }
+  html body .orl-auth-admin .orl-login .orl-auth-entrar.btn { min-height:clamp(46px, 7vh, 74px); font-size:clamp(16px, 1.35vw, 25px); }
+  html body .orl-auth-admin .orl-auth-seguro { font-size:clamp(13px, 1.05vw, 19px); } }
+html body .orl-auth-admin .orl-login .orl-auth-entrar.btn { border-radius:.8rem; }
+@media (min-width: 992px) and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 16/9) { .orl-auth-admin { background-size:100% 100%; } }
+@media (max-width: 991.98px) { .orl-auth-admin { background-position:88% center; } }
+html:not(.orl-contraste) body .orl-auth-admin .orl-auth-card { background:linear-gradient(165deg, rgba(8,74,170,.62) 0%, rgba(4,44,116,.78) 45%, rgba(6,62,150,.70) 100%); }
+.orl-auth-adm-ico { display:block; margin:.2rem auto .5rem; color:#fff; filter:drop-shadow(0 0 10px rgba(120,215,255,.55)); }
+html body .orl-auth-admin .orl-auth-card .orl-login h1 { font-size:clamp(1.5rem, 2.1vw, 2.2rem); margin:0 0 .3rem; padding:0; }
+html body .orl-auth-admin .orl-auth-card .orl-login h1::after { display:none; }
+.orl-auth-linea { display:flex; align-items:center; gap:.9rem; margin:0 0 1.3rem; }
+.orl-auth-linea::before, .orl-auth-linea::after { content:""; flex:1 1 0; height:1px; background:rgba(150,215,255,.55); }
+.orl-auth-linea span { display:inline-flex; align-items:center; gap:.5rem; }
+.orl-auth-linea-marca span { color:#3FD9FF; font-weight:600; font-size:1.15rem; }
+.orl-auth-seguro { margin:1.1rem 0 0; color:#EAF6FF; font-size:.95rem; }
+.orl-auth-campo { position:relative; color:#fff; }
+.orl-auth-campo > svg { position:absolute; left:1rem; top:50%; width:1.7rem; height:1.7rem; transform:translateY(-50%); pointer-events:none; }
+html body .orl-auth-admin .orl-auth-campo .form-control { padding-left:3.6rem; padding-right:3.4rem; min-height:3.4rem; }
+html:not(.orl-contraste) body .orl-auth-admin .orl-auth-campo .form-control::placeholder { color:#C6DDF5; opacity:1; }
+html:not(.orl-contraste) body .orl-auth-admin .orl-auth-campo .form-control:-webkit-autofill { -webkit-text-fill-color:#fff; caret-color:#fff; transition:background-color 99999s; }
+html body .orl-auth-ojo { position:absolute; right:.45rem; top:50%; transform:translateY(-50%); width:2.75rem; height:2.75rem; min-height:0; display:grid; place-items:center; padding:0; border:0; border-radius:.6rem; background:transparent; color:#fff; cursor:pointer; box-shadow:none; }
+.orl-auth-ojo svg { width:1.7rem; height:1.7rem; }
+.orl-auth-ojo.orl-visible .orl-auth-ojo-raya { display:none; }
+html body .orl-auth-entrar { display:flex; align-items:center; justify-content:center; gap:.7rem; font-size:1.2rem; }
+html.orl-contraste .orl-auth-adm-ico, html.orl-contraste .orl-auth-campo, html.orl-contraste .orl-auth-ojo, html.orl-contraste .orl-auth-linea span { color:#000; }
+
+/* Dirección de ingreso de la empresa (administración) */
+.orl-dir-empresa { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
+html body .orl-dir-empresa a.orl-dir-enlace { display:inline; padding:0; border:0; background:none; box-shadow:none; min-height:0; color:#0058B4; font-weight:600; text-decoration:underline; overflow-wrap:anywhere; }

@@ -30,7 +30,13 @@
     if (t === "texto" || t === "contraste") { guardar(t, !leer(t)); }
     else if (t === "clave") {
       var i = document.getElementById(b.getAttribute("data-target"));
-      if (i) { var ver = i.type === "password"; i.type = ver ? "text" : "password"; b.textContent = ver ? "Ocultar" : "Mostrar"; }
+      if (i) { var ver = i.type === "password"; i.type = ver ? "text" : "password"; if (b.hasAttribute("data-icono")) { b.classList.toggle("orl-visible", ver); b.title = (ver ? "Ocultar" : "Mostrar") + " la contraseña"; b.setAttribute("aria-label", b.title); } else b.textContent = ver ? "Ocultar" : "Mostrar"; }
+      return;
+    }
+    else if (t === "copiar") {
+      var txt = b.getAttribute("data-texto"), avisar = function (m) { b.textContent = m; setTimeout(function () { b.textContent = "Copiar"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { avisar("Copiado"); }, function () { avisar("No se pudo copiar"); });
+      else avisar("No se pudo copiar");
       return;
     }
     else if (t === "menu") {
