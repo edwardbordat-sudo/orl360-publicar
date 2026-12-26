@@ -1640,3 +1640,13 @@ html body .orl-shell-top .orl-logo-oficial-top, html body .orl-top .orl-logo-ofi
 .orl-dic-linea .btn { white-space:nowrap; }
 @media (max-width:1100px) { .orl-dic-linea .orl-dic-roles { flex-wrap:wrap; } .orl-dic-linea .orl-dic-sep { display:none; } }
 .orl-dic-info > summary { cursor:pointer; color:var(--orl-accent); font-weight:600; }
+
+/* Administración: esqueleto de carga (evita el parpadeo de «no encontrada» mientras se leen los datos) */
+.orl-cargando { padding-top:.25rem; }
+.orl-cargando-fila { height:1rem; border-radius:.5rem; margin:.6rem 0; background:linear-gradient(90deg,#e3eaf2 25%,#f2f6fa 50%,#e3eaf2 75%); background-size:200% 100%; animation:orl-brillo-carga 1.3s ease-in-out infinite; }
+.orl-cargando-fila.corta { width:55%; }
+.orl-cargando-tit { height:2rem; width:42%; }
+.orl-cargando-sub { width:30%; margin-bottom:1.2rem; }
+.orl-cargando-card { margin-top:1rem; }
+@keyframes orl-brillo-carga { from { background-position:200% 0; } to { background-position:-200% 0; } }
+@media (prefers-reduced-motion: reduce) { .orl-cargando-fila { animation:none; } }
