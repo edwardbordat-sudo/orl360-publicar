@@ -1007,7 +1007,7 @@ html.contraste .orl-brand-empresa .orl-empresa-nombre, html.alto-contraste .orl-
 .orl-kpi-link[href="pacientes"] .orl-kpi-ico { --k1:#188a5b; --k2:#43c48a; }
 .orl-kpi-link[href="usuarios"] .orl-kpi-ico { --k1:#0b7f9c; --k2:#3fc0d9; }
 .orl-kpi-link .orl-kpi-ico .orl-ico { width:1.7rem; height:1.7rem; filter:drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
-.orl-kpi-link { transition:background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.orl-kpi-link { transition:background .25s, border-color .25s, transform .25s, box-shadow .25s; }
 .orl-kpi-link:hover, .orl-kpi-link:focus-visible { background:linear-gradient(135deg,#0070E0,#1b8a8f); border-color:#0070E0; color:#e6f6f6; }
 .orl-kpi-link:hover .orl-kpi-n, .orl-kpi-link:focus-visible .orl-kpi-n { color:#fff; }
 .orl-kpi-link:hover .orl-kpi-ico, .orl-kpi-link:focus-visible .orl-kpi-ico { background:#fff; color:var(--k1); box-shadow:0 6px 16px rgba(0,0,0,.28); }

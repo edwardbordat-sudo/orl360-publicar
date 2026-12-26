@@ -412,6 +412,14 @@
       ind.value = verbo + " " + dtxt + via + " " + cada + dur + ".";
     }
   }
+  // Al editar un medicamento guardado: si su cantidad o sus indicaciones no son las que se calculan solas, las escribió la persona y se respetan.
+  document.addEventListener("focusin", function (e) {
+    var t = e.target; if (!t || !t.id || !/^(n|mc|c|d|fr|dias|v|f)_\d+$/.test(t.id)) return;
+    var g = grupo(t), cs = [campo("cant", g), campo("ind", g)].filter(function (c) { return c && c.dataset.guardado; }); if (!cs.length) return;
+    var antes = cs.map(function (c) { delete c.dataset.guardado; return c.value; });
+    recalcular(g);
+    cs.forEach(function (c, i) { if (c.value !== antes[i]) { c.value = antes[i]; if (antes[i].trim()) c.dataset.manual = "1"; } });
+  });
   document.addEventListener("input", function (e) {
     var t = e.target; if (!t || !t.id || !/^(d|fr|dias|v|f|cant|ind)_\d+$/.test(t.id)) return;
     var g = grupo(t);
