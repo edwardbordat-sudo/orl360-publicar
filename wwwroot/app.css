@@ -1720,4 +1720,4 @@ html.orl-contraste .orl-auth-adm-ico, html.orl-contraste .orl-auth-campo, html.o
 
 /* Dirección de ingreso de la empresa (administración) */
 .orl-dir-empresa { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
-html body .orl-dir-empresa a.orl-dir-enlace { display:inline; padding:0; border:0; background:none; box-shadow:none; min-height:0; color:#0058B4; font-weight:600; text-decoration:underline; overflow-wrap:anywhere; }
+html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:none; box-shadow:none; min-height:0; color:#0058B4; font-weight:600; text-decoration:underline; overflow-wrap:anywhere; }
