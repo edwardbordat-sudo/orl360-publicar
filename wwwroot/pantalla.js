@@ -5,7 +5,7 @@
   var btn = document.getElementById('tv-activar'), llamadasEl = document.getElementById('tv-llamadas'), estado = document.getElementById('tv-estado'), reloj = document.getElementById('tv-reloj');
   var url = tv.dataset.datos, vistos = null, sonido = false, ctx = null, cola = [], hablando = false;
 
-  function tictac() { var d = new Date(); reloj.textContent = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) + ' · ' + d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function tictac() { var d = new Date(); reloj.textContent = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Bogota' }) + ' · ' + d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' }); }
   tictac(); setInterval(tictac, 15000);
 
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }

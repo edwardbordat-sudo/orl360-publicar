@@ -46,7 +46,7 @@
       if (r.ok) {
         var d = await r.json(); version++; ultimo = json; avisos(d.avisos, JSON.parse(json)); if (window.orlSvErrores) window.orlSvErrores(d.signosErrores); bien();
         var n = (d.avisos || []).length;
-        if (estado) estado.textContent = (n || d.signosRechazados ? 'Guardado ' : 'Guardado automáticamente ') + new Date().toLocaleTimeString() + (n ? ' · ' + n + ' diagnóstico(s) sin guardar: revise el aviso' : '') + (d.signosRechazados ? ' · signos vitales fuera de rango sin guardar' : '');
+        if (estado) estado.textContent = (n || d.signosRechazados ? 'Guardado ' : 'Guardado automáticamente ') + new Date().toLocaleTimeString("es-CO", { timeZone: "America/Bogota" }) + (n ? ' · ' + n + ' diagnóstico(s) sin guardar: revise el aviso' : '') + (d.signosRechazados ? ' · signos vitales fuera de rango sin guardar' : '');
       } else fallo('No se pudo guardar (' + r.status + '). Lo escrito sigue aquí; use «Reintentar guardado» o «Guardar».');
     } catch (e) { fallo('Sin conexión: no se pudo guardar. Lo escrito sigue aquí; use «Reintentar guardado» cuando vuelva la conexión.'); }
     enCurso = false;

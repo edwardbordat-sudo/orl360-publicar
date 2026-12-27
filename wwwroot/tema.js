@@ -598,11 +598,11 @@
   document.addEventListener("enhancedload", init);
 })();
 
-/* Fecha y hora actuales por defecto: input[data-ahora="fecha"] y input[data-ahora="hora"] (hora redondeada hacia arriba a 5 min) se llenan con el reloj del equipo si están vacíos. */
+/* Fecha y hora actuales por defecto: input[data-ahora="fecha"] y input[data-ahora="hora"] (hora redondeada hacia arriba a 5 min) se llenan con la hora de Colombia si están vacíos. */
 (function () {
   function p2(n) { return (n < 10 ? "0" : "") + n; }
   function init() {
-    var d = new Date(), m = Math.ceil(d.getMinutes() / 5) * 5; if (m === 60) { d.setHours(d.getHours() + 1); m = 0; }
+    var d = new Date(Date.now() + (new Date().getTimezoneOffset() - 300) * 60000), m = Math.ceil(d.getMinutes() / 5) * 5; if (m === 60) { d.setHours(d.getHours() + 1); m = 0; }
     Array.prototype.forEach.call(document.querySelectorAll("input[data-ahora]"), function (i) {
       if (i.value) return;
       i.value = i.getAttribute("data-ahora") === "fecha" ? d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) : p2(d.getHours()) + ":" + p2(m);

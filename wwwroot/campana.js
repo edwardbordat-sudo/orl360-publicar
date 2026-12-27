@@ -8,7 +8,7 @@
     if (s < 60) return "hace un momento";
     if (s < 3600) return "hace " + Math.floor(s / 60) + " min";
     if (s < 86400) return "hace " + Math.floor(s / 3600) + " h";
-    return d.toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", timeZone: "America/Bogota" }) + " " + d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", timeZone: "America/Bogota" });
   }
   var timer = null, ultimoConteo = null, audio = null;
   /* Sonido corto de dos notas generado en el navegador (sin archivos). Los navegadores solo lo permiten después de que la persona haya hecho clic o tocado la página. */
