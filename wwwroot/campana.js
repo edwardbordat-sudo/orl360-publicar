@@ -73,18 +73,37 @@
     if (max > ultimoId) { ultimoId = max; guardarUltimo(); }
     if (nuevas.length) { cola = cola.concat(nuevas); if (!mostrando) siguienteAviso(); }
   }
-  async function cargar(conLista) {
+  var sistema = window.orlSistema || { bien: function () {}, fallo: function () {}, sinSesion: function () {} };
+  // Consulta con tiempo límite: mientras el servidor se reinicia puede dejar la petición esperando.
+  async function pedir(url) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 12000);
     try {
-      var r = await fetch("notificaciones/datos?n=" + (conLista ? 40 : 12), { credentials: "same-origin", headers: { Accept: "application/json" } });
-      if (!r.ok) return;
-      var j = await r.json(); pintarConteo(j.noLeidas); procesarNuevas(j.items);
+      var r = await fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" }, signal: c.signal });
+      if (r.status === 401 || (r.redirected && /\/login$/.test(new URL(r.url).pathname))) { sistema.sinSesion(); return null; }
+      if (r.status >= 502 && r.status <= 504) { sistema.fallo(); return null; }
+      if (!r.ok) return null;
+      var j = await r.json(); sistema.bien(j); return j;
+    } catch (e) { if (!saliendo) sistema.fallo(); return null; }
+    finally { clearTimeout(t); }
+  }
+  var pidiendo = false, saliendo = false;
+  window.addEventListener("pagehide", function () { saliendo = true; });
+  window.addEventListener("pageshow", function () { saliendo = false; });
+  async function cargar(conLista) {
+    if (pidiendo && !conLista) return;
+    pidiendo = true;
+    try {
+      var j = await pedir("notificaciones/datos?n=" + (conLista ? 40 : 12));
+      if (!j) return;
+      pintarConteo(j.noLeidas); procesarNuevas(j.items);
       if (conLista) {
         var ul = document.querySelector("[data-notif-lista]"); if (!ul) return;
         ul.innerHTML = j.items.length ? j.items.map(function (x) {
           return '<li class="' + (x.leida ? "" : "orl-notif-nueva") + '"><a href="' + esc(x.url || "") + '" data-notif-id="' + x.id + '"><strong>' + esc(x.titulo) + '</strong>' + (x.mensaje ? '<span>' + esc(x.mensaje) + '</span>' : "") + '<small class="text-muted">' + esc(cuando(x.utc)) + '</small></a></li>';
         }).join("") : '<li class="orl-campana-vacia">No tiene notificaciones.</li>';
       }
-    } catch (e) { /* sin conexión: se reintenta */ }
+    } catch (e) { /* se reintenta en la próxima consulta */ }
+    finally { pidiendo = false; }
   }
   function leer(id) { return fetch("notificaciones/leer" + (id ? "?id=" + id : ""), { method: "POST", credentials: "same-origin" }).catch(function () {}); }
   function cerrarTodo(salvo) {

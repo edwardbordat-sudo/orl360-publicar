@@ -1723,3 +1723,25 @@ html.orl-contraste .orl-auth-adm-ico, html.orl-contraste .orl-auth-campo, html.o
 /* Dirección de ingreso de la empresa (administración) */
 .orl-dir-empresa { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
 html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:none; box-shadow:none; min-height:0; color:#0058B4; font-weight:600; text-decoration:underline; overflow-wrap:anywhere; }
+
+/* Aviso del sistema: actualización próxima, reinicio en curso, versión nueva o sesión cerrada (estado.js). */
+.orl-sistema { position:fixed; z-index:2600; top:.75rem; left:50%; transform:translateX(-50%); width:min(46rem, calc(100vw - 1.5rem)); display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; padding:.9rem 1.1rem; background:#fff; color:#0B2238; border:1px solid #c9d6e2; border-left:6px solid #0070E0; border-radius:.85rem; box-shadow:0 12px 32px rgba(11,34,56,.32); }
+.orl-sistema-cuerpo { flex:1 1 18rem; display:flex; flex-direction:column; gap:.15rem; }
+.orl-sistema-cuenta { font-variant-numeric:tabular-nums; }
+.orl-sistema-aviso { border-left-color:#C77700; background:#fff8ec; }
+.orl-sistema-grave { border-left-color:#C62F3B; background:#fff4f4; }
+.orl-sistema-listo { border-left-color:#188a5b; }
+.orl-sistema-corto { width:auto; padding:.35rem .9rem; font-size:.9rem; }
+.orl-sistema-corto .orl-sistema-cuerpo { flex-basis:auto; }
+.orl-sistema-giro { width:1.6rem; height:1.6rem; border:3px solid #e3c3c6; border-top-color:#C62F3B; border-radius:50%; animation:orl-sistema-gira 1s linear infinite; }
+.orl-sistema-llama { animation:orl-sistema-llama .5s ease; }
+@keyframes orl-sistema-gira { to { transform:rotate(360deg); } }
+@keyframes orl-sistema-llama { 25% { transform:translateX(calc(-50% - 8px)); } 75% { transform:translateX(calc(-50% + 8px)); } }
+@media (prefers-reduced-motion: reduce) { .orl-sistema-llama { animation:none; outline:3px solid #0070E0; } .orl-sistema-giro { animation-duration:3s; } }
+@media print { .orl-sistema { display:none !important; } }
+/* Datos de la orden: tras guardarlos quedan plegados en un enlace pequeño. */
+.orl-or-datos > summary { cursor:pointer; font-weight:600; }
+.orl-or-datos:not([open]) > summary { font-weight:400; font-size:.9rem; color:var(--orl-accent); }
+/* Órdenes: cada una se pliega; contraída muestra el tipo, el estado y sus renglones. */
+.orl-orden-det > summary { cursor:pointer; }
+.orl-orden-det[open] > summary .orl-orden-res { display:none; }
