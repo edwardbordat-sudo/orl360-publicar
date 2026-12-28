@@ -713,3 +713,34 @@ document.addEventListener("toggle", function (e) {
   var b = document.querySelector('[data-alternar-det="#' + d.id + '"]'); if (!b) return;
   b.textContent = d.open ? b.getAttribute("data-txt-abierto") : b.getAttribute("data-txt-cerrado");
 }, true);
+
+/* Volver al paciente: la atención (?desde=…) y la cuenta (?pac=…) recuerdan de dónde se abrieron. Sus pantallas internas (exploración, audiometría, factura, recibo…) enlazan de vuelta sin ese dato: aquí se les agrega. Solo dura en esta pestaña. */
+(function () {
+  if (window.__orlVolver) return; window.__orlVolver = true;
+  var REGLAS = [
+    { principal: /\/atencion\/(\d+)$/, internas: /\/(atencion\/\d+\/|audiometria\/|paciente\/\d+\/audiometrias)/, dato: "desde" },
+    { principal: /\/facturacion\/(\d+)$/, internas: /\/(facturacion\/\d+$|factura\/|recibo\/)/, dato: "pac" }
+  ];
+  function clave(r, id) { return "orl-volver-" + r.dato + "-" + id; }
+  function recordar() {
+    try {
+      REGLAS.forEach(function (r) {
+        var m = location.pathname.match(r.principal); if (!m) return;
+        var v = new URLSearchParams(location.search).get(r.dato);
+        if (v) sessionStorage.setItem(clave(r, m[1]), v); else sessionStorage.removeItem(clave(r, m[1]));
+      });
+    } catch (e) { /* sin almacenamiento: se vuelve a la lista general */ }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin) return;
+    recordar();
+    try {
+      REGLAS.forEach(function (r) {
+        var m = a.pathname.match(r.principal); if (!m || !r.internas.test(location.pathname)) return;
+        var v = sessionStorage.getItem(clave(r, m[1])); if (!v) return;
+        var u = new URL(a.href); if (u.searchParams.has(r.dato)) return;
+        u.searchParams.set(r.dato, v); a.href = u.href;
+      });
+    } catch (x) { /* se sigue el enlace como estaba */ }
+  }, true);
+})();

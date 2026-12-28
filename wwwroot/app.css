@@ -1901,3 +1901,4 @@ a.btn, summary.btn, label.btn { align-content:center; }
 /* Archivos del paciente: de dónde salió cada uno */
 .orl-adj-origen { display:inline-block; padding:.1rem .6rem; border-radius:1rem; font-size:.8rem; font-weight:700; background:#E4E8EC; color:#33475B; }
 .orl-adj-origen.orl-adj-hc { background:#DCEBFF; color:#0B3D91; }
+.orl-adj-obs { flex-basis:100%; color:#33475B; overflow-wrap:anywhere; white-space:pre-line; }
