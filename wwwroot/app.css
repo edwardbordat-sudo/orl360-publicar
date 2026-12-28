@@ -1869,3 +1869,16 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-imp-nota { margin:.9rem 0 0; font-size:.92rem; }
 @media (max-width:560px) { .orl-imp-docs dl > div { grid-template-columns:1fr; gap:.25rem; } }
 @media print { .orl-imp { display:none !important; } }
+/* Adendas: debajo de la atención y en ámbar, para no confundirlas con lo ya firmado. */
+.orl-adendas { margin:0 0 1rem; padding:.6rem 1.15rem; border:1px solid #d9b84a; border-left:6px solid #c9a227; border-radius:.75rem; background:#fff8e1; color:#3d3000; }
+.orl-adendas .h5 { color:#6b5200; font-weight:700; border:0; }
+.orl-adendas h2.h5 { margin:.3rem 0 .5rem; padding:0; }
+.orl-adenda { padding:.5rem 0; border-top:1px solid #e6d08a; overflow-wrap:anywhere; }
+.orl-adendas .orl-adenda + details { border-top:1px solid #e6d08a; margin-top:.3rem; }
+.orl-adendas details.orl-plegable > summary::before { color:#6b5200; }
+.orl-adendas .orl-plegable-info { color:#5c4a10; }
+.orl-adendas details.orl-plegable[open] { padding-bottom:.6rem; }
+.orl-adendas details.orl-plegable[open] > summary { border-bottom-color:#e6d08a; }
+/* Los botones que son enlaces no centran solos su texto cuando tienen altura mínima (un <button> sí). */
+a.btn, summary.btn, label.btn { align-content:center; }
+.orl-actionbar a.btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
