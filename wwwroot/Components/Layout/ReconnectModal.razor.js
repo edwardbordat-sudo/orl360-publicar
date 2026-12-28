@@ -62,12 +62,12 @@ async function retryWhenDocumentBecomesVisible() {
     }
 }
 
-// Antes de recargar se avisa y se cuentan 5 segundos a la vista: con otra ventana al frente espera, y no se da por cumplida si el equipo se congela.
+// Antes de recargar se avisa y se cuentan 15 segundos a la vista: con otra ventana al frente espera, y no se da por cumplida si el equipo se congela.
 let recargando = false;
 function recargar() {
     if (recargando) return;
     recargando = true;
-    const total = 5000, caja = document.getElementById("orl-recarga");
+    const total = 15000, caja = document.getElementById("orl-recarga");
     if (!caja) { location.reload(); return; }
     let resta = total, tic = Date.now();
     caja.hidden = false;

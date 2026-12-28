@@ -1,9 +1,9 @@
 /* Informa a quien está trabajando que la aplicación se va a actualizar, se está reiniciando, ya se actualizó o que su sesión se cerró (y por qué).
-   Solo cuando la sesión ya se cerró lleva al ingreso, tras una cuenta de 5 segundos que se puede detener si hay algo escrito; en los demás casos nunca recarga ni saca a la persona. Lo alimenta la consulta periódica de campana.js. */
+   Solo cuando la sesión ya se cerró lleva al ingreso, tras una cuenta de 15 segundos que se puede detener si hay algo escrito; en los demás casos nunca recarga ni saca a la persona. Lo alimenta la consulta periódica de campana.js. */
 (function () {
   "use strict";
   var s = { arranque: null, fallos: 0, caida: false, nueva: null, reinicio: false, sesion: true, motivo: "", aviso: null, hasta: 0, visto: "", clave: "", salida: 0, resta: 0, tic: 0, espera: false, escribio: false, bienEn: Date.now(), pideEn: 0, comprobando: 0, paso: false };
-  var SEGUNDOS_SALIDA = 5;
+  var SEGUNDOS_SALIDA = 15;
   function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
   function boton(texto, clase, f) { var b = el("button", "btn btn-sm " + clase, texto); b.type = "button"; b.addEventListener("click", f); return b; }
   function falta() { return Math.max(0, Math.ceil((s.hasta - Date.now()) / 1000)); }
