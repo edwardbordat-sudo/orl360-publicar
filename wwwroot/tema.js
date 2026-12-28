@@ -648,9 +648,16 @@ document.addEventListener("click", function (e) {
   function abrirAuto() {
     var d = document.querySelector("dialog[data-autoabrir]:not([data-abierto])"); if (!d || ver) return;
     d.setAttribute("data-abierto", "1");
-    function ir() { if (window.orlMostrarSeccion) window.orlMostrarSeccion(d.dataset.primera); var s = document.getElementById(d.dataset.primera); if (s) s.scrollIntoView({ block: "start" }); }
+    function ir() {
+      if (window.orlMostrarSeccion) window.orlMostrarSeccion(d.dataset.primera);
+      var s = document.getElementById(d.dataset.primera), c = d.dataset.campo && document.getElementById(d.dataset.campo);
+      if (!c) { if (s) s.scrollIntoView({ block: "start" }); return; }
+      for (var p = c.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;   // si el campo está en un grupo plegado, se abre
+      c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true });
+      c.classList.add("orl-campo-falta"); setTimeout(function () { c.classList.remove("orl-campo-falta"); }, 4000);
+    }
     d.addEventListener("close", ir);
-    Array.prototype.forEach.call(d.querySelectorAll("[data-cerrar-modal]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute("href").split("#")[1]; d.close(); }); });
+    Array.prototype.forEach.call(d.querySelectorAll("[data-cerrar-modal]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); d.dataset.primera = a.getAttribute("href").split("#")[1]; d.dataset.campo = a.dataset.campo || ""; d.close(); }); });
     if (d.showModal && !d.open) d.showModal();
   }
   function alCargar() { if (ver) quitarValidando(); else abrirAuto(); }

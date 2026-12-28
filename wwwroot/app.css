@@ -1826,3 +1826,27 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .table tr.tk-fila .btn-outline-primary:not(:hover) { background:#fff; }
 .tk-leyenda { display:flex; flex-wrap:wrap; gap:.4rem; }
 .tk-leyenda > span { background:var(--tk); color:#14202b; border-left:.35rem solid var(--tk-b); border-radius:.3rem; padding:.1rem .55rem; }
+
+/* Prescripciones y órdenes: una tarjeta por documento (el color dice el estado), cada dato con su título y las anuladas plegadas al final. */
+.orl-doc { background:#fff; border:1px solid #c9d6e2; border-left:6px solid #8794a1; border-radius:.7rem; padding:.8rem 1rem; margin-bottom:1rem; }
+.orl-doc-emitida { border-left-color:#198754; } .orl-doc-borrador { border-left-color:#f0ad00; }
+.orl-doc-cab { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; margin-bottom:.6rem; color:#0b3a66; font-weight:700; }
+.orl-doc-n { margin-left:auto; font-size:.9rem; font-weight:400; color:#4a5966; }
+.orl-ren { list-style:none; counter-reset:ren; margin:0 0 .6rem; padding:0; }
+.orl-ren > li { counter-increment:ren; position:relative; padding:.65rem 0 .65rem 2.4rem; border-top:1px solid #dfe7ee; }
+.orl-ren > li::before { content:counter(ren); position:absolute; left:0; top:.65rem; width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center; background:#e3ecf7; color:#0b3a66; font-weight:700; font-size:.9rem; }
+.orl-ren-nom { margin:0 0 .4rem; font-size:1.05rem; }
+.orl-datos { display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); gap:.4rem; margin:0 0 .5rem; }
+.orl-datos > div { background:#f1f5f9; border-radius:.45rem; padding:.3rem .65rem; min-width:0; }
+.orl-datos dt { font-size:.8rem; font-weight:400; color:#4a5966; } .orl-datos dd { margin:0; font-weight:700; color:#0b2238; overflow-wrap:anywhere; }
+.orl-datos-or { margin-top:.6rem; } .orl-datos-or .orl-dato-ancho { grid-column:span 3; }
+.orl-ren-ind { margin:0 0 .5rem; padding-left:.65rem; border-left:3px solid #9cc3ef; }
+.orl-doc-anulada { background:#f3f5f7; border-left-color:#8794a1; } .orl-doc-anulada .orl-doc-cab, .orl-doc-anulada .orl-datos dd { color:#45525e; font-weight:600; }
+.orl-doc-anulada .orl-datos > div { background:#e6eaee; }
+.orl-anuladas { margin-bottom:1rem; } .orl-anuladas > summary, .orl-anular > summary { cursor:pointer; width:fit-content; padding:.45rem .2rem; }
+.orl-anuladas > summary { color:#45525e; font-weight:600; } .orl-anuladas[open] > summary { margin-bottom:.5rem; }
+.orl-anular { margin-top:.4rem; } .orl-anular > summary { color:#a12622; font-size:.92rem; }
+.orl-tra-anu { color:#5b6874; font-size:.88rem; }
+@media (max-width:640px) { .orl-datos { grid-template-columns:repeat(2,minmax(0,1fr)); } .orl-datos-or .orl-dato-ancho { grid-column:1 / -1; } .orl-ren > li { padding-left:0; } .orl-ren > li::before { position:static; display:inline-grid; margin-bottom:.3rem; } }
+/* Campo al que lleva la lista de chequeo de «Finalizar atención». */
+.orl-campo-falta, .orl-campo-falta:focus { outline:4px solid #f0ad00 !important; outline-offset:3px; }
