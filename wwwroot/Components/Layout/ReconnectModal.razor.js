@@ -62,7 +62,7 @@ async function retryWhenDocumentBecomesVisible() {
     }
 }
 
-// Antes de recargar se avisa y se cuentan 15 segundos a la vista: con otra ventana al frente espera, y no se da por cumplida si el equipo se congela.
+// Antes de recargar se avisa y se cuentan 15 segundos a la vista: con otra ventana al frente se detiene y al volver sigue donde iba, y no se da por cumplida si el equipo se congela.
 let recargando = false;
 function recargar() {
     if (recargando) return;
@@ -75,10 +75,11 @@ function recargar() {
     if (!reconnectModal.open) reconnectModal.showModal();
     const reloj = setInterval(() => {
         const ahora = Date.now(), espera = document.hidden || !document.hasFocus();
-        resta = espera ? total : resta - Math.min(200, Math.max(0, ahora - tic)); tic = ahora;
+        if (!espera) resta -= Math.min(200, Math.max(0, ahora - tic));
+        tic = ahora;
         const n = Math.max(0, Math.ceil(resta / 1000));
         caja.querySelector(".orl-recarga-num").textContent = n;
-        caja.querySelector(".orl-recarga-txt").textContent = espera ? "Al volver a esta ventana se recargará en " + n + " segundos" : "Se recargará en " + n + (n === 1 ? " segundo" : " segundos");
+        caja.querySelector(".orl-recarga-txt").textContent = espera ? "Al volver a esta ventana se recargará en " + n + (n === 1 ? " segundo" : " segundos") : "Se recargará en " + n + (n === 1 ? " segundo" : " segundos");
         caja.querySelector(".orl-recarga-barra > span").style.width = Math.max(0, resta / total * 100) + "%";
         if (n === 0) { clearInterval(reloj); location.reload(); }
     }, 100);

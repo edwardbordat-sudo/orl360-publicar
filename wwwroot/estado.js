@@ -34,13 +34,13 @@
   function irAIngreso() { s.salida = 0; location.href = "login?motivo=" + (s.reinicioSesion ? "reinicio" : "vencida"); }
   function restan() { return Math.max(0, Math.ceil(s.resta / 1000)); }
   function iniciarSalida() { s.salida = 1; s.resta = SEGUNDOS_SALIDA * 1000; s.tic = Date.now(); s.espera = false; }
-  // Los segundos solo se gastan mientras la persona los está viendo: con otra ventana o pestaña al frente la cuenta espera y al volver empieza otra vez en 5;
+  // Los segundos solo se gastan mientras la persona los está viendo: con otra ventana o pestaña al frente la cuenta se detiene y al volver sigue donde iba (no empieza de nuevo);
   // si el computador se congela o se suspende, cada paso descuenta como mucho un instante (no se usa la hora, que daría la cuenta por terminada).
   function contar() {
     if (!s.salida || s.sesion) return;
     var ahora = Date.now(), paso = Math.min(200, Math.max(0, ahora - s.tic)); s.tic = ahora;
     s.espera = document.hidden || !document.hasFocus();
-    if (s.espera) s.resta = SEGUNDOS_SALIDA * 1000; else s.resta -= paso;
+    if (!s.espera) s.resta -= paso;
   }
   function pintar() {
     var a = actual(), caja = document.getElementById("orl-sistema");
@@ -62,7 +62,7 @@
       document.body.appendChild(caja);
     }
     var cu = caja.querySelector(".orl-sistema-cuenta"); if (cu) { var r = " " + reloj(); if (cu.textContent !== r) cu.textContent = r; }
-    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = s.espera ? "Al volver a esta ventana tendrá " + n + " segundos antes de salir al ingreso" : "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) { sl.textContent = tx; caja.querySelector(".orl-sistema-num").textContent = n; } caja.querySelector(".orl-sistema-barra > span").style.width = Math.max(0, Math.min(100, s.resta / (SEGUNDOS_SALIDA * 10))) + "%"; if (n === 0 && !s.espera) irAIngreso(); }
+    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = s.espera ? "Al volver a esta ventana tendrá " + n + (n === 1 ? " segundo" : " segundos") + " antes de salir al ingreso" : "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) { sl.textContent = tx; caja.querySelector(".orl-sistema-num").textContent = n; } caja.querySelector(".orl-sistema-barra > span").style.width = Math.max(0, Math.min(100, s.resta / (SEGUNDOS_SALIDA * 10))) + "%"; if (n === 0 && !s.espera) irAIngreso(); }
   }
   function resaltar() { pintar(); var c = document.getElementById("orl-sistema"); if (!c) return; c.classList.remove("orl-sistema-llama"); void c.offsetWidth; c.classList.add("orl-sistema-llama"); }
 
