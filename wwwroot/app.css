@@ -1307,7 +1307,16 @@ html.orl-contraste body .orl-auth-card .orl-login h1 { color:#000; }
 /* Análisis y plan: cada campo es un bloque con su subtítulo destacado y separado del anterior */
 #sec-plan .orl-campo-cab { min-height:2.6rem; margin-bottom:.5rem; }
 #sec-plan .orl-campo-cab:not(:first-of-type) { margin-top:1.4rem; padding-top:1.1rem; border-top:1px solid #b9c9d8; }
-#sec-plan .orl-campo-cab .form-label { font-size:1.12rem; font-weight:800; color:#0b3a66; padding-left:.65rem; border-left:4px solid #0070E0; line-height:1.3; margin-right:auto; }
+#sec-plan .orl-campo-cab .form-label { margin-right:auto; }
+/* Subtítulos de toda la atención: el mismo estilo en todas las secciones; los nombres de campo quedan un nivel por debajo (seminegrilla, sin marca) */
+.orl-at-main .form-label { font-weight:600; color:#16324d; }
+.orl-at-main .form-label .text-muted { font-weight:400; }
+.orl-at-main .form-label.orl-sub, .orl-at-main .orl-campo-cab .form-label, .orl-at-main .orl-me-sub, .orl-at-main fieldset > legend.h6 {
+  font-size:1.12rem; font-weight:800; color:#0b3a66; padding-left:.65rem; border-left:4px solid #0070E0; line-height:1.3;
+}
+.orl-at-main .form-label.orl-sub { margin-bottom:.5rem; }
+.orl-at-main .orl-me-tit, .orl-at-main .orl-sint-tit, .orl-at-main .orl-dic-sum, .orl-at-main .orl-me-ref > summary, .orl-at-main .orl-sum-sub { font-size:1.12rem; font-weight:800; color:#0b3a66; }
+.orl-at-main fieldset.row > legend.h6 { margin-left:.25rem; padding-right:0; width:auto; flex:0 0 100%; }
 textarea[data-autoalto] { resize:vertical; overflow-y:auto; min-height:5.5rem; }
 
 /* Menú «Más» de las filas: se muestra sobre la tabla (position:fixed lo calcula tema.js) y no se corta dentro del área con scroll */
