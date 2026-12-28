@@ -134,7 +134,7 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && raiz()) cargar(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarTodo(null); });
   function iniciar() {
-    if (!raiz()) return;
+    if (!raiz()) { if (timer) { clearInterval(timer); timer = null; } return; }
     var cont = document.querySelector("[data-novedades]");
     if (cont) { var v = null; try { v = localStorage.getItem("orl.novedades.visto"); } catch (x) {} var p = document.querySelector("[data-nov-n]"); if (p) p.hidden = (v === cont.getAttribute("data-ultima")); }
     var n0 = document.querySelector("[data-notif-n]"); ultimoConteo = n0 && !n0.hidden ? parseInt(n0.textContent, 10) || 0 : 0;
