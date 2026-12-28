@@ -1794,3 +1794,35 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-tra-orden { flex:1 1 auto; max-width:34rem; }
 .orl-tra-orden .form-select { flex:1 1 14rem; width:auto; min-width:0; }
 .orl-orden-det[open] > summary .orl-orden-res { display:none; }
+
+/* Panel de administración: aviso cuando se pierde la conexión con el servidor (ReconnectModal). Solo se ve el texto del estado en curso. */
+#components-reconnect-modal { width:min(26rem,92vw); margin:20vh auto; padding:1.6rem; border:0; border-radius:1rem; background:#fff; color:#0B2238; box-shadow:0 12px 32px rgba(11,34,56,.35); }
+#components-reconnect-modal::backdrop { background:rgba(11,34,56,.45); }
+#components-reconnect-modal p { margin:0; text-align:center; }
+.components-reconnect-container { display:flex; flex-direction:column; align-items:center; gap:1rem; }
+.components-reconnect-container > * { display:none; }
+.components-reconnect-show .components-reconnect-first-attempt-visible, .components-reconnect-retrying .components-reconnect-repeated-attempt-visible,
+.components-reconnect-failed .components-reconnect-failed-visible, .components-reconnect-paused .components-pause-visible,
+.components-reconnect-resume-failed .components-resume-failed-visible { display:block; }
+.components-reconnect-show .components-rejoining-animation, .components-reconnect-retrying .components-rejoining-animation { display:block; width:2.6rem; height:2.6rem; border:.3rem solid #d5e2f7; border-top-color:#1d55c4; border-radius:50%; animation:orl-girar 1s linear infinite; }
+@keyframes orl-girar { to { transform:rotate(360deg); } }
+#components-reconnect-modal button { border:0; border-radius:2rem; padding:.6rem 1.6rem; background:#0070E0; color:#fff; font-weight:700; }
+#components-reconnect-modal.orl-recargando .components-reconnect-container > * { display:none; }
+#components-reconnect-modal.orl-recargando #orl-recarga { display:grid; justify-items:center; gap:.7rem; width:100%; }
+.orl-recarga-num { display:grid; place-items:center; width:3.4rem; height:3.4rem; border-radius:50%; background:#1d55c4; color:#fff; font-size:1.9rem; font-weight:800; }
+.orl-recarga-txt { font-weight:700; color:#0b3a66; }
+.orl-recarga-barra { width:100%; height:.6rem; border-radius:1rem; background:#d5e2f7; overflow:hidden; }
+.orl-recarga-barra > span { display:block; height:100%; background:#1d55c4; }
+
+/* Tickets de soporte: toda la fila lleva color según el estado y la urgencia. */
+.tk-abierto.tk-bloqueante { --tk:#ffc9ce; --tk-b:#c62d3d; } .tk-abierto.tk-alta { --tk:#ffdcb3; --tk-b:#d9730d; }
+.tk-abierto.tk-normal { --tk:#fff3c4; --tk-b:#c99a00; } .tk-abierto.tk-baja { --tk:#ffffff; --tk-b:#8fa3b5; }
+.tk-pruebas { --tk:#c9ecf5; --tk-b:#12829c; } .tk-cerrado { --tk:#d3d9df; --tk-b:#8794a1; }
+.tk-pruebas.tk-bloqueante { --tk-b:#c62d3d; } .tk-pruebas.tk-alta { --tk-b:#d9730d; }
+.table tr.tk-fila > td { background-color:var(--tk) !important; color:#14202b; border-bottom:2px solid #fff; }
+.table tr.tk-fila > td:first-child { border-left:.45rem solid var(--tk-b); padding-left:.6rem; font-weight:700; }
+.table tr.tk-fila.tk-cerrado > td { color:#45525e; }
+.table tr.tk-fila:hover > td { filter:brightness(.96); }
+.table tr.tk-fila .btn-outline-primary:not(:hover) { background:#fff; }
+.tk-leyenda { display:flex; flex-wrap:wrap; gap:.4rem; }
+.tk-leyenda > span { background:var(--tk); color:#14202b; border-left:.35rem solid var(--tk-b); border-radius:.3rem; padding:.1rem .55rem; }

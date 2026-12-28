@@ -2,7 +2,7 @@
    Solo cuando la sesión ya se cerró lleva al ingreso, tras una cuenta de 5 segundos que se puede detener si hay algo escrito; en los demás casos nunca recarga ni saca a la persona. Lo alimenta la consulta periódica de campana.js. */
 (function () {
   "use strict";
-  var s = { arranque: null, fallos: 0, caida: false, nueva: null, reinicio: false, sesion: true, motivo: "", aviso: null, hasta: 0, visto: "", clave: "", salida: 0, escribio: false, bienEn: Date.now(), pideEn: 0, comprobando: 0, paso: false };
+  var s = { arranque: null, fallos: 0, caida: false, nueva: null, reinicio: false, sesion: true, motivo: "", aviso: null, hasta: 0, visto: "", clave: "", salida: 0, resta: 0, tic: 0, espera: false, escribio: false, bienEn: Date.now(), pideEn: 0, comprobando: 0, paso: false };
   var SEGUNDOS_SALIDA = 5;
   function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
   function boton(texto, clase, f) { var b = el("button", "btn btn-sm " + clase, texto); b.type = "button"; b.addEventListener("click", f); return b; }
@@ -32,7 +32,16 @@
     return null;
   }
   function irAIngreso() { s.salida = 0; location.href = "login?motivo=" + (s.reinicioSesion ? "reinicio" : "vencida"); }
-  function restan() { return Math.max(0, Math.ceil((s.salida - Date.now()) / 1000)); }
+  function restan() { return Math.max(0, Math.ceil(s.resta / 1000)); }
+  function iniciarSalida() { s.salida = 1; s.resta = SEGUNDOS_SALIDA * 1000; s.tic = Date.now(); s.espera = false; }
+  // Los segundos solo se gastan mientras la persona los está viendo: con otra ventana o pestaña al frente la cuenta espera y al volver empieza otra vez en 5;
+  // si el computador se congela o se suspende, cada paso descuenta como mucho un instante (no se usa la hora, que daría la cuenta por terminada).
+  function contar() {
+    if (!s.salida || s.sesion) return;
+    var ahora = Date.now(), paso = Math.min(200, Math.max(0, ahora - s.tic)); s.tic = ahora;
+    s.espera = document.hidden || !document.hasFocus();
+    if (s.espera) s.resta = SEGUNDOS_SALIDA * 1000; else s.resta -= paso;
+  }
   function pintar() {
     var a = actual(), caja = document.getElementById("orl-sistema");
     if (!a) { if (caja) caja.remove(); s.clave = ""; return; }
@@ -53,7 +62,7 @@
       document.body.appendChild(caja);
     }
     var cu = caja.querySelector(".orl-sistema-cuenta"); if (cu) { var r = " " + reloj(); if (cu.textContent !== r) cu.textContent = r; }
-    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) { sl.textContent = tx; caja.querySelector(".orl-sistema-num").textContent = n; } caja.querySelector(".orl-sistema-barra > span").style.width = Math.max(0, Math.min(100, (s.salida - Date.now()) / (SEGUNDOS_SALIDA * 10))) + "%"; if (n === 0 && !document.hidden) irAIngreso(); }
+    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = s.espera ? "Al volver a esta ventana tendrá " + n + " segundos antes de salir al ingreso" : "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) { sl.textContent = tx; caja.querySelector(".orl-sistema-num").textContent = n; } caja.querySelector(".orl-sistema-barra > span").style.width = Math.max(0, Math.min(100, s.resta / (SEGUNDOS_SALIDA * 10))) + "%"; if (n === 0 && !s.espera) irAIngreso(); }
   }
   function resaltar() { pintar(); var c = document.getElementById("orl-sistema"); if (!c) return; c.classList.remove("orl-sistema-llama"); void c.offsetWidth; c.classList.add("orl-sistema-llama"); }
 
@@ -76,7 +85,7 @@
       fetch("health", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (h) {
         if (!h) { window.orlSistema.fallo(); return; }
         if (!dentro() || !s.sesion) return;
-        s.fallos = 0; s.caida = false; s.sesion = false; s.salida = Date.now() + SEGUNDOS_SALIDA * 1000;
+        s.fallos = 0; s.caida = false; s.sesion = false; iniciarSalida();
         s.reinicioSesion = !!s.arranque && h.arranque !== s.arranque;
         s.motivo = s.reinicioSesion
           ? (h.version !== s.version ? "La aplicación se actualizó a la versión " + h.version + "." : "La aplicación se reinició.")
@@ -107,8 +116,6 @@
       pintar();
     });
   }
-  // La cuenta solo corre a la vista: con la pestaña en segundo plano espera, y al volver empieza otra vez en 5.
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && s.salida) { s.salida = Date.now() + SEGUNDOS_SALIDA * 1000; pintar(); } });
   // Sin servidor o sin sesión, enviar un formulario o cambiar de página haría perder lo escrito: se detiene y se señala el aviso.
   window.addEventListener("submit", function (e) { if (s.paso || !dentro()) return;
     if (s.caida || !s.sesion) { e.preventDefault(); e.stopImmediatePropagation(); resaltar(); return; }
@@ -124,5 +131,5 @@
     if (perdida) resaltar(); else comprobar(function () { if (a.isConnected) a.click(); });
   }, true);
   window.addEventListener("offline", function () { if (document.querySelector("[data-notif]")) { s.caida = true; pintar(); } });
-  setInterval(function () { if (s.clave || s.aviso) pintar(); }, 100);
+  setInterval(function () { contar(); if (s.clave || s.aviso) pintar(); }, 100);
 })();
