@@ -1304,6 +1304,10 @@ html.orl-contraste body .orl-auth-card .orl-login h1 { color:#000; }
 .orl-campo-cab { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .75rem; margin-bottom:.3rem; }
 .orl-campo-cab .form-label { margin:0; }
 .orl-campo-cab .orl-plantilla-sel { max-width:100%; }
+/* Análisis y plan: cada campo es un bloque con su subtítulo destacado y separado del anterior */
+#sec-plan .orl-campo-cab { min-height:2.6rem; margin-bottom:.5rem; }
+#sec-plan .orl-campo-cab:not(:first-of-type) { margin-top:1.4rem; padding-top:1.1rem; border-top:1px solid #b9c9d8; }
+#sec-plan .orl-campo-cab .form-label { font-size:1.12rem; font-weight:800; color:#0b3a66; padding-left:.65rem; border-left:4px solid #0070E0; line-height:1.3; margin-right:auto; }
 textarea[data-autoalto] { resize:vertical; overflow-y:auto; min-height:5.5rem; }
 
 /* Menú «Más» de las filas: se muestra sobre la tabla (position:fixed lo calcula tema.js) y no se corta dentro del área con scroll */
@@ -1740,6 +1744,13 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 @media (prefers-reduced-motion: reduce) { .orl-sistema-llama { animation:none; outline:3px solid #0070E0; } .orl-sistema-giro { animation-duration:3s; } }
 @media print { .orl-sistema { display:none !important; } }
 /* Datos de la orden: tras guardarlos quedan plegados en un enlace pequeño. */
+/* Medicamentos: el formulario queda contraído tras el botón «+ Agregar medicamento» */
+.orl-rx-acc { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.orl-rx-form[open] { flex:1 0 100%; min-width:0; }
+.orl-rx-form > summary.btn { display:inline-flex; align-items:center; justify-content:center; list-style:none; width:auto; }
+.orl-rx-form > summary::-webkit-details-marker { display:none; }
+.orl-rx-form[open] > summary { margin-bottom:.8rem; }
+.orl-rx-form[open] .orl-rx-abrir, .orl-rx-form:not([open]) .orl-rx-cerrar { display:none; }
 .orl-or-datos > summary { cursor:pointer; font-weight:600; }
 .orl-or-datos:not([open]) > summary { font-weight:400; font-size:.9rem; color:var(--orl-accent); }
 /* Órdenes: cada una se pliega; contraída muestra el tipo, el estado y sus renglones. */
