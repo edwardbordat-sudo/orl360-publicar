@@ -1882,3 +1882,10 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 /* Los botones que son enlaces no centran solos su texto cuando tienen altura mínima (un <button> sí). */
 a.btn, summary.btn, label.btn { align-content:center; }
 .orl-actionbar a.btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+/* Administración: carpeta de archivos */
+.orl-alm { margin:0 0 1rem; display:grid; gap:.4rem; } .orl-alm > div { display:grid; grid-template-columns:12rem 1fr; gap:.25rem .75rem; } .orl-alm dt { font-weight:600; } .orl-alm dd { margin:0; }
+.orl-alm code, .orl-alm-valor code { overflow-wrap:anywhere; color:var(--orl-ink); font-size:1rem; }
+.orl-alm-pasos { margin:0; padding-left:1.3rem; display:grid; gap:1rem; }
+.orl-alm-valor { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .75rem; margin-top:.4rem; } .orl-alm-valor > span { min-width:4rem; font-weight:600; }
+.orl-alm-res { margin:.5rem 0 0; font-weight:600; }
+@media (max-width:640px) { .orl-alm > div { grid-template-columns:1fr; } }
