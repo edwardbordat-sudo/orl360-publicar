@@ -472,6 +472,13 @@
   if (document.readyState !== "loading") preparar();
 })();
 
+/* Botón que además abre WhatsApp con el mensaje escrito: [data-wa="enlace"], solo si la casilla [data-wa-si="#id"] está marcada. Se abre en el mismo clic para que el navegador no lo bloquee. */
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-wa]"); if (!b || b.disabled) return;
+  var c = document.querySelector(b.getAttribute("data-wa-si") || "x-nada");
+  if (c && c.checked && b.getAttribute("data-wa").indexOf("https://wa.me/") === 0) window.open(b.getAttribute("data-wa"), "_blank", "noopener");
+}, true);
+
 /* Si el formulario de una ventana emergente devuelve un error, la ventana se vuelve a abrir para corregirlo; si se guardó bien, queda cerrada. */
 (function () {
   var CLAVE = "orl-dlg-enviado";

@@ -73,11 +73,12 @@
     if (max > ultimoId) { ultimoId = max; guardarUltimo(); }
     if (nuevas.length) { cola = cola.concat(nuevas); if (!mostrando) siguienteAviso(); }
   }
-  var sistema = window.orlSistema || { bien: function () {}, fallo: function () {}, sinSesion: function () {} };
+  var sistema = window.orlSistema || { bien: function () {}, fallo: function () {}, sinSesion: function () {}, pide: function () {} };
   // Consulta con tiempo límite: mientras el servidor se reinicia puede dejar la petición esperando.
   async function pedir(url) {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 12000);
     try {
+      sistema.pide();
       var r = await fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" }, signal: c.signal });
       if (r.status === 401 || (r.redirected && /\/login$/.test(new URL(r.url).pathname))) { sistema.sinSesion(); return null; }
       if (r.status >= 502 && r.status <= 504) { sistema.fallo(); return null; }
