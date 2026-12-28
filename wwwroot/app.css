@@ -1902,3 +1902,12 @@ a.btn, summary.btn, label.btn { align-content:center; }
 .orl-adj-origen { display:inline-block; padding:.1rem .6rem; border-radius:1rem; font-size:.8rem; font-weight:700; background:#E4E8EC; color:#33475B; }
 .orl-adj-origen.orl-adj-hc { background:#DCEBFF; color:#0B3D91; }
 .orl-adj-obs { flex-basis:100%; color:#33475B; overflow-wrap:anywhere; white-space:pre-line; }
+
+/* Calendario: «+» en cada día para crear un espacio o la agenda de todo el día */
+.orl-cal-celda { position:relative; display:flex; min-width:0; }
+.orl-cal-celda > .orl-cal-dia { flex:1 1 auto; min-width:0; }
+.orl-cal-mas { position:absolute; top:5px; right:5px; width:1.7rem; height:1.7rem; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid #0b6fd6; background:#fff; color:#0b6fd6; font-size:1.1rem; font-weight:700; line-height:1; text-decoration:none; opacity:.65; }
+.orl-cal-mas:hover, .orl-cal-mas:focus-visible, .orl-cal-celda:hover .orl-cal-mas { opacity:1; }
+.orl-cal-mas:hover, .orl-cal-mas:focus-visible { background:#0b6fd6; color:#fff; }
+@media (max-width: 700px) { .orl-cal-mas { display:none; } }
+@media print { .orl-cal-mas { display:none !important; } }

@@ -39,6 +39,6 @@
   // Los datos del paciente se proponen solo cuando firma el paciente
   var quien = form.querySelector('[data-con-firmante]');
   if (quien) quien.addEventListener('change', function () {
-    form.querySelectorAll('[data-con-paciente]').forEach(function (i) { var p = i.dataset.conPaciente; if (quien.value === 'Paciente') { if (!i.value) i.value = p; } else if (i.value === p) i.value = ''; });
+    form.querySelectorAll('[data-con-paciente]').forEach(function (i) { var p = i.dataset.conPaciente; if (quien.value === 'Paciente') { if (p) i.value = p; } else if (i.value === p) i.value = ''; });
   });
 })();
