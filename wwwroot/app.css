@@ -1911,3 +1911,10 @@ a.btn, summary.btn, label.btn { align-content:center; }
 .orl-cal-mas:hover, .orl-cal-mas:focus-visible { background:#0b6fd6; color:#fff; }
 @media (max-width: 700px) { .orl-cal-mas { display:none; } }
 @media print { .orl-cal-mas { display:none !important; } }
+
+/* Central: reglas CUPS */
+.orl-rc-dos { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap:1rem; margin-bottom:1rem; align-items:start; }
+.orl-rc-lista { list-style:none; margin:0; padding:0; }
+.orl-rc-lista li { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.4rem .25rem; border-bottom:1px solid #d5dfe8; }
+.orl-rc-lista li .btn { flex:none; }
+.orl-rc-quitada > span { color:#5b6b7a; }
