@@ -1852,3 +1852,5 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-campo-falta, .orl-campo-falta:focus { outline:4px solid #f0ad00 !important; outline-offset:3px; }
 /* Aviso de órdenes sin emitir, con el botón para emitirlas todas. */
 .orl-tra-pend { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem; background:#fff8e1; border:1px solid #f0ad00; border-radius:.7rem; padding:.7rem 1rem; margin-bottom:1rem; color:#3d2f00; }
+/* Diagnósticos de la historia impresa: el código ocupa solo lo necesario y el resto es para el nombre. */
+.hc-dx tr > :nth-child(-n+2) { width:1%; white-space:nowrap; padding-right:1.2rem; }
