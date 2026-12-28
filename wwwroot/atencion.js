@@ -179,7 +179,7 @@
   var KEY = 'orl-at-pos:', formAt = document.getElementById('atencion-form');
   // también al agregar/quitar medicamentos u órdenes (formulario del panel de tratamiento, que está fuera de «atencion-form»)
   document.addEventListener('submit', function (e) {
-    var f = e.target; if (!f || !(f === formAt || (f.closest && f.closest('#sec-tratamiento')))) return;
+    var f = e.target; if (!f || !(f === formAt || (f.closest && f.closest('#sec-tratamiento, #sec-adjuntos, #sec-consentimientos')))) return;
     var i = enlaces.findIndex(function (a) { return a.getAttribute('aria-current') === 'location'; });
     var s = i >= 0 ? secciones[i] : null;
     if (!s) return;
