@@ -1769,4 +1769,7 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-or-datos:not([open]) > summary { font-weight:400; font-size:.9rem; color:var(--orl-accent); }
 /* Órdenes: cada una se pliega; contraída muestra el tipo, el estado y sus renglones. */
 .orl-orden-det > summary { cursor:pointer; }
+.orl-tra-nuevo { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; }
+.orl-tra-orden { flex:0 1 34rem; min-width:0; }
+.orl-tra-orden .form-select { flex:1 1 14rem; width:auto; min-width:0; }
 .orl-orden-det[open] > summary .orl-orden-res { display:none; }
