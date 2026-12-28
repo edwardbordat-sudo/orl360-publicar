@@ -171,6 +171,7 @@ html.orl-contraste .orl-auth-card { background:#fff; border:2px solid #000; back
 .orl-tabla th { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:#4a5966; }
 .orl-avatar { display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; background:var(--orl-accent); color:#fff; font-weight:700; margin-right:.5rem; }
 .orl-row-acc { white-space:normal; }
+.orl-row-acc > .btn { margin-right:.3rem; }
 @media (max-width: 991.98px) {
   .orl-ag-grid { grid-template-columns:1fr; }
   .orl-cita { grid-template-columns:4.2rem minmax(0,1fr); }
@@ -1896,3 +1897,7 @@ a.btn, summary.btn, label.btn { align-content:center; }
 .orl-con-nuevo button[type=submit], .orl-con-lienzo { scroll-margin-bottom:9rem; }
 .orl-con-lienzo { display:block; width:100%; max-width:640px; height:240px; border:2px dashed #7f95ab; border-radius:.6rem; background:#fff; touch-action:none; cursor:crosshair; }
 .orl-con-rev { color:#8a1c1c; background:#fde8e8; }
+
+/* Archivos del paciente: de dónde salió cada uno */
+.orl-adj-origen { display:inline-block; padding:.1rem .6rem; border-radius:1rem; font-size:.8rem; font-weight:700; background:#E4E8EC; color:#33475B; }
+.orl-adj-origen.orl-adj-hc { background:#DCEBFF; color:#0B3D91; }
