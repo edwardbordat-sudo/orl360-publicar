@@ -1741,6 +1741,10 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-sistema { position:fixed; z-index:2600; top:.75rem; left:50%; transform:translateX(-50%); width:min(46rem, calc(100vw - 1.5rem)); display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; padding:.9rem 1.1rem; background:#fff; color:#0B2238; border:1px solid #c9d6e2; border-left:6px solid #0070E0; border-radius:.85rem; box-shadow:0 12px 32px rgba(11,34,56,.32); }
 .orl-sistema-cuerpo { flex:1 1 18rem; display:flex; flex-direction:column; gap:.15rem; }
 .orl-sistema-cuenta { font-variant-numeric:tabular-nums; }
+.orl-sistema-num { flex:0 0 auto; display:grid; place-items:center; width:3.4rem; height:3.4rem; border-radius:50%; background:#C62F3B; color:#fff; font-size:1.9rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+.orl-sistema-num + .orl-sistema-cuerpo { flex-basis:13rem; }
+.orl-sistema-barra { flex:0 0 100%; height:.6rem; border-radius:1rem; background:#f0cdd0; overflow:hidden; }
+.orl-sistema-barra > span { display:block; height:100%; border-radius:inherit; background:#C62F3B; }
 .orl-sistema-salida { font-weight:700; color:#a3202c; font-variant-numeric:tabular-nums; }
 .orl-sistema-aviso { border-left-color:#C77700; background:#fff8ec; }
 .orl-sistema-grave { border-left-color:#C62F3B; background:#fff4f4; }

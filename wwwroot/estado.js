@@ -41,16 +41,18 @@
       caja = el("div", "orl-sistema orl-sistema-" + a.tipo + (a.corto ? " orl-sistema-corto" : "")); caja.id = "orl-sistema";
       caja.setAttribute("role", a.tipo === "listo" || a.corto ? "status" : "alert");
       if (a.espera) { var g = el("span", "orl-sistema-giro"); g.setAttribute("aria-hidden", "true"); caja.appendChild(g); }
+      if (a.saliendo) { var nu = el("span", "orl-sistema-num", String(restan())); nu.setAttribute("aria-hidden", "true"); caja.appendChild(nu); }
       var cuerpo = el("div", "orl-sistema-cuerpo"), tit = el("strong", "", a.titulo);
       if (a.cuenta) { var c = el("span", "orl-sistema-cuenta", " " + reloj()); c.setAttribute("aria-live", "off"); tit.appendChild(c); }
       cuerpo.appendChild(tit); if (a.texto) cuerpo.appendChild(el("span", "", a.texto));
       if (a.saliendo) { var sa = el("span", "orl-sistema-salida"); sa.setAttribute("aria-live", "off"); cuerpo.appendChild(sa); }
       caja.appendChild(cuerpo);
       (a.botones || []).forEach(function (b) { caja.appendChild(boton(b[0], b[1], b[2])); });
+      if (a.saliendo) { var ba = el("span", "orl-sistema-barra"); ba.setAttribute("aria-hidden", "true"); ba.appendChild(el("span")); caja.appendChild(ba); }
       document.body.appendChild(caja);
     }
     var cu = caja.querySelector(".orl-sistema-cuenta"); if (cu) { var r = " " + reloj(); if (cu.textContent !== r) cu.textContent = r; }
-    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) sl.textContent = tx; if (n === 0) irAIngreso(); }
+    var sl = caja.querySelector(".orl-sistema-salida"); if (sl) { var n = restan(), tx = "Saldrá al ingreso en " + n + (n === 1 ? " segundo" : " segundos"); if (sl.textContent !== tx) { sl.textContent = tx; caja.querySelector(".orl-sistema-num").textContent = n; } caja.querySelector(".orl-sistema-barra > span").style.width = Math.max(0, Math.min(100, (s.salida - Date.now()) / (SEGUNDOS_SALIDA * 10))) + "%"; if (n === 0) irAIngreso(); }
   }
   function resaltar() { pintar(); var c = document.getElementById("orl-sistema"); if (!c) return; c.classList.remove("orl-sistema-llama"); void c.offsetWidth; c.classList.add("orl-sistema-llama"); }
 
@@ -94,5 +96,5 @@
     e.preventDefault(); e.stopImmediatePropagation(); resaltar();
   }, true);
   window.addEventListener("offline", function () { if (document.querySelector("[data-notif]")) { s.caida = true; pintar(); } });
-  setInterval(function () { if (s.clave || s.aviso) pintar(); }, 1000);
+  setInterval(function () { if (s.clave || s.aviso) pintar(); }, 100);
 })();
