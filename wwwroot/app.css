@@ -1827,7 +1827,7 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 
 /* Prescripciones y órdenes: una tarjeta por documento (el color dice el estado), cada dato con su título y las anuladas plegadas al final. */
 .orl-doc { background:#fff; border:1px solid #c9d6e2; border-left:6px solid #8794a1; border-radius:.7rem; padding:.8rem 1rem; margin-bottom:1rem; }
-.orl-doc-emitida { border-left-color:#198754; } .orl-doc-borrador { border-left-color:#f0ad00; }
+.orl-doc-emitida { border-left-color:#198754; } .orl-doc-borrador { border-left-color:#f0ad00; } .orl-doc-noemitida { border-left-color:#8794a1; }
 .orl-doc-cab { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; margin-bottom:.6rem; color:#0b3a66; font-weight:700; }
 .orl-doc-n { margin-left:auto; font-size:.9rem; font-weight:400; color:#4a5966; }
 .orl-ren { list-style:none; counter-reset:ren; margin:0 0 .6rem; padding:0; }
