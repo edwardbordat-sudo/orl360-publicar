@@ -593,8 +593,6 @@ a.orl-fila-nombre:hover { color:var(--orl-accent); text-decoration:underline; }
 .firma-bloque .firma-linea { border-top:1.5px solid #17222e; margin:.1rem 0 .25rem; }
 
 /* Impresión de una atención */
-.orl-imp-barra { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; max-width:820px; margin:0 auto 1rem; }
-.orl-imp-sep { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; width:100%; padding-top:.5rem; border-top:1px solid var(--orl-line); }
 .at-sub { margin:.1rem 0 0; color:#4a5966; font-size:.95rem; }
 .hc-at .hc-titulo { align-items:flex-start; }
 .at-ident { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
@@ -1854,3 +1852,20 @@ html body a.orl-dir-enlace { display:inline; padding:0; border:0; background:non
 .orl-tra-pend { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem; background:#fff8e1; border:1px solid #f0ad00; border-radius:.7rem; padding:.7rem 1rem; margin-bottom:1rem; color:#3d2f00; }
 /* Diagnósticos de la historia impresa: el código ocupa solo lo necesario y el resto es para el nombre. */
 .hc-dx tr > :nth-child(-n+2) { width:1%; white-space:nowrap; padding-right:1.2rem; }
+/* Imprimir y enviar la historia: dos bloques parejos y, debajo, cada documento por grupo. */
+.orl-imp { max-width:820px; margin:0 auto 1rem; padding:1rem 1.15rem; }
+.orl-imp h2 { font-size:1rem; font-weight:700; margin:0; }
+.orl-imp-cab { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+.orl-imp-num { font-weight:600; }
+.orl-imp-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem 1.75rem; margin-top:1rem; }
+.orl-imp-bloque { display:flex; flex-direction:column; gap:.55rem; min-width:0; }
+.orl-imp-correo { display:flex; gap:.5rem; } .orl-imp-correo .form-control { flex:1; min-width:0; }
+.orl-imp-docs { margin-top:1rem; padding-top:.9rem; border-top:1px solid var(--orl-line); }
+.orl-imp-docs dl { margin:.6rem 0 0; display:grid; gap:.5rem; }
+.orl-imp-docs dl > div { display:grid; grid-template-columns:8.5rem 1fr; gap:.5rem; align-items:center; }
+.orl-imp-docs dt { font-weight:600; } .orl-imp-docs dd { margin:0; display:flex; flex-wrap:wrap; gap:.4rem; }
+.orl-imp-docs dd a { display:inline-flex; align-items:center; min-height:2.5rem; padding:.3rem .85rem; border:1px solid var(--orl-line); border-radius:.5rem; background:#fff; color:var(--orl-turq-txt); font-weight:600; text-decoration:none; }
+.orl-imp-docs dd a:hover { border-color:var(--orl-turq); text-decoration:underline; }
+.orl-imp-nota { margin:.9rem 0 0; font-size:.92rem; }
+@media (max-width:560px) { .orl-imp-docs dl > div { grid-template-columns:1fr; gap:.25rem; } }
+@media print { .orl-imp { display:none !important; } }
