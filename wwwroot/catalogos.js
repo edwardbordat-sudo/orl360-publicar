@@ -25,6 +25,17 @@
     var u = []; m.forEach(function (x) { x = x.replace(/\s+/g, ''); if (u.indexOf(x) < 0) u.push(x); });
     return u.join(' + ');
   }
+  // Pone un diagnóstico en la primera fila libre (muestra otra fila si hace falta) y devuelve su campo de código; null si ya están todas ocupadas.
+  window.orlAgregarDx = function (h) {
+    var libre = null;
+    for (var k = 1; k <= 20 && !libre; k++) { var c = document.getElementById('Dx' + k + 'Cod'); if (!c) break; if (!c.value.trim()) libre = c; }
+    if (!libre) return null;
+    var fila = libre.closest('[data-dx-fila]'); if (fila) fila.hidden = false;
+    var desc = document.getElementById('Dx' + libre.getAttribute('data-cie10-grupo') + 'Desc');
+    libre.value = h.codigo; desc.value = h.descripcion;
+    [libre, desc].forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    return libre;
+  };
   function elegir(h) {
     if (h.forma) {   // campo «Forma farmacéutica»: solo se escribe la forma, nunca un medicamento
       actual.value = h.forma; actual.dispatchEvent(new Event('input', { bubbles: true })); actual.dispatchEvent(new Event('change', { bubbles: true }));
@@ -32,14 +43,8 @@
     }
     var g = actual.getAttribute('data-' + tipoActual.attr + '-grupo');
     if (g === '0') {   // buscador general de diagnósticos: va a la primera fila libre (se muestra otra fila si hace falta)
-      var libre = null;
-      for (var k = 1; k <= 20 && !libre; k++) { var c = document.getElementById('Dx' + k + 'Cod'); if (!c) break; if (!c.value.trim()) libre = c; }
-      if (!libre) { actual.value = ''; cerrar(); var av = document.getElementById('dx-agregar'); if (av) av.focus(); return; }
-      var fila = libre.closest('[data-dx-fila]'); if (fila) fila.hidden = false;
-      g = libre.getAttribute('data-cie10-grupo'); actual.value = '';
-      var cod0 = libre, desc0 = document.getElementById('Dx' + g + 'Desc');
-      cod0.value = h.codigo; desc0.value = h.descripcion;
-      [cod0, desc0].forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+      var cod0 = window.orlAgregarDx(h); actual.value = '';
+      if (!cod0) { cerrar(); var av = document.getElementById('dx-agregar'); if (av) av.focus(); return; }
       cerrar(); cod0.focus(); return;
     }
     var sel = function (campo) { return document.querySelector('[data-' + tipoActual.attr + '="' + campo + '"][data-' + tipoActual.attr + '-grupo="' + g + '"]'); };
@@ -167,4 +172,46 @@
   document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.matches && t.matches('[data-cum="via"]')) { if (!t.value.trim()) mostrar(t); } else if (lista && !lista.contains(t)) cerrar(); });
   document.addEventListener('keydown', function (e) { var t = e.target; if (lista && t && t.matches && t.matches('[data-cum="via"]') && e.key === 'ArrowDown') { e.preventDefault(); lista.firstChild.focus(); } });
   document.addEventListener('click', function (e) { if (lista && !lista.contains(e.target) && !(e.target.matches && e.target.matches('[data-cum="via"]'))) cerrar(); });
+})();
+
+/* «Mostrar diagnósticos»: lista los configurados para el CUPS de la consulta (o todo el catálogo) y los agrega a la atención sin cerrar la ventana. */
+(function () {
+  var caja = document.querySelector('[data-dx-lista]'), abrir = document.getElementById('dx-mostrar');
+  if (!caja || !abrir || caja.dataset.orlInit) return; caja.dataset.orlInit = '1';
+  var url = document.baseURI.replace(/[^/]*$/, '') + caja.getAttribute('data-dx-lista');
+  var info = document.getElementById('orl-dxl-info'), vista = document.getElementById('orl-dxl-vista'), q = document.getElementById('orl-dxl-q'), ul = document.getElementById('orl-dxl-items'), mas = document.getElementById('orl-dxl-mas');
+  var todos = false, pag = 1, seq = 0, timer = null;
+  function usados() { return Array.prototype.map.call(document.querySelectorAll('[data-dx-fila] input[data-cie10="cod"]'), function (c) { return c.value.trim().toUpperCase(); }); }
+  function marcar(b, si) { b.disabled = si; b.textContent = si ? '✓ Agregado' : 'Agregar'; }
+  function fila(x, ya) {
+    var li = document.createElement('li'), cod = document.createElement('code'), d = document.createElement('span'), b = document.createElement('button');
+    cod.textContent = x.codigo; d.textContent = x.descripcion; b.type = 'button'; b.className = 'btn btn-sm btn-outline-primary'; b.setAttribute('aria-label', 'Agregar ' + x.codigo + ' ' + x.descripcion);
+    marcar(b, ya.indexOf(x.codigo) >= 0);
+    b.addEventListener('click', function () {
+      if (window.orlAgregarDx({ codigo: x.codigo, descripcion: x.descripcion })) { marcar(b, true); q.focus(); }
+      else info.textContent = 'Ya están ocupados todos los renglones de diagnóstico: quite uno para agregar otro.';
+    });
+    li.append(cod, d, b); return li;
+  }
+  async function cargar(nueva) {
+    if (nueva) pag = 1;
+    var n = ++seq; mas.disabled = true;
+    try {
+      var r = await fetch(url + '?q=' + encodeURIComponent(q.value.trim()) + '&todos=' + todos + '&pag=' + pag, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+      if (n !== seq) return;
+      if (!r.ok) throw new Error(r.status);
+      var d = await r.json(); if (n !== seq) return;
+      if (nueva) ul.textContent = '';
+      var ya = usados(); d.items.forEach(function (x) { ul.appendChild(fila(x, ya)); });
+      vista.hidden = !d.configurados;
+      Array.prototype.forEach.call(vista.querySelectorAll('button'), function (b) { var es = (b.getAttribute('data-dxl-todos') === '1') === todos; b.classList.toggle('btn-primary', es); b.classList.toggle('btn-outline-primary', !es); b.setAttribute('aria-pressed', es); });
+      var cuantos = d.total === 0 ? 'No hay diagnósticos con ese filtro.' : d.total + (d.total === 1 ? ' diagnóstico' : ' diagnósticos') + (ul.children.length < d.total ? ' (se muestran ' + ul.children.length + ')' : '') + '.';
+      info.textContent = (d.soloCups ? 'Configurados para el CUPS ' + d.cups + ' de la consulta. ' : d.configurados ? 'Todo el catálogo CIE-10. ' : d.cups ? 'El CUPS ' + d.cups + ' no tiene diagnósticos configurados: se muestra todo el catálogo. ' : 'La consulta no tiene CUPS: se muestra todo el catálogo. ') + cuantos;
+      mas.hidden = ul.children.length >= d.total; mas.disabled = false;
+    } catch (e) { if (n === seq) { info.textContent = 'No se pudo cargar la lista. Revise la conexión y vuelva a intentarlo.'; mas.disabled = false; } }
+  }
+  abrir.addEventListener('click', function () { todos = false; q.value = ''; info.textContent = 'Cargando…'; ul.textContent = ''; cargar(true); });
+  vista.addEventListener('click', function (e) { var b = e.target.closest('[data-dxl-todos]'); if (!b) return; todos = b.getAttribute('data-dxl-todos') === '1'; cargar(true); });
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { cargar(true); }, 300); });
+  mas.addEventListener('click', function () { pag++; cargar(false); });
 })();
