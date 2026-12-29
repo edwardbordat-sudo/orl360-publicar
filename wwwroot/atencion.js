@@ -74,6 +74,7 @@
     document.getElementById('borrador-restaurar').addEventListener('click', function () {
       form.querySelectorAll('[data-draft]').forEach(function (el) {
         if (contenido[el.name] === undefined) return;
+        if (el.id === 'GenConciencia' && contenido[el.name] && !Array.prototype.some.call(el.options, function (o) { return o.value === contenido[el.name]; })) el.add(new Option(contenido[el.name], contenido[el.name]));   // texto libre de borradores anteriores
         if (el.type === 'radio') el.checked = el.value === contenido[el.name]; else el.value = contenido[el.name];
       });
       form.dispatchEvent(new Event('orl-restaurado'));
@@ -328,12 +329,36 @@
   }
   (function () { var fs = filas(), m = fs.filter(function (x) { return x.radio.checked; })[0]; elegido = !!m && m !== primeraLlena(fs); roles(); })();
   document.addEventListener('change', function (e) { if (e.target && e.target.name === 'DxPrincipal') { elegido = true; roles(); } }, true);   // antes de que el formulario guarde
-  document.getElementById('atencion-form').addEventListener('orl-restaurado', function () { elegido = true; roles(); });
+  document.getElementById('atencion-form').addEventListener('orl-restaurado', function () {
+    renglones().forEach(function (f) { if (campo(f, 'Cod').value.trim()) f.hidden = false; });
+    elegido = true; roles(); actualizar();
+  });
   document.addEventListener('input', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
   document.addEventListener('change', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cie10="cod"]')) roles(); });
   b.addEventListener('click', function () {
     var f = document.querySelector('[data-dx-fila][hidden]'); if (!f) return;
     f.hidden = false; var c = f.querySelector('input[data-cie10="cod"]'); if (c) c.focus(); actualizar();
+  });
+  // «✕»: quita el diagnóstico; los de abajo suben un renglón y el último renglón se oculta. Si era el principal, pasa a serlo el primero que quede.
+  function renglones() { return Array.prototype.slice.call(document.querySelectorAll('[data-dx-fila]')); }
+  function campo(f, c) { return document.getElementById('Dx' + f.getAttribute('data-dx-fila') + c); }
+  document.getElementById('atencion-form').addEventListener('click', function (e) {
+    var q = e.target.closest && e.target.closest('[data-dx-quitar]'); if (!q) return;
+    var fs = renglones(), i = fs.indexOf(q.closest('[data-dx-fila]')), marcado = -1;
+    fs.forEach(function (f, n) { if (f.querySelector('input[name="DxPrincipal"]').checked) marcado = n; });
+    for (var n = i; n < fs.length; n++) {
+      var sig = fs[n + 1], av = fs[n].querySelector('.orl-dx-aviso'), avSig = sig && sig.querySelector('.orl-dx-aviso');
+      campo(fs[n], 'Cod').value = sig ? campo(sig, 'Cod').value : ''; campo(fs[n], 'Desc').value = sig ? campo(sig, 'Desc').value : '';
+      campo(fs[n], 'Tipo').value = sig ? campo(sig, 'Tipo').value : 'ImpresionDiagnostica';
+      av.textContent = avSig ? avSig.textContent : ''; av.hidden = avSig ? avSig.hidden : true;
+      if (avSig && avSig.dataset.quitado) av.dataset.quitado = '1'; else delete av.dataset.quitado;
+    }
+    if (marcado === i) elegido = false;
+    else if (marcado > i) fs[marcado - 1].querySelector('input[name="DxPrincipal"]').checked = true;
+    var visibles = fs.filter(function (f) { return !f.hidden; }); if (visibles.length > 1) visibles[visibles.length - 1].hidden = true;
+    roles(); actualizar();
+    campo(fs[0], 'Tipo').dispatchEvent(new Event('change', { bubbles: true }));   // guarda enseguida
+    (fs[i].hidden ? b : campo(fs[i], 'Cod')).focus();
   });
   actualizar();
 }());

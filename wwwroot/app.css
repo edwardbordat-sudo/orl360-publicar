@@ -1906,3 +1906,59 @@ a.btn, summary.btn, label.btn { align-content:center; }
 .orl-rc-lista li .btn { flex:none; }
 .orl-rc-elegir { flex:1 1 14rem; min-width:0; }
 .orl-rc-quitada > span { color:#5b6b7a; }
+
+/* Diagnósticos: quitar un renglón */
+.orl-dx-acciones { gap:.5rem; }
+@media (max-width:991.98px) { .orl-dx-acciones { flex-wrap:wrap; row-gap:0; } .orl-dx-quitar { width:40px !important; height:40px !important; } }
+.orl-dx-quitar { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:2.5rem; height:2.5rem; margin-bottom:.35rem; border:1px solid var(--orl-peligro); border-radius:50%; background:#fff; color:var(--orl-peligro); font-weight:700; line-height:1; }
+.orl-dx-quitar:hover { background:var(--orl-peligro); color:#fff; }
+.orl-dx-quitar:focus-visible { outline:3px solid var(--orl-texto, #0B2238); outline-offset:2px; }
+
+/* Encabezado en una sola línea: volver · título · descripción */
+html body .orl-page-head.orl-head-linea { justify-content:flex-start; gap:.4rem 1rem; padding:.6rem 1rem; }
+.orl-head-linea h1 { margin:0; }
+.orl-head-linea p { flex:1 1 16rem; min-width:0; padding-left:1rem; border-left:1px solid rgba(255,255,255,.4); }
+@media (max-width:767.98px) { .orl-head-linea p { flex-basis:100%; padding-left:0; border-left:0; } }
+
+/* Atenciones: secciones con ícono, descripción, contador y flecha a la derecha */
+html body details.orl-ate { padding:.65rem 1rem; transition:box-shadow .2s; }
+html body details.orl-ate:hover { box-shadow:0 6px 18px rgba(11,34,56,.16); }
+html body details.orl-ate > summary.orl-ate-cab { flex-wrap:nowrap; gap:.85rem; min-height:3rem; margin:0; padding:0; border-bottom:0; }
+html body details.orl-ate > summary.orl-ate-cab::before { content:none; }
+html body details.orl-ate > summary.orl-ate-cab::after { content:""; flex:0 0 auto; width:.6rem; height:.6rem; margin:0 .4rem; border:solid var(--orl-accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); transition:transform .2s; }
+html body details.orl-ate[open] > summary.orl-ate-cab::after { transform:rotate(-135deg); }
+html body details.orl-ate[open] > summary.orl-ate-cab { padding-bottom:.65rem; margin-bottom:.65rem; border-bottom:1px solid var(--orl-line); }
+.orl-ate-ico { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:2.9rem; height:2.9rem; border-radius:.8rem; color:#fff; box-shadow:0 4px 10px rgba(11,34,56,.2); }
+.orl-ate-ico .orl-ico { width:1.5rem; height:1.5rem; }
+.orl-ate-ico.k-naranja { background:linear-gradient(145deg,#f6a24a,#d9610f); }
+.orl-ate-ico.k-azul { background:linear-gradient(145deg,#4c8df0,#1d55c4); }
+.orl-ate-ico.k-verde { background:linear-gradient(145deg,#43c48a,#188a5b); }
+.orl-ate-tit { flex:1 1 auto; min-width:0; }
+.orl-ate-tit small { display:block; color:var(--orl-texto-suave, #4a5966); font-size:.9rem; }
+.orl-contador.orl-contador-cero { background:#D3E0EB; color:#33475b; }
+.orl-ate .orl-filas { display:grid; gap:.5rem; }
+.orl-ate .orl-fila { flex-wrap:nowrap; margin:0; padding:.55rem .85rem; background:#fff; border:1px solid var(--orl-line); border-radius:.75rem; }
+.orl-ate .orl-fila:last-child { border-bottom:1px solid var(--orl-line); }
+.orl-ate .orl-fila:hover { border-color:var(--orl-primario); }
+.orl-ate-ini { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; border-radius:50%; background:rgba(0,112,224,.13); color:#0A3F8F; font-weight:700; }
+.orl-ate .orl-vacio { margin:0; padding:.7rem 1rem; }
+@media (max-width:575.98px) { .orl-ate .orl-fila { flex-wrap:wrap; } .orl-ate .orl-fila-datos { flex:1 1 0; } }
+html.orl-contraste .orl-ate-ico, html.orl-contraste .orl-ate-ini { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+
+/* Atención: ficha del paciente (nombre y alergias arriba, datos de la atención en casillas) */
+html body .orl-at-head.orl-at-ficha { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"who estado" "datos datos"; gap:.45rem 1rem; padding:.55rem 1rem; border-left:5px solid var(--orl-primario); }
+.orl-at-ficha .orl-at-linea1 { grid-area:who; min-width:0; }
+html body .orl-at-ficha .orl-at-linea1 { gap:.35rem .65rem; }
+.orl-at-ini { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:2.5rem; height:2.5rem; border-radius:50%; background:linear-gradient(145deg,#4c8df0,#0A3F8F); color:#fff; font-weight:700; }
+.orl-at-ficha .orl-alerta-alergia .orl-ico { width:1.1rem; height:1.1rem; }
+.orl-at-datos { grid-area:datos; display:flex; flex-wrap:wrap; background:#fff; border:1px solid var(--orl-line); border-radius:.6rem; overflow:hidden; }
+.orl-at-dato { flex:1 1 auto; min-width:0; padding:.2rem .75rem; box-shadow:-1px 0 0 var(--orl-line); line-height:1.25; }
+.orl-at-dato > strong { display:block; font-size:.76rem; font-weight:600; color:#4a5966; }
+.orl-at-dato > span { font-size:.92rem; font-weight:600; color:var(--orl-ink, #0B2238); overflow-wrap:anywhere; }
+@media (max-width:767.98px) {
+  html body .orl-at-head.orl-at-ficha { grid-template-columns:minmax(0,1fr); grid-template-areas:"who" "estado" "datos"; }
+  .orl-at-datos { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .orl-at-dato { box-shadow:0 1px 0 var(--orl-line); padding:.2rem .5rem; }
+  .orl-at-dato-prof { grid-column:1 / -1; }
+}
+html.orl-contraste .orl-at-ini { background:#fff; color:#000; border:2px solid #000; }
