@@ -1967,8 +1967,6 @@ html.orl-contraste .orl-at-ini { background:#fff; color:#000; border:2px solid #
 .orl-dx-buscar { display:flex; flex-wrap:wrap; gap:.5rem; }
 .orl-dx-buscar > input { flex:1 1 16rem; min-width:0; width:auto; }
 .orl-dx-buscar > .btn { flex:0 0 auto; }
-.orl-dxl-vista { display:flex; flex-wrap:wrap; gap:.4rem; }
-.orl-dxl-vista[hidden] { display:none; }
 .orl-dxl-items { list-style:none; margin:0; padding:0; max-height:45vh; overflow:auto; border:1px solid var(--orl-line); border-radius:.6rem; background:#fff; }
 .orl-dxl-items:empty { display:none; }
 .orl-dxl-items li { display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; align-items:center; gap:.6rem; padding:.35rem .7rem; border-bottom:1px solid var(--orl-line); }

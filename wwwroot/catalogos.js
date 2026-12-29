@@ -5,6 +5,9 @@
   primero.dataset.orlCat = '1';
   var base = document.baseURI.replace(/[^/]*$/, '');
   var tipos = [{ attr: 'cie10', ruta: 'cie10/buscar' }, { attr: 'cups', ruta: 'cups/buscar' }, { attr: 'cum', ruta: 'cum/buscar' }];
+  // Si el CUPS de la consulta tiene diagnósticos configurados, el buscador y el código digitado solo aceptan esos.
+  var campoDx = document.getElementById('DxBuscar'), cupsDx = campoDx && campoDx.getAttribute('data-dx-cups'), rutaDx = cupsDx && campoDx.getAttribute('data-dx-ruta');
+  if (rutaDx) tipos[0].ruta = rutaDx;
   var lista = document.createElement('ul');
   lista.className = 'orl-cie-lista'; lista.setAttribute('role', 'listbox'); lista.hidden = true;
   document.body.appendChild(lista);
@@ -70,7 +73,7 @@
     lista.innerHTML = '';
     items = datos;
     if (!datos.length) {   // sin resultados: se dice, en vez de dejar la lista vacía
-      var vacio = document.createElement('li'); vacio.setAttribute('role', 'option'); vacio.className = 'orl-cie-vacio'; vacio.textContent = 'Sin resultados para \u00AB' + el.value.trim() + '\u00BB en el cat\u00E1logo cargado.';
+      var vacio = document.createElement('li'); vacio.setAttribute('role', 'option'); vacio.className = 'orl-cie-vacio'; vacio.textContent = 'Sin resultados para \u00AB' + el.value.trim() + (rutaDx && tipoActual.attr === 'cie10' ? '» entre los diagnósticos configurados para el CUPS ' + cupsDx + ' de la consulta.' : '\u00BB en el cat\u00E1logo cargado.');
       lista.appendChild(vacio);
       var r0 = el.getBoundingClientRect(); lista.style.left = (r0.left + window.scrollX) + 'px'; lista.style.top = (r0.bottom + window.scrollY + 2) + 'px'; lista.style.minWidth = Math.max(r0.width, 360) + 'px';
       lista.hidden = false; return;
@@ -96,7 +99,7 @@
     try {
       var r = await fetch(base + tipo.ruta + '?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
       if (!r.ok || mi !== seq || document.activeElement !== el || !el.offsetParent) return;   // si el campo ya perdió el foco o su sección se ocultó, no se muestra la lista
-      var datos = await r.json();
+      var datos = await r.json(); if (datos.items) datos = datos.items;
       mostrar(el, tipo.forma ? datos.map(function (f) { return { forma: f }; }) : datos);
     } catch (e) { cerrar(); }
   }
@@ -118,11 +121,17 @@
       function ponerAviso(t) { if (aviso) { aviso.textContent = t; aviso.hidden = !t; } }
       if (!q) { desc.value = ''; ponerAviso(''); desc.dispatchEvent(new Event('change', { bubbles: true })); return; }
       try {
-        var r = await fetch(base + 'cie10/buscar?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        var r = await fetch(base + tipos[0].ruta + '?q=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
         if (!r.ok) return;
-        var lista = await r.json(), ex = lista.filter(function (x) { return norm(x.codigo) === norm(q); })[0];
+        var resp = await r.json(), lista = resp.items || resp, ex = lista.filter(function (x) { return norm(x.codigo) === norm(q); })[0];
         if (cod.value.trim() !== q) return;   // cambió o se vació mientras respondía el servidor
         if (ex) { cod.value = norm(ex.codigo); desc.value = ex.descripcion; ponerAviso(''); }
+        else if (rutaDx) {   // no permitido: se quita del renglón y se dice por qué
+          cod.value = ''; desc.value = '';
+          ponerAviso(resp.noAplican ? 'El diagnóstico «' + q + '» no aplica al sexo o la edad de este paciente; no se agregó.' : 'El diagnóstico «' + q + '» no está configurado para el CUPS ' + cupsDx + ' de la consulta; no se agregó. Se permiten: ' + resp.codigos.join(', ') + (resp.configurados > 12 ? '…' : '') + '.');
+          if (aviso) aviso.dataset.quitado = '1';
+          cod.dispatchEvent(new Event('input', { bubbles: true })); clearTimeout(timer); seq++; cerrar();
+        }
         else { desc.value = ''; ponerAviso('El c\u00F3digo \u00AB' + q + '\u00BB no est\u00E1 en el cat\u00E1logo CIE-10. Elija uno de la lista o use el buscador.'); }
         desc.dispatchEvent(new Event('change', { bubbles: true }));
       } catch (e) { }
@@ -179,8 +188,8 @@
   var caja = document.querySelector('[data-dx-lista]'), abrir = document.getElementById('dx-mostrar');
   if (!caja || !abrir || caja.dataset.orlInit) return; caja.dataset.orlInit = '1';
   var url = document.baseURI.replace(/[^/]*$/, '') + caja.getAttribute('data-dx-lista');
-  var info = document.getElementById('orl-dxl-info'), vista = document.getElementById('orl-dxl-vista'), q = document.getElementById('orl-dxl-q'), ul = document.getElementById('orl-dxl-items'), mas = document.getElementById('orl-dxl-mas');
-  var todos = false, pag = 1, seq = 0, timer = null;
+  var info = document.getElementById('orl-dxl-info'), q = document.getElementById('orl-dxl-q'), ul = document.getElementById('orl-dxl-items'), mas = document.getElementById('orl-dxl-mas');
+  var pag = 1, seq = 0, timer = null;
   function usados() { return Array.prototype.map.call(document.querySelectorAll('[data-dx-fila] input[data-cie10="cod"]'), function (c) { return c.value.trim().toUpperCase(); }); }
   function marcar(b, si) { b.disabled = si; b.textContent = si ? '✓ Agregado' : 'Agregar'; }
   function fila(x, ya) {
@@ -197,21 +206,23 @@
     if (nueva) pag = 1;
     var n = ++seq; mas.disabled = true;
     try {
-      var r = await fetch(url + '?q=' + encodeURIComponent(q.value.trim()) + '&todos=' + todos + '&pag=' + pag, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+      var r = await fetch(url + '?q=' + encodeURIComponent(q.value.trim()) + '&pag=' + pag, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
       if (n !== seq) return;
       if (!r.ok) throw new Error(r.status);
       var d = await r.json(); if (n !== seq) return;
       if (nueva) ul.textContent = '';
       var ya = usados(); d.items.forEach(function (x) { ul.appendChild(fila(x, ya)); });
-      vista.hidden = !d.configurados;
-      Array.prototype.forEach.call(vista.querySelectorAll('button'), function (b) { var es = (b.getAttribute('data-dxl-todos') === '1') === todos; b.classList.toggle('btn-primary', es); b.classList.toggle('btn-outline-primary', !es); b.setAttribute('aria-pressed', es); });
-      var cuantos = d.total === 0 ? 'No hay diagnósticos con ese filtro.' : d.total + (d.total === 1 ? ' diagnóstico' : ' diagnósticos') + (ul.children.length < d.total ? ' (se muestran ' + ul.children.length + ')' : '') + '.';
-      info.textContent = (d.soloCups ? 'Configurados para el CUPS ' + d.cups + ' de la consulta. ' : d.configurados ? 'Todo el catálogo CIE-10. ' : d.cups ? 'El CUPS ' + d.cups + ' no tiene diagnósticos configurados: se muestra todo el catálogo. ' : 'La consulta no tiene CUPS: se muestra todo el catálogo. ') + cuantos;
+      var t = q.value.trim(), codigos = (d.codigos || []).join(', ') + (d.configurados > 12 ? '…' : '');
+      var otros = d.noAplican ? (d.noAplican === 1 ? ' 1 no se muestra porque no aplica' : ' ' + d.noAplican + ' no se muestran porque no aplican') + ' al sexo o la edad del paciente.' : '';
+      var cuantos = d.total === 0 ? (!d.soloCups ? 'No hay diagnósticos con ese filtro.'
+        : d.noAplican ? (t ? 'Los que coinciden con «' + t + '»' : 'Los configurados (' + codigos + ')') + ' no aplican al sexo o la edad de este paciente.'
+        : t ? 'Ninguno de los configurados (' + codigos + ') coincide con «' + t + '».'
+        : 'Los códigos configurados (' + codigos + ') no están en el catálogo CIE-10 de la empresa: revíselos en «Reglas CUPS» o actualice el catálogo.') : d.total + (d.total === 1 ? ' diagnóstico' : ' diagnósticos') + (ul.children.length < d.total ? ' (se muestran ' + ul.children.length + ')' : '') + '.' + otros;
+      info.textContent = (d.soloCups ? 'Configurados para el CUPS ' + d.cups + ' de la consulta. ' : d.cups ? 'El CUPS ' + d.cups + ' no tiene diagnósticos configurados: se muestra todo el catálogo. ' : 'La consulta no tiene CUPS: se muestra todo el catálogo. ') + cuantos;
       mas.hidden = ul.children.length >= d.total; mas.disabled = false;
     } catch (e) { if (n === seq) { info.textContent = 'No se pudo cargar la lista. Revise la conexión y vuelva a intentarlo.'; mas.disabled = false; } }
   }
-  abrir.addEventListener('click', function () { todos = false; q.value = ''; info.textContent = 'Cargando…'; ul.textContent = ''; cargar(true); });
-  vista.addEventListener('click', function (e) { var b = e.target.closest('[data-dxl-todos]'); if (!b) return; todos = b.getAttribute('data-dxl-todos') === '1'; cargar(true); });
+  abrir.addEventListener('click', function () { q.value = ''; info.textContent = 'Cargando…'; ul.textContent = ''; cargar(true); });
   q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { cargar(true); }, 300); });
   mas.addEventListener('click', function () { pag++; cargar(false); });
 })();

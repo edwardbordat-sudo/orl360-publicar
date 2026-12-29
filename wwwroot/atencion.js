@@ -25,9 +25,9 @@
       var k = parseInt(el.id.replace('dx-aviso-', ''), 10), cod = document.getElementById('Dx' + k + 'Cod');
       var m = (lista || []).filter(function (a) { return a.grupo === k; })[0];
       if (!m && el.dataset.quitado && cod && !cod.value.trim()) return;   // el renglón se vació porque no aplica: el motivo sigue a la vista hasta escribir otro código
+      if (m && m.noAplica && cod.value !== enviado['Dx' + k + 'Cod']) return;   // mientras se guardaba ya escribió otro código, o la pantalla ya lo quitó y dijo por qué
       delete el.dataset.quitado;
       if (m && m.noAplica) {
-        if (cod.value !== enviado['Dx' + k + 'Cod']) return;   // mientras se guardaba ya escribió otro código
         var desc = document.getElementById('Dx' + k + 'Desc'), tipo = document.getElementById('Dx' + k + 'Tipo');
         cod.value = ''; if (desc) desc.value = ''; if (tipo) tipo.value = 'ImpresionDiagnostica';
         el.dataset.quitado = '1'; cod.dispatchEvent(new Event('input', { bubbles: true }));   // recalcula el principal y programa el guardado del borrador
