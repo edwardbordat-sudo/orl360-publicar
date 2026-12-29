@@ -1199,9 +1199,6 @@ input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='
 .orl-pill input:checked + span { background: var(--me-petroleo); border-color: var(--me-petroleo); color: #fff; }
 .orl-pill input:focus-visible + span { outline: 3px solid #0B2238; outline-offset: 2px; }
 .orl-pill input:disabled + span { opacity: .6; cursor: default; }
-.orl-pill-mejoro input:checked + span { background: #1f7a4d; border-color: #1f7a4d; }
-.orl-pill-empeoro input:checked + span { background: #b3261e; border-color: #b3261e; }
-.orl-pill-igual input:checked + span { background: #5b6b7b; border-color: #5b6b7b; }
 
 .orl-me-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .orl-me[data-modo="control"] .orl-me-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -1217,7 +1214,7 @@ input.orl-desplegable { background-image: url("data:image/svg+xml,%3Csvg xmlns='
 .orl-me-reftxt { white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
 .orl-me-tit { font-size: 1.05rem; font-weight: 800; color: var(--me-noche); margin: 0 0 .5rem; }
 .orl-me-sub { font-size: 1rem; font-weight: 700; color: var(--me-noche); margin: 1rem 0 .5rem; }
-.orl-me[data-modo="control"] .orl-me-primera, .orl-me[data-modo="primera"] .orl-me-control { display: none; }
+.orl-me[data-modo="control"] .orl-me-primera { display: none; }
 
 .orl-me-mapa { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); gap: 1.2rem; align-items: start; }
 @media (max-width: 800px) { .orl-me-mapa { grid-template-columns: 1fr; } }
@@ -1273,24 +1270,14 @@ html.orl-contraste .orl-hot-pt { border-color: #000; }
 html.orl-contraste .orl-hot-lab { border-color: #000; }
 html.orl-contraste .orl-hot.orl-zona-sel .orl-hot-pt, html.orl-contraste .orl-hot.orl-zona-sel .orl-hot-lab { background: #000; border-color: #000; }
 @media (prefers-reduced-motion: reduce) { .orl-3d-zoom, .orl-hot-pt { transition: none; } }
-@media print { .orl-me-modos, .orl-me-primera, .orl-me-control, .orl-me-ref, #borrador-reintentar { display: none !important; } }
-
-/* ───────── «Organizar con IA» en Enfermedad actual ───────── */
-.orl-ia { margin-top: .6rem; }
-.orl-ia-panel { margin-top: .6rem; padding: .8rem 1rem; background: #fff; border: 2px solid #0070E0; border-radius: .75rem; }
-.orl-ia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-@media (max-width: 900px) { .orl-ia-cols { grid-template-columns: 1fr; } }
-.orl-ia-estado { margin: 0 0 .5rem; font-weight: 600; color: #0B2238; }
-.orl-ia-estado.orl-ia-error { color: #b3261e; }
-.orl-ia-prov { margin-left: .4rem; font-size: .75rem; font-weight: 600; color: #46607a; background: #E4ECF3; border-radius: 1rem; padding: .1rem .5rem; }
-.orl-ia-adv { margin: .5rem 0; padding-left: 1.2rem; color: #8a5a00; font-weight: 600; }
-.orl-ia textarea[readonly] { background: #f3f6f9; }
-@media print { .orl-ia { display: none !important; } }
+@media print { .orl-me-modos, .orl-me-primera, .orl-me-ref, #borrador-reintentar { display: none !important; } }
 
 /* Historia clínica: estado general, Glasgow, revisión y examen por sistemas */
-.orl-glasgow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.orl-glasgow .form-select { width: auto; min-width: 5.5rem; }
-.orl-glasgow-total { font-weight: 700; padding: .25rem .6rem; border-radius: .5rem; background: var(--bs-light, #f1f3f5); }
+.orl-glasgow { padding: .75rem .9rem; background: #fff; border: 1px solid #b9c9d8; border-radius: .75rem; }
+.orl-glasgow-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .6rem; }
+.orl-glasgow-total { margin-left: auto; font-weight: 700; font-size: 1.1rem; padding: .2rem .8rem; border-radius: 1rem; background: #E4ECF3; color: #46607a; }
+.orl-glasgow-total.orl-glasgow-listo { background: #0070E0; color: #fff; }
+.orl-glasgow-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem .9rem; }
 .hc-legal { font-size: .78rem; color: #444; border-top: 1px solid #ccc; margin-top: 1rem; padding-top: .5rem; }
 .hc-vacio { color: #777; font-style: italic; }
 

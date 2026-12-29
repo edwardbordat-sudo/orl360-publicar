@@ -117,7 +117,7 @@
   }
   $('orl-resumen-incorporar').addEventListener('click', function () { alRelato(textoResumen(), 'orl-resumen-msg'); });
 
-  // ---- evolución y atención anterior
+  // ---- atención anterior (la evolución que ya estaba anotada se conserva tal cual en los datos)
   var sel = $('orl-ref-sel');
   function refActual() { var v = sel ? +sel.value : 0; if (!v) { var a = raiz.querySelector('.orl-me-refitem'); v = a ? +a.dataset.refId : 0; } return v || 0; }
   function mostrarRef() {
@@ -125,18 +125,10 @@
     Array.prototype.forEach.call(raiz.querySelectorAll('.orl-me-refitem'), function (a) { a.hidden = +a.dataset.refId !== id; });
   }
   if (sel) sel.addEventListener('change', function () { mostrarRef(); persistir(); });
-  radios('EvEstado').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { estado.evolucion.estado = r.value; persistir(); } }); });
-  $('EvNota').addEventListener('input', function () { estado.evolucion.nota = $('EvNota').value; persistir(); });
-  $('orl-ev-incorporar').addEventListener('click', function () {
-    var e = estado.evolucion, a = raiz.querySelector('.orl-me-refitem:not([hidden])');
-    if (e.estado === 'sin' && !e.nota.trim()) { $('orl-ev-msg').textContent = 'Indique cómo va el paciente o escriba qué cambió.'; return; }
-    var t = 'Evolución desde la atención' + (a ? ' del ' + a.dataset.refFecha : ' anterior') + (e.estado !== 'sin' ? ': ' + ESTADO[e.estado] + '.' : ':') + (e.nota.trim() ? ' ' + e.nota.trim() : '');
-    alRelato(t, 'orl-ev-msg');
-  });
 
   function pintar() { pintarLista(); pintarResumen(); }
   function sincronizarUi() {
-    aplicarModo(); marcarRadio('EvEstado', estado.evolucion.estado); $('EvNota').value = estado.evolucion.nota;
+    aplicarModo();
     if (sel && estado.evolucion.refId) { var op = Array.prototype.filter.call(sel.options, function (o) { return +o.value === estado.evolucion.refId; })[0]; if (op) sel.value = op.value; }
     mostrarRef(); pintar();
   }
