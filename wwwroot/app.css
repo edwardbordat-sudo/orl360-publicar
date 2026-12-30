@@ -1972,3 +1972,52 @@ html.orl-contraste .orl-at-ini { background:#fff; color:#000; border:2px solid #
 .orl-dxl-items li { display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; align-items:center; gap:.6rem; padding:.35rem .7rem; border-bottom:1px solid var(--orl-line); }
 .orl-dxl-items li:last-child { border-bottom:0; }
 .orl-dxl-items code { font-size:.95rem; font-weight:700; color:#0A3F8F; }
+
+/* Odontograma */
+.odo-cab { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.1rem; padding:.9rem 1.2rem; border-radius:1rem; color:#fff; background:linear-gradient(100deg, #04204F, #0A4DA8 70%, #1277D6); }
+html body .odo-cab h1 { margin:0; font-size:1.6rem; font-weight:800; color:#fff; background:none; padding:0; border:0; box-shadow:none; }
+.odo-cab-tit { flex:1 1 14rem; } .odo-cab-tit p { margin:0; opacity:.9; }
+.odo-cab-pac { margin:0; padding:.5rem 1rem; border:1px solid rgba(150,215,255,.5); border-radius:.8rem; background:rgba(4,25,66,.45); }
+.odo-cab-pac strong, .odo-cab-pac span { display:block; } .odo-cab-pac span { font-size:.88rem; opacity:.92; }
+.odo-ir { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; }
+.odo-pantalla { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.odo-dibujo, .odo-conv { margin:0; min-width:0; }
+.odo-vistas { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+html body .odo-vistas a { flex:1 1 9rem; display:flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.3rem .8rem; border:1px solid #8FB9DE; border-radius:.7rem; background:#EAF4FF; color:#0A3F86; font-weight:700; text-decoration:none; text-align:center; }
+html body .odo-vistas a.odo-activa { background:#0070E0; border-color:#0070E0; color:#fff; }
+.odo-lienzo { overflow-x:auto; border:1px solid #A9CCE8; border-radius:.9rem; background:linear-gradient(160deg, #F4FAFF, #D9ECFB); }
+.odo-svg { display:block; width:100%; max-width:62rem; min-width:600px; margin:0 auto; height:auto; }
+@media (max-width: 575.98px) { .odo-svg.odo-arco { width:150%; max-width:none; min-width:0; margin:0 -25%; } .odo-lienzo:has(.odo-arco) { overflow:hidden; } }
+.odo-cara, .odo-cara text { cursor:pointer; }
+.odo-cara:hover { stroke:#0070E0; stroke-width:2.2; fill-opacity:.75; }
+.odo-cara.odo-inicio { fill:#7CC6FF; fill-opacity:.8; stroke:#0070E0; }
+.odo-ayuda { font-weight:600; margin:0 0 .6rem; }
+.odo-leyenda { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; margin:.7rem 0 0; font-size:.9rem; font-weight:600; }
+.odo-leyenda span::before { content:""; display:inline-block; width:.85rem; height:.85rem; margin-right:.4rem; border-radius:50%; vertical-align:-.08rem; background:var(--odo-p); }
+.odo-p-rojo { --odo-p:#D32030; } .odo-p-azul { --odo-p:#1558C0; } .odo-p-amarillo { --odo-p:#F2B90C; } .odo-p-verde { --odo-p:#128A3E; } .odo-p-gris { --odo-p:#44525F; }
+.odo-pie { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; margin-top:.8rem; font-size:.9rem; } .odo-pie form { margin:0; }
+.odo-detalle { border:1px solid #A9CCE8; border-radius:.8rem; background:#F1F8FF; margin-bottom:1rem; overflow:hidden; }
+html body .odo-detalle h2, html body .odo-conv .odo-tit { margin:0; padding:.5rem .8rem; background:#0A3F86; color:#fff; font-size:1.05rem; font-weight:700; text-align:center; }
+html body .odo-conv .odo-tit { border-radius:.7rem; margin-bottom:.6rem; }
+.odo-detalle > p { margin:0; padding:.9rem; text-align:center; }
+.odo-ampliado { display:block; width:100%; max-width:19rem; height:auto; margin:0 auto; }
+.odo-suyas { margin:0; padding:0 1rem .8rem 2rem; font-weight:600; font-size:.9rem; }
+.odo-grupo > summary, .odo-manual > summary { cursor:pointer; font-weight:700; padding:.5rem 0; }
+.odo-chips { display:grid; grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr)); gap:.35rem; }
+.odo-chip { position:relative; display:flex; align-items:center; gap:.45rem; min-height:2.9rem; padding:.2rem .55rem; border:1px solid var(--orl-borde, #b9c7d6); border-radius:.6rem; background:#fff; cursor:pointer; font-size:.88rem; line-height:1.2; }
+.odo-chip input { position:absolute; opacity:0; width:1px; height:1px; }
+.odo-chip:has(input:checked) { border-color:#0070E0; box-shadow:0 0 0 2px #0070E0; background:#EAF4FF; font-weight:700; }
+.odo-chip:has(input:focus-visible) { outline:3px solid #0B2238; outline-offset:2px; }
+.odo-chip-ver { justify-content:center; min-height:2.6rem; }
+.odo-muestra { flex:none; width:2.1rem; height:2.4rem; }
+.odo-previo { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-bottom:1rem; }
+.odo-tabla form { margin:0; }
+html body .odo-tabla .btn, html body .odo-pie .btn, html body .odo-ir .btn { min-height:2.4rem; padding:.25rem 1rem; border-radius:.7rem; background:#fff; }
+html body .odo-tabla .btn:hover, html body .odo-pie .btn:hover { background:#B01A28; color:#fff; } html body .odo-ir .btn:hover { background:#0070E0; color:#fff; }
+.hc-odo { border:1px solid #c9d6e2; border-radius:.4rem; padding:.3rem; break-inside:avoid; }
+.hc-odo .odo-svg { min-width:0; }
+@media (min-width: 1100px) {
+  .odo-pantalla:not(.odo-lectura) { grid-template-columns:minmax(0,1fr) 23rem; align-items:start; }
+  .odo-pantalla:not(.odo-lectura) .odo-conv { max-height:calc(100vh - 6rem); overflow-y:auto; position:sticky; top:5rem; }
+  .odo-pantalla:not(.odo-lectura) .odo-chips { grid-template-columns:1fr 1fr; }
+}
