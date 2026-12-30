@@ -2021,3 +2021,21 @@ html body .odo-tabla .btn:hover, html body .odo-pie .btn:hover { background:#B01
   .odo-pantalla:not(.odo-lectura) .odo-conv { max-height:calc(100vh - 6rem); overflow-y:auto; position:sticky; top:5rem; }
   .odo-pantalla:not(.odo-lectura) .odo-chips { grid-template-columns:1fr 1fr; }
 }
+.odo-at-cab { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; }
+.odo-menu { position:fixed; z-index:1060; left:50%; top:50%; transform:translate(-50%, -50%); display:flex; flex-direction:column; width:min(26rem, calc(100vw - 1rem)); max-height:min(36rem, calc(100vh - 2rem)); border:1px solid #0A3F86; border-radius:1rem; background:#F4FAFF; box-shadow:0 18px 50px rgba(4,32,79,.45); overflow:hidden; }
+.odo-menu[hidden] { display:none; }
+.odo-menu-cab { display:flex; align-items:center; justify-content:space-between; padding:.35rem .5rem .35rem 1rem; background:#0A3F86; color:#fff; }
+html body .odo-menu-cab h2 { margin:0; padding:0; border:0; background:none; color:#fff; font-size:1.15rem; font-weight:800; outline:none; }
+.odo-menu-cab button { width:2.75rem; height:2.75rem; border:0; border-radius:.6rem; background:transparent; color:#fff; font-size:1.7rem; line-height:1; } .odo-menu-cab button:hover { background:rgba(255,255,255,.2); }
+.odo-menu-cuerpo { overflow-y:auto; padding:.8rem; }
+.odo-caras { display:grid; grid-template-columns:1fr 1.1fr 1fr; grid-template-areas:". a ." "i c d" ". b ."; gap:.3rem; max-width:19rem; margin:0 auto .7rem; }
+.odo-caras button { min-height:2.75rem; padding:.2rem; border:1.5px solid #8FB9DE; border-radius:.6rem; background:#fff; color:#0A3F86; font-weight:700; font-size:.92rem; }
+.odo-caras button:hover { background:#DCEEFF; } .odo-caras button[aria-pressed="true"] { background:#0070E0; border-color:#0070E0; color:#fff; }
+.odo-menu-suyas { list-style:none; margin:0 0 .6rem; padding:0; } .odo-menu-suyas:empty { display:none; }
+.odo-menu-suyas li { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.15rem .3rem .15rem .7rem; margin-bottom:.25rem; border:1px solid #C5D6E6; border-radius:.6rem; background:#fff; font-weight:700; font-size:.92rem; }
+.odo-menu-suyas button { min-height:2.4rem; padding:0 .8rem; border:0; background:none; color:#B01A28; font-weight:700; }  .odo-menu-suyas button:hover { text-decoration:underline; }
+.odo-menu-campos { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+html body .odo-menu-grupo h3 { margin:.7rem 0 .35rem; padding:0; border:0; background:none; color:#0A3F86; font-size:.95rem; font-weight:800; }
+.odo-menu .odo-chips { grid-template-columns:1fr 1fr; } .odo-menu .odo-chip { width:100%; text-align:left; color:inherit; } .odo-menu .odo-chip:hover { border-color:#0070E0; background:#EAF4FF; }
+.odo-menu [hidden] { display:none; }
+@media print { .odo-menu { display:none !important; } }

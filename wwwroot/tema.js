@@ -199,7 +199,7 @@
       setTimeout(liberar, 30000);
     }, false);
     window.addEventListener("pageshow", liberar);
-    function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", liberar); else setTimeout(enganchar, 300); }
+    function enganchar() { if (window.Blazor && Blazor.addEventListener) Blazor.addEventListener("enhancednavigationend", liberar); else setTimeout(enganchar, 20); }   // pronto: si el primer envío terminara antes de engancharse, los siguientes quedarían bloqueados
     enganchar();
   })();
   // Selector de hora propio: la lista se desplaza con la rueda y también ARRASTRANDO con el mouse (el selector nativo del navegador solo admite la rueda).
