@@ -2058,3 +2058,10 @@ html body .odo-menu-grupo h3 { margin:.7rem 0 .35rem; padding:0; border:0; backg
 .btn.orl-rips-falta { color:#9a4a00; border-color:#c46a10; }
 .btn.orl-rips-falta:hover, .btn.orl-rips-falta:focus-visible { color:#fff; background:#9a4a00; border-color:#9a4a00; }
 section[id^="cargo-"] { scroll-margin-top:90px; }
+.orl-chip-mal { background:#fdecec; color:#b42318; border:1px solid #b42318; }
+.orl-rips-resp { min-width:14rem; max-width:26rem; overflow-wrap:anywhere; }
+.orl-clave { font-family:ui-monospace, Consolas, monospace; }
+.table-responsive { position:relative; }   /* los rótulos «visually-hidden» de la última columna no ensanchan la página en el celular */
+.orl-table .orl-chip { white-space:nowrap; }
+.orl-table td.text-end .btn + .btn { margin-left:.35rem; }
+.orl-rc-elegidos { list-style:none; margin:.4rem 0 0; padding:0; font-size:.9rem; }
