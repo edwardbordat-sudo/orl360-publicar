@@ -2014,7 +2014,7 @@ html body .odo-conv .odo-tit { border-radius:.7rem; margin-bottom:.6rem; }
 html body .odo-tabla .btn, html body .odo-pie .btn, html body .odo-ir .btn { min-height:2.4rem; padding:.25rem 1rem; border-radius:.7rem; background:#fff; }
 html body .odo-tabla .btn:hover, html body .odo-pie .btn:hover { background:#B01A28; color:#fff; } html body .odo-ir .btn:hover { background:#0070E0; color:#fff; }
 .hc-odo { border:1px solid #c9d6e2; border-radius:.4rem; padding:.3rem; break-inside:avoid; }
-.hc-odo .odo-svg { min-width:0; }
+.hc-odo .odo-svg { min-width:0; } .hc-odo .odo-svg.odo-arco { width:100%; max-width:15cm; margin:0 auto; }
 @media (min-width: 1100px) {
   .odo-pantalla:not(.odo-lectura) { grid-template-columns:minmax(0,1fr) 23rem; align-items:start; }
   .odo-pantalla:not(.odo-lectura) .odo-conv { max-height:calc(100vh - 6rem); overflow-y:auto; position:sticky; top:5rem; }
