@@ -2050,3 +2050,11 @@ html body .odo-menu-grupo h3 { margin:.7rem 0 .35rem; padding:0; border:0; backg
 .odo-cop-c { --cop:#D32030; } .odo-cop-o { --cop:#1558C0; } .odo-cop-p { --cop:#44525F; }
 .odo-cop details summary { cursor:pointer; min-height:2rem; font-weight:700; }
 @media (max-width: 640px) { .odo-cop-fila { grid-template-columns:1fr; } .odo-cop dl { gap:.4rem; } .odo-cop dl > div { padding:.45rem .5rem; } .odo-cop dt { font-size:.8rem; overflow-wrap:anywhere; } }
+.orl-table td.text-end { white-space:nowrap; }
+/* Datos de la cita y recordatorios */
+.orl-mensaje-cita { white-space:pre-line; }
+.orl-cita-dada { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+/* RIPS de los cargos */
+.btn.orl-rips-falta { color:#9a4a00; border-color:#c46a10; }
+.btn.orl-rips-falta:hover, .btn.orl-rips-falta:focus-visible { color:#fff; background:#9a4a00; border-color:#9a4a00; }
+section[id^="cargo-"] { scroll-margin-top:90px; }
