@@ -2038,3 +2038,15 @@ html body .odo-menu-grupo h3 { margin:.7rem 0 .35rem; padding:0; border:0; backg
 .odo-menu .odo-chips { grid-template-columns:1fr 1fr; } .odo-menu .odo-chip { width:100%; text-align:left; color:inherit; } .odo-menu .odo-chip:hover { border-color:#0070E0; background:#EAF4FF; }
 .odo-menu [hidden] { display:none; }
 @media print { .odo-menu { display:none !important; } }
+/* Índice COP del odontograma */
+.odo-cop h2 small { font-size:.85rem; font-weight:500; }
+#sec-odontograma .odo-cop { margin-top:1rem; }
+.odo-cop-fila { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:.6rem; margin-bottom:.6rem; }
+.odo-cop-total { display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0; padding:.6rem; border-radius:.8rem; background:#0A3F86; color:#fff; font-size:.9rem; }
+.odo-cop-total span:first-child { font-size:1.05rem; font-weight:800; } .odo-cop-total strong { font-size:2.2rem; line-height:1.1; }
+.odo-cop dl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.6rem; margin:0; }
+.odo-cop dl > div { padding:.55rem .8rem; border:1px solid #C3D3E2; border-top:4px solid var(--cop); border-radius:.7rem; background:#fff; color:#0B2238; }
+.odo-cop dt { font-size:.9rem; font-weight:700; } .odo-cop dd { margin:0; } .odo-cop dd strong { display:block; font-size:1.6rem; line-height:1.2; } .odo-cop dd span { font-size:.85rem; overflow-wrap:anywhere; }
+.odo-cop-c { --cop:#D32030; } .odo-cop-o { --cop:#1558C0; } .odo-cop-p { --cop:#44525F; }
+.odo-cop details summary { cursor:pointer; min-height:2rem; font-weight:700; }
+@media (max-width: 640px) { .odo-cop-fila { grid-template-columns:1fr; } .odo-cop dl { gap:.4rem; } .odo-cop dl > div { padding:.45rem .5rem; } .odo-cop dt { font-size:.8rem; overflow-wrap:anywhere; } }
