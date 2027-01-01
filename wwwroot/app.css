@@ -2065,3 +2065,9 @@ section[id^="cargo-"] { scroll-margin-top:90px; }
 .orl-table .orl-chip { white-space:nowrap; }
 .orl-table td.text-end .btn + .btn { margin-left:.35rem; }
 .orl-rc-elegidos { list-style:none; margin:.4rem 0 0; padding:0; font-size:.9rem; }
+/* Especialidades de una plantilla */
+.orl-esp { border:0; padding:0; margin:0; min-width:0; } .orl-esp legend { float:none; width:auto; font-size:inherit; margin-bottom:.25rem; }
+.orl-esp-lista { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap:.1rem .8rem; max-height:11.5rem; overflow-y:auto; padding:.4rem .7rem; border:1px solid var(--orl-borde, #b9c7d6); border-radius:.6rem; }
+.orl-esp-lista label { display:flex; align-items:center; gap:.5rem; min-height:2.2rem; cursor:pointer; } .orl-esp-lista input { flex:none; margin:0; }
+.orl-chips-esp { display:flex; flex-wrap:wrap; gap:.25rem; }
+.orl-chips-esp .orl-chip { background:#fff; border:1px solid #9db4ca; border-radius:999px; padding:.1rem .6rem; font-size:.82rem; }
